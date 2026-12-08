@@ -17,6 +17,12 @@
 
 5. Select **Deploy**. The run shows **Pending approval**.
 
+> Screenshots are from a working setup. Names, IDs and people are blurred.
+
+![Deploy here pane](../images/09-deploy-pane.png)
+
+The first page of **Deploy here**: choose **Now** or **Later** under **Deployment schedule** (1), then **Next** (2). When you select Next, an AI-generated description is created for the solution. Replace or extend it with your notes and the `{ChangeRef:…}` line.
+
 ### Change reference format
 
 | Rule | Passes | Rejected |
@@ -43,6 +49,16 @@ The value (for example `CHG0012345`) is stored on the approval and the pipeline 
 5. When the import finishes, **PipelineDeploymentCompleted** emails the requester the result (succeeded or failed, with the error).
 
 Pending approvals get a reminder email every weekday at 09:00.
+
+## Check the result as a maker
+
+Open the solution › **Pipelines** › **Run history**. The **Status** column (1) shows each attempt.
+
+![Pipeline run history](../images/09-run-history.png)
+
+Select a run to see its details. **Deployment notes** (1) show what the maker entered; **Approval Comments** (2) show the approver's comment or the kit's reason for an automatic rejection (here: the deployer was also the BU owner).
+
+![Details of a rejected run](../images/09-run-rejected-details.png)
 
 ## Good to know
 

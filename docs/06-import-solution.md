@@ -86,6 +86,10 @@ With the managed solution, edit the flow from the solution; this creates an unma
 
 - **Solutions › Pipeline Governance Kit**: no missing components.
 - **Cloud flows**: all eight are **On**, except PipelineCreation if you skipped it.
+
+  ![Cloud flows in the solution, all On](../images/06-cloud-flows-on.png)
+
+  Open the solution › **Cloud flows** and check the **Status** column (1). Owners are blurred.
 - **Apps**: open **Pipeline Governance**. The dashboards load (empty for now).
 
 Next: [07 – Pipeline and stage](07-pipeline-and-stage.md)

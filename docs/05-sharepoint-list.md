@@ -29,6 +29,12 @@ Create a blank list named **PipelineDeployments** and add these columns. Create 
 
 The requester is taken from **Created By**.
 
+> Screenshot from a working setup; the site name and URL are blurred.
+
+![List settings showing the columns](../images/05-list-columns.png)
+
+Check the result in **List settings** › **Columns** (1). The names must match the table above, including the misspellings.
+
 ## Status values
 
 | Status | Set by | Meaning |

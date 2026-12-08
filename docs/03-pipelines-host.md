@@ -4,8 +4,15 @@ The host stores pipelines, stages, run history and artifacts. This kit is instal
 
 ## Steps
 
+> Screenshots are from a working setup. Names, IDs and people are blurred.
+
+
 1. In the Power Platform admin center, open the host environment › **Resources › Dynamics 365 apps › Install app** › **Power Platform Pipelines** › Install. Follow Microsoft's [custom host guide](https://learn.microsoft.com/power-platform/alm/custom-host-pipelines) if your tenant assigns hosts centrally.
 2. Wait until the app shows **Installed**.
+
+   ![Power Platform Pipelines installed in the host](../images/03-host-pipelines-app.png)
+
+   **Install app** (1) starts the install. Search the list for *Pipelines*: **Power Platform Pipelines** must show **Installed** (2).
 3. In the host, give the platform team the **Deployment Pipeline Administrator** role.
 4. The Sandbox and Production are linked to this host when you register them in the **Deployment Pipeline Configuration** app in step 07. An environment can belong to only one host.
 

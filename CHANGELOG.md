@@ -6,6 +6,10 @@ No change to the solution.
 
 - [07 – Pipeline and stage](docs/07-pipeline-and-stage.md) rewritten with annotated screenshots, field-by-field tables, validation-error fixes and a "check it works" step.
 - [09](docs/09-deploy-and-approve.md): note that sharing requests aren't shown in the approval email.
+- Screenshots from a working setup (names, IDs and people blurred) added to guides 02, 03, 04, 05, 06, 08, 09 and 11.
+- [08](docs/08-onboard-a-team.md) and [11](docs/11-dashboards.md) use the app's real navigation names (**Pipeline Requests**, **Pipeline Stage Runs**, **Deployment Environments**). 08 no longer asks for *Pipeline Created = Yes*, which isn't on the form.
+- [09](docs/09-deploy-and-approve.md): how makers check the result and read the rejection reason in run history.
+- Known issue: on the Deployment Approvals list, **View components** disappears when a row is selected. Open the record and use the button on the form ([11](docs/11-dashboards.md)).
 
 ## 1.0.0.1 – 2026-12-08
 
