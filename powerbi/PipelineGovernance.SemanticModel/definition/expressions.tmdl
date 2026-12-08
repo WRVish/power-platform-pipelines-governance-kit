@@ -1,5 +1,0 @@
-expression EnvironmentUrl = "yourorg.crm.dynamics.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: f41ba96b-a011-54d9-a6db-fb9c0a7a4a9f
-
-	annotation PBI_ResultType = Text
-

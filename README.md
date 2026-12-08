@@ -18,7 +18,6 @@ Built for a simple, common setup: a **Sandbox** environment for development, a *
 | Deployment result email | The requester is told when the deployment succeeds or fails. |
 | Onboarding | Teams request a pipeline from a SharePoint list; the request is tracked in Dataverse until the pipeline is ready. |
 | Pipeline Governance app | Model-driven app with dashboards, approval history and a **View components** pop-up for every deployment. |
-| Power BI report | Optional PBIP project over the pipelines host tables. |
 | Audit trail | Auditing is enabled on the kit's tables, so approval history cannot change without a trace. |
 
 ## Repository contents
@@ -27,7 +26,6 @@ Built for a simple, common setup: a **Sandbox** environment for development, a *
 |---|---|
 | [`solution/`](solution/) | `PipelineGovernanceKit` solution, managed and unmanaged |
 | [`sharepoint/`](sharepoint/) | Request list template (PnP) and column reference |
-| [`powerbi/`](powerbi/) | Power BI project (PBIP) |
 | [`docs/`](docs/) | Step-by-step setup and user guides |
 | [`images/`](images/) | Diagrams used in the docs |
 

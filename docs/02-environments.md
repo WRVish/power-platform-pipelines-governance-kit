@@ -10,7 +10,7 @@
 
 ## Steps
 
-1. In the [Power Platform admin center](https://admin.powerplatform.microsoft.com), create or pick the three environments. All need a Dataverse database.
+1. In the [Power Platform admin center](https://admin.powerplatform.microsoft.com), create or pick the three environments: Sandbox, Production and the pipelines host. All need a Dataverse database.
 2. Enable **Managed Environments** on the Sandbox and Production (**Manage › Environments › select › Enable Managed Environments**).
    - Optionally turn on **Deployments › Settings › automatically convert pipeline targets to managed environments** for the host. Microsoft blocks deployments to unmanaged targets after a grace period.
 3. On Production, turn on **Block unmanaged customizations** (Managed Environments settings), so the deployed version is the only version.

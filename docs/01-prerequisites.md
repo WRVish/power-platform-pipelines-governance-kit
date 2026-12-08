@@ -22,7 +22,7 @@ Sources: [Pipelines FAQ](https://learn.microsoft.com/power-platform/alm/pipeline
 
 | Who | Needs | Used in |
 |---|---|---|
-| Power Platform admin | Power Platform Administrator (or Environment Admin on all three environments) | Steps 02, 03, 07 |
+| Power Platform admin | Power Platform Administrator (or Environment Admin on Sandbox, Production and the pipelines host) | Steps 02, 03, 07 |
 | Entra admin / app owner | Rights to create an app registration, and to be **owner of the enterprise application** | Step 04 |
 | SharePoint site owner | Owner of the site that will hold the request list | Step 05 |
 | Flow owner account | Power Automate Premium; System Administrator in the host | Step 06 |
@@ -32,11 +32,10 @@ Sources: [Pipelines FAQ](https://learn.microsoft.com/power-platform/alm/pipeline
 
 ## Accounts and items to have ready
 
-- The three environments (or the rights to create them). See [02 – Environments](02-environments.md).
+- The three environments: Sandbox, Production and the pipelines host (or the rights to create them). See [02 – Environments](02-environments.md).
 - A SharePoint Online site for the request list.
 - A mailbox the flows can send from. They send from the Office 365 Outlook connection's account.
 - PowerShell 7 with the [PnP.PowerShell](https://pnp.github.io/powershell/) module, if you import the list template. PnP needs an Entra app registration for interactive sign-in (`Register-PnPEntraIDAppForInteractiveLogin`).
-- Power BI Desktop, if you want the report.
 
 ## Region
 

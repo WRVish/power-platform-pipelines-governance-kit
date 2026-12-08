@@ -27,10 +27,6 @@ The approval form also has a **Components** tab with the same view. The data com
 
 ![Dashboard](../images/dashboard.png)
 
-## Power BI report
-
-Optional. See [`powerbi/README.md`](../powerbi/README.md).
-
 ## Auditing
 
 Auditing is enabled on *Deployment Approval* and *Pipeline Deployments* (reminder counters excluded). Turn on auditing for the environment as well (step 02), or nothing is recorded.
