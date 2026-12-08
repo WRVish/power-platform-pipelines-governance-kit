@@ -49,7 +49,12 @@ Reference:
 [10 – Validation rules](docs/10-validation-rules.md) ·
 [11 – App and dashboards](docs/11-dashboards.md) ·
 [12 – Troubleshooting](docs/12-troubleshooting.md) ·
-[13 – Upgrade](docs/13-upgrade.md)
+[13 – Upgrade](docs/13-upgrade.md) ·
+[14 – Preparing Copilot Studio agents](docs/14-copilot-studio-agents.md)
+
+**Before you start:** check that the host's data policies (DLP) allow Dataverse, Office 365 Outlook, Approvals and SharePoint together, and plan to change the two scheduled flows from India Standard Time to your time zone ([06](docs/06-import-solution.md)).
+
+**Full walkthrough:** [Copilot Studio Agent Deployment: The Proven 2026 Guide](https://www.wrvishnu.com/copilot-studio-agent-deployment/) explains why each piece exists, with screenshots.
 
 ## How it fits together
 

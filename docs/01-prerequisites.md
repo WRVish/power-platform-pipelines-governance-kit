@@ -37,6 +37,10 @@ Sources: [Pipelines FAQ](https://learn.microsoft.com/power-platform/alm/pipeline
 - A mailbox the flows can send from. They send from the Office 365 Outlook connection's account.
 - PowerShell 7 with the [PnP.PowerShell](https://pnp.github.io/powershell/) module, if you import the list template. PnP needs an Entra app registration for interactive sign-in (`Register-PnPEntraIDAppForInteractiveLogin`).
 
+## Data policies (DLP)
+
+The kit uses four connectors in the host: **Microsoft Dataverse, Office 365 Outlook, Approvals and SharePoint**. Any data policy that covers the host must allow all four in the same group, or the flows can't be turned on. Ask your tenant admin to check this before step 06. Details: [06 – Import the solution](06-import-solution.md#data-policies-dlp).
+
 ## Region
 
 Keep the host, Sandbox and Production in the same geography, unless **Cross-Geo Solution Deployments** is enabled on the host.

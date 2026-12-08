@@ -11,16 +11,33 @@ Import `PipelineGovernanceKit` into the **pipelines host**.
 
 Create these in the host (**Power Automate › Connections › New connection**), signed in as the right account. You pick them during import.
 
-| Connection reference | Connector | Sign in as | Used by |
+The import wizard lists the connection references by the names in the first column. Each name says which connection to pick.
+
+| Connection reference (as shown in the import wizard) | Connector | Sign in as | Used by |
 |---|---|---|---|
-| Microsoft Dataverse (…_81f53) | Microsoft Dataverse | Flow owner account | All flows (read and write the kit's tables and stage runs) |
-| Microsoft Dataverse (…_15621) | Microsoft Dataverse | Flow owner account | PipelineDeployer trigger (`OnApprovalStarted`) |
-| Microsoft Dataverse (…_ef595) | Microsoft Dataverse, **Connect with service principal** | The service principal from step 04 (client ID, secret, tenant ID) | PipelineDeployer: approve or reject the deployment |
-| Office 365 Outlook | Office 365 Outlook | The mailbox that sends the emails | All email steps |
-| Standard approvals | Approvals | Flow owner account | PipelineDeployer: create and wait for the approval |
-| SharePoint | SharePoint | An account with Edit on the request list | PipelineRequestMover, PipelineStatusSync |
+| Pipeline Kit - Dataverse (flow owner) | Microsoft Dataverse | Flow owner account | All flows (read and write the kit's tables and stage runs) |
+| Pipeline Kit - Dataverse (flow owner, deployer trigger) | Microsoft Dataverse | Flow owner account | PipelineDeployer trigger (`OnApprovalStarted`) |
+| **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** | Microsoft Dataverse, **Connect with service principal** | The service principal from step 04 (client ID, secret, tenant ID) | PipelineDeployer: approve or reject the deployment |
+| Pipeline Kit - Outlook (sending mailbox) | Office 365 Outlook | The mailbox that sends the emails | All email steps |
+| Pipeline Kit - Approvals (flow owner) | Approvals | Flow owner account | PipelineDeployer: create and wait for the approval |
+| Pipeline Kit - SharePoint (request list) | SharePoint | An account with Edit on the request list | PipelineRequestMover, PipelineStatusSync |
 
 > The service principal connection is the important one. Only the service principal can approve or reject a delegated deployment. Create it as the account that will own and turn on PipelineDeployer.
+>
+> **Tell the connections apart.** Three references use the Dataverse connector; their names above say which is which. For **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)**, pick only the connection you created with **Connect with service principal**. For the other two, pick the flow owner's normal Dataverse connection. Picking a user connection for the service principal reference is the most common setup mistake: imports succeed, but every approve or reject fails later.
+>
+> Logical names, if you need them (solution XML, scripts): `new_sharedcommondataserviceforapps_81f53` (flow owner), `…_15621` (deployer trigger), `…_ef595` (service principal), `new_sharedoffice365_976c1`, `new_sharedapprovals_aa8d1`, `new_sharedsharepointonline_1d6b7`.
+
+### Data policies (DLP)
+
+Check the data policies that apply to the **host**. The kit's connectors must be allowed together, in the same group (usually *Business*):
+
+- Microsoft Dataverse
+- Office 365 Outlook
+- Approvals
+- SharePoint
+
+If one of them is blocked or sits in a different group, the flows that use it can't be turned on. Check in the [Power Platform admin center](https://admin.powerplatform.microsoft.com) › **Security › Data and privacy › Data policy**, filtered to the host.
 
 ## 2. Import
 
@@ -38,7 +55,7 @@ Create these in the host (**Power Automate › Connections › New connection**)
 
 ## 3. Check the schedule time zone
 
-Two flows run on a schedule set to **India Standard Time**. Change them to your time zone if needed (edit the flow › trigger › Time zone):
+Two flows run on a schedule set to **India Standard Time** (UTC+05:30). Change them to your time zone if needed (edit the flow › trigger › Time zone):
 
 | Flow | Schedule |
 |---|---|

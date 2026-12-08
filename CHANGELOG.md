@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0.1 – 2026-12-08
+
+No change to flows, tables or the app.
+
+- Connection references have clear names in the import wizard, so you can tell the three Dataverse connections apart. The service principal one is now **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)**. Logical names are unchanged, so upgrading keeps your existing connections.
+- Docs: data policy (DLP) check, guide for preparing Copilot Studio agents ([14](docs/14-copilot-studio-agents.md)), link to the full walkthrough.
+
+**Upgrading from 1.0.0.0:** import as an upgrade. If other solutions in your host share these connection references, they will show the new names too. Nothing else changes for them.
+
 ## 1.0.0.0 – 2026-12-08
 
 First public release.
