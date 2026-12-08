@@ -1,5 +1,12 @@
 # Changelog
 
+## Docs – 2026-12-08
+
+No change to the solution.
+
+- [07 – Pipeline and stage](docs/07-pipeline-and-stage.md) rewritten with annotated screenshots, field-by-field tables, validation-error fixes and a "check it works" step.
+- [09](docs/09-deploy-and-approve.md): note that sharing requests aren't shown in the approval email.
+
 ## 1.0.0.1 – 2026-12-08
 
 No change to flows, tables or the app.

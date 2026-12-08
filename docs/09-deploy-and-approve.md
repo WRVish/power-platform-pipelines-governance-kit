@@ -49,5 +49,6 @@ Pending approvals get a reminder email every weekday at 09:00.
 - **A rejected deployment uses up its version.** The solution was already exported with that version, so deploy the next attempt with a higher version.
 - **No self-approval.** If the deployer is also the BU owner on the request, the deployment is rejected. Ask another person to deploy or change the BU owner.
 - **Makers can cancel** a pending deployment from the pipeline run history.
+- **Sharing requests aren't in the approval email.** If the stage has **Allow sharing requests** on, a maker can ask for security groups to get access to deployed apps, flows or agents, and the service principal shares them after approval. Check the request in the pipeline run history before you approve ([07](07-pipeline-and-stage.md#4-create-the-stage)).
 
 Next: [10 – Validation rules](10-validation-rules.md)

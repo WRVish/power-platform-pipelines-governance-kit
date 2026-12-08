@@ -41,7 +41,7 @@ Follow the guides in this order. Each step depends on the ones before it.
 | 4 | Create the service principal and application users | [04 – Service principal](docs/04-service-principal.md) |
 | 5 | Create the SharePoint request list | [05 – SharePoint list](docs/05-sharepoint-list.md) |
 | 6 | Import the solution, connect it and turn on the flows | [06 – Import the solution](docs/06-import-solution.md) |
-| 7 | Create the pipeline and stage | [07 – Pipeline and stage](docs/07-pipeline-and-stage.md) |
+| 7 | Create the pipeline and stage (with screenshots) | [07 – Pipeline and stage](docs/07-pipeline-and-stage.md) |
 | 8 | Onboard the first team | [08 – Onboard a team](docs/08-onboard-a-team.md) |
 | 9 | Run a test deployment | [09 – Deploy and approve](docs/09-deploy-and-approve.md) |
 
