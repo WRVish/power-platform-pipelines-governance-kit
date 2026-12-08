@@ -1,0 +1,74 @@
+# 06 – Import the solution
+
+Import `PipelineGovernanceKit` into the **pipelines host**.
+
+| File | Use it when |
+|---|---|
+| `solution/PipelineGovernanceKit_x_y_z_w_managed.zip` | You want to use the kit as is. Recommended. |
+| `solution/PipelineGovernanceKit_x_y_z_w.zip` | You want to change the flows, app or tables. |
+
+## 1. Create the connections first
+
+Create these in the host (**Power Automate › Connections › New connection**), signed in as the right account. You pick them during import.
+
+| Connection reference | Connector | Sign in as | Used by |
+|---|---|---|---|
+| Microsoft Dataverse (…_81f53) | Microsoft Dataverse | Flow owner account | All flows (read and write the kit's tables and stage runs) |
+| Microsoft Dataverse (…_15621) | Microsoft Dataverse | Flow owner account | PipelineDeployer trigger (`OnApprovalStarted`) |
+| Microsoft Dataverse (…_ef595) | Microsoft Dataverse, **Connect with service principal** | The service principal from step 04 (client ID, secret, tenant ID) | PipelineDeployer: approve or reject the deployment |
+| Office 365 Outlook | Office 365 Outlook | The mailbox that sends the emails | All email steps |
+| Standard approvals | Approvals | Flow owner account | PipelineDeployer: create and wait for the approval |
+| SharePoint | SharePoint | An account with Edit on the request list | PipelineRequestMover, PipelineStatusSync |
+
+> The service principal connection is the important one. Only the service principal can approve or reject a delegated deployment. Create it as the account that will own and turn on PipelineDeployer.
+
+## 2. Import
+
+1. In the host, open **Power Apps › Solutions › Import solution** and pick the zip.
+2. **Connections:** select the connection for each reference, as in the table above.
+3. **Environment variables:**
+
+   | Variable | Value |
+   |---|---|
+   | Pipeline Kit - SharePoint site URL | `https://<tenant>.sharepoint.com/sites/<site>` |
+   | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments**. The list name also works. |
+
+4. Select **Import** and wait for it to finish.
+5. **Publish all customizations.**
+
+## 3. Check the schedule time zone
+
+Two flows run on a schedule set to **India Standard Time**. Change them to your time zone if needed (edit the flow › trigger › Time zone):
+
+| Flow | Schedule |
+|---|---|
+| PipelineApprovalReminder | Weekdays 09:00 |
+| PipelineEnvNameSync - Missing Names | Every hour |
+
+With the managed solution, edit the flow from the solution; this creates an unmanaged layer for that flow, which is fine for schedule changes.
+
+## 4. Turn on the flows, in this order
+
+| # | Flow | Trigger | Notes |
+|---|---|---|---|
+| 1 | PipelineEnvNameSync - Full | Manual | Run it once after step 07 to fill environment names |
+| 2 | PipelineEnvNameSync - Missing Names | Hourly | Fills environment names on new rows |
+| 3 | PipelineRequestMover | New item in the request list (checks every 5 minutes) | Copies requests to Dataverse |
+| 4 | PipelineStatusSync | Request row set to Completed | Updates the list and emails the requester |
+| 5 | PipelineCreation | Request row created with Pipeline Created = No | Placeholder for automating pipeline creation; it does nothing yet. Optional. |
+| 6 | PipelineDeploymentCompleted | `OnDeploymentCompleted` | Result email and approval history |
+| 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminders for pending approvals |
+| 8 | **PipelineDeployer** | `OnApprovalStarted` | **Turn this on as the owner of the service principal connection**, or approve and reject fail. |
+
+## 5. Security roles
+
+- Platform team: **System Administrator** or a role with read/write on *Deployment Approval* and *Pipeline Deployments* to use the Pipeline Governance app.
+- BU owners do not need access to the host to approve. They approve from the email or the Approvals page.
+
+## 6. Check
+
+- **Solutions › Pipeline Governance Kit**: no missing components.
+- **Cloud flows**: all eight are **On**, except PipelineCreation if you skipped it.
+- **Apps**: open **Pipeline Governance**. The dashboards load (empty for now).
+
+Next: [07 – Pipeline and stage](07-pipeline-and-stage.md)

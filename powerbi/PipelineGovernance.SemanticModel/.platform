@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PipelineGovernance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8743a933-09de-5a48-913e-cc97f5e8b162"
+  }
+}

@@ -1,0 +1,53 @@
+# 09 – Deploy and approve
+
+## Maker: deploy a solution
+
+1. In the Sandbox, open your **unmanaged** solution › **Pipelines**.
+2. Select the pipeline and **Deploy here** on the Production stage.
+3. Review the pre-import check (missing dependencies, connections, environment variables) and fill in connection and variable values for Production.
+4. In **Deployment notes**, describe the change and include **exactly one** change reference:
+
+   ```text
+   {ChangeRef:CHG0012345}
+
+   Summary: Added the leave policy topic and updated the HR API URL.
+   Tested in: Sandbox on 02-Dec, signed off by the business owner.
+   Rollback: redeploy version 1.0.0.18.
+   ```
+
+5. Select **Deploy**. The run shows **Pending approval**.
+
+### Change reference format
+
+| Rule | Passes | Rejected |
+|---|---|---|
+| Curly braces, `ChangeRef:` then the value | `{ChangeRef:CHG0012345}` | `ChangeRef: CHG0012345` |
+| Tag is not case-sensitive | `{changeref:CHG0012345}` | – |
+| No spaces inside the braces | `{ChangeRef:INC-2026-001}` | `{ChangeRef: CHG0012345}` |
+| A value is required | `{ChangeRef:A1}` | `{ChangeRef:}` |
+| Only one reference | one tag | two tags |
+
+The value (for example `CHG0012345`) is stored on the approval and the pipeline request. The kit checks the format only; it does not look the reference up in an ITSM tool.
+
+## What happens next
+
+1. **PipelineDeployer** validates the request ([rules](10-validation-rules.md)).
+   - **Fails:** the deployment is rejected at once, the requester gets an email with the reason, and the attempt is recorded in the app.
+   - **Passes:** the BU owner gets an approval.
+2. The **BU owner** receives an email with the solution, versions, change reference, notes and the list of **solution components** and **environment variables**, plus a link to the approval. The same details are in the approval itself.
+
+   ![Approval email](../images/approval-email.png)
+
+3. The BU owner selects **Approve** or **Reject** (with a comment) in the Approvals page or Outlook.
+4. Approved: the service principal imports the solution into Production. Rejected: the deployment stops, and the requester gets an email with the comment.
+5. When the import finishes, **PipelineDeploymentCompleted** emails the requester the result (succeeded or failed, with the error).
+
+Pending approvals get a reminder email every weekday at 09:00.
+
+## Good to know
+
+- **A rejected deployment uses up its version.** The solution was already exported with that version, so deploy the next attempt with a higher version.
+- **No self-approval.** If the deployer is also the BU owner on the request, the deployment is rejected. Ask another person to deploy or change the BU owner.
+- **Makers can cancel** a pending deployment from the pipeline run history.
+
+Next: [10 – Validation rules](10-validation-rules.md)

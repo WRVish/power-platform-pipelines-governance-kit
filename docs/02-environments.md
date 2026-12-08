@@ -1,0 +1,22 @@
+# 02 – Environments
+
+![Environments](../images/environments.png)
+
+| Environment | Type | Managed environment | Purpose | Maker access |
+|---|---|---|---|---|
+| Development | Sandbox | Yes | Build in an unmanaged solution | Makers |
+| Production | Production | Yes | Live solutions, deployed only by the pipeline | Nobody |
+| Pipelines host | Production | No | Pipelines, approvals, run history, this kit | Platform team |
+
+## Steps
+
+1. In the [Power Platform admin center](https://admin.powerplatform.microsoft.com), create or pick the three environments. All need a Dataverse database.
+2. Enable **Managed Environments** on the Sandbox and Production (**Manage › Environments › select › Enable Managed Environments**).
+   - Optionally turn on **Deployments › Settings › automatically convert pipeline targets to managed environments** for the host. Microsoft blocks deployments to unmanaged targets after a grace period.
+3. On Production, turn on **Block unmanaged customizations** (Managed Environments settings), so the deployed version is the only version.
+4. Turn on auditing in the host and in Production: **Settings › Audit and logs › Audit settings › Start auditing**. Set a retention period that meets your policy. The kit's tables already have auditing enabled.
+5. Note each environment's **ID** (Environment details page). You need them in steps 07 and 08.
+
+Need a Test / UAT environment? Add it later as another stage between Sandbox and Production. It must also be a managed environment.
+
+Next: [03 – Pipelines host](03-pipelines-host.md)

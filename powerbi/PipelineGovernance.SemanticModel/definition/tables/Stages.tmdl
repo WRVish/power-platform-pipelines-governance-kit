@@ -1,0 +1,72 @@
+table Stages
+	lineageTag: aefc4f1a-9eeb-58ca-b986-d5af5a5337a2
+
+	measure 'Total Stages' = COUNTROWS('Stages')
+		formatString: 0
+		lineageTag: b3420a5a-a169-526d-a042-1b5d8ea4f495
+
+	column 'Stage Key'
+		dataType: string
+		isHidden
+		lineageTag: 5b0d5ca4-53a9-5fbf-a26d-6747f6a220b3
+		summarizeBy: none
+		sourceColumn: Stage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: 3e5b1ee0-c4e2-58a6-8d9c-57260d6273b2
+		summarizeBy: none
+		sourceColumn: Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pipeline Key'
+		dataType: string
+		isHidden
+		lineageTag: ccec65ac-52d1-5317-8ff4-acae04335d2f
+		summarizeBy: none
+		sourceColumn: Pipeline Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Environment Key'
+		dataType: string
+		isHidden
+		lineageTag: 258bc617-857c-5893-b117-6dffdcc641b8
+		summarizeBy: none
+		sourceColumn: Target Environment Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delegated Deployment'
+		dataType: string
+		lineageTag: 9c738768-6849-572c-84bf-f875ebc346e2
+		summarizeBy: none
+		sourceColumn: Delegated Deployment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pre-deployment Approval'
+		dataType: string
+		lineageTag: a9590faf-dc44-54fa-9339-a938400ec6d1
+		summarizeBy: none
+		sourceColumn: Pre-deployment Approval
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stages = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(EnvironmentUrl, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="dbo", Item="deploymentstage"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"deploymentstageid", "name", "deploymentpipelineid", "targetdeploymentenvironmentid", "isdelegateddeploymentname", "predeploymentsteprequiredname"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Selected, {{"deploymentstageid", "Stage Key"}, {"name", "Stage"}, {"deploymentpipelineid", "Pipeline Key"}, {"targetdeploymentenvironmentid", "Target Environment Key"}, {"isdelegateddeploymentname", "Delegated Deployment"}, {"predeploymentsteprequiredname", "Pre-deployment Approval"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Stage Key", type text}, {"Stage", type text}, {"Pipeline Key", type text}, {"Target Environment Key", type text}, {"Delegated Deployment", type text}, {"Pre-deployment Approval", type text}}),
+				    Keys = Table.TransformColumns(Typed, {{"Stage Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}, {"Pipeline Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}, {"Target Environment Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}})
+				in
+				    Keys
+
+	annotation PBI_ResultType = Table

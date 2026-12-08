@@ -1,0 +1,170 @@
+table 'Stage Runs'
+	lineageTag: 5f53dc81-7f6d-5fd9-b782-e83dda856ec0
+
+	measure 'Total Stage Runs' = COUNTROWS('Stage Runs')
+		formatString: 0
+		lineageTag: 1f277ac1-f573-5d57-b9ed-9c332a643b66
+
+	measure 'Succeeded Runs' = CALCULATE(COUNTROWS('Stage Runs'), 'Stage Runs'[Run Status] = "Succeeded")
+		formatString: 0
+		lineageTag: 40dcec44-de9f-5e62-ba82-c363a94991b3
+
+	measure 'Failed Runs' = CALCULATE(COUNTROWS('Stage Runs'), 'Stage Runs'[Run Status] = "Failed")
+		formatString: 0
+		lineageTag: eb21a658-0bae-5095-9f08-3515b3804218
+
+	measure 'Run Success Rate' = DIVIDE([Succeeded Runs], [Succeeded Runs] + [Failed Runs])
+		formatString: 0.0%
+		lineageTag: 2428215b-d4f0-52d3-8de7-01b4a39670ef
+
+	column 'Stage Run Key'
+		dataType: string
+		isHidden
+		lineageTag: c704d339-db2b-5dd2-859a-c2bacb55f386
+		summarizeBy: none
+		sourceColumn: Stage Run Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stage Key'
+		dataType: string
+		isHidden
+		lineageTag: fdf80fee-0e77-52b1-977a-8d2becb576f3
+		summarizeBy: none
+		sourceColumn: Stage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solution
+		dataType: string
+		lineageTag: fa07b173-66b6-5aae-8427-8230581b64d9
+		summarizeBy: none
+		sourceColumn: Solution
+
+		annotation SummarizationSetBy = Automatic
+
+	column Version
+		dataType: string
+		lineageTag: f5ea1f96-8e56-5880-9ec2-e9b31ff89310
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Run Status'
+		dataType: string
+		lineageTag: 15eeed3f-fcf2-5bc9-99d9-462c6352ec22
+		summarizeBy: none
+		sourceColumn: Run Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approval Status'
+		dataType: string
+		lineageTag: e3718a58-99f0-51fb-82ac-81053b657f7a
+		summarizeBy: none
+		sourceColumn: Approval Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operation
+		dataType: string
+		lineageTag: 3e52688d-fe24-5c8e-9763-c40c83d5b19d
+		summarizeBy: none
+		sourceColumn: Operation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Environment'
+		dataType: string
+		lineageTag: 5bcf73b1-ba63-53d6-a39b-61fd11ca580f
+		summarizeBy: none
+		sourceColumn: Source Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Environment'
+		dataType: string
+		lineageTag: bb4ecc76-5629-519c-8d27-2cc87a68e67c
+		summarizeBy: none
+		sourceColumn: Target Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deployed By'
+		dataType: string
+		lineageTag: 364989b3-01d4-5ba3-8e10-71e2ec573885
+		summarizeBy: none
+		sourceColumn: Deployed By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0fed8a0e-b5d4-519b-9f96-d89db8d35729
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e0e2a1b9-dcfd-5a00-8ef1-c7795c467ba8
+		summarizeBy: none
+		sourceColumn: Start Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eacf00f7-134c-582f-8840-790d9eb61416
+		summarizeBy: none
+		sourceColumn: End Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Error Message'
+		dataType: string
+		lineageTag: a80812ad-3f2c-56c9-816c-f108e77800ed
+		summarizeBy: none
+		sourceColumn: Error Message
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Run Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: b4b3a427-47aa-584d-9eb8-2738e6b45e06
+		summarizeBy: none
+		sourceColumn: Run Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration (min)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: f50e7f7c-4f23-59d6-9b29-512b2c99cdd8
+		summarizeBy: none
+		sourceColumn: Duration (min)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Stage Runs' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(EnvironmentUrl, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="dbo", Item="deploymentstagerun"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"deploymentstagerunid", "deploymentstageid", "artifactname", "artifactversion", "stagerunstatusname", "approvalstatusname", "operationname", "devdeploymentenvironmentname", "targetdeploymentenvironmentname", "createdbyname", "createdon", "starttime", "endtime", "errormessage"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Selected, {{"deploymentstagerunid", "Stage Run Key"}, {"deploymentstageid", "Stage Key"}, {"artifactname", "Solution"}, {"artifactversion", "Version"}, {"stagerunstatusname", "Run Status"}, {"approvalstatusname", "Approval Status"}, {"operationname", "Operation"}, {"devdeploymentenvironmentname", "Source Environment"}, {"targetdeploymentenvironmentname", "Target Environment"}, {"createdbyname", "Deployed By"}, {"createdon", "Created On"}, {"starttime", "Start Time"}, {"endtime", "End Time"}, {"errormessage", "Error Message"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Stage Run Key", type text}, {"Stage Key", type text}, {"Solution", type text}, {"Version", type text}, {"Run Status", type text}, {"Approval Status", type text}, {"Operation", type text}, {"Source Environment", type text}, {"Target Environment", type text}, {"Deployed By", type text}, {"Created On", type datetime}, {"Start Time", type datetime}, {"End Time", type datetime}, {"Error Message", type text}}),
+				    Keys = Table.TransformColumns(Typed, {{"Stage Run Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}, {"Stage Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}}),
+				    Added0 = Table.AddColumn(Keys, "Run Month", each if [Created On] = null then null else Date.StartOfMonth(Date.From([Created On])), type date),
+				    Added1 = Table.AddColumn(Added0, "Duration (min)", each if [Start Time] = null or [End Time] = null then null else Number.Round(Duration.TotalMinutes([End Time] - [Start Time]), 1), type number)
+				in
+				    Added1
+
+	annotation PBI_ResultType = Table

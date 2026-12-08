@@ -1,0 +1,240 @@
+table Approvals
+	lineageTag: fa081110-da95-58e7-b67d-3ed2ae819235
+
+	measure 'Total Approvals' = COUNTROWS('Approvals')
+		formatString: 0
+		lineageTag: 70e431f6-6984-5889-9968-012a909dd626
+
+	measure Approved = CALCULATE(COUNTROWS('Approvals'), 'Approvals'[Approval Status] = "Approved")
+		formatString: 0
+		lineageTag: 8501cf26-294c-545c-a27b-dc1cfa82c4b8
+
+	measure Rejected = CALCULATE(COUNTROWS('Approvals'), 'Approvals'[Approval Status] = "Rejected")
+		formatString: 0
+		lineageTag: 67cd8e43-001b-5e8e-811d-eb2b7081daa4
+
+	measure Pending = CALCULATE(COUNTROWS('Approvals'), 'Approvals'[Approval Status] = "Pending")
+		formatString: 0
+		lineageTag: 9a36ac55-e6c7-57c0-9e68-a68643bd2d69
+
+	measure 'Pending Over 3 Days' = CALCULATE(COUNTROWS('Approvals'), 'Approvals'[Approval Status] = "Pending", 'Approvals'[Requested On] < NOW() - 3)
+		formatString: 0
+		lineageTag: 0c95b70f-3cbb-582e-a81b-237a8cf56e78
+
+	measure 'Approval Rate' = DIVIDE([Approved], [Approved] + [Rejected])
+		formatString: 0.0%
+		lineageTag: 00c56de8-7e4e-5112-82a2-ea07864dd769
+
+	measure 'Avg Hours to Decision' = AVERAGE('Approvals'[Hours to Decision])
+		formatString: 0.0
+		lineageTag: 77d5e5c3-f75a-52cd-89e8-8f96f1d11b58
+
+	measure 'Successful Deployments' = CALCULATE(COUNTROWS('Approvals'), 'Approvals'[Approval Status] = "Approved", 'Approvals'[Deployment Result] = "Succeeded")
+		formatString: 0
+		lineageTag: 691c4fd3-342e-5c45-bf1e-eac563eb3170
+
+	measure 'Deployment Success Rate' = DIVIDE([Successful Deployments], CALCULATE(COUNTROWS('Approvals'), 'Approvals'[Approval Status] = "Approved", NOT ISBLANK('Approvals'[Deployment Result])))
+		formatString: 0.0%
+		lineageTag: 7d809344-0485-5620-8740-438b9e7705fc
+
+	column 'Approval Key'
+		dataType: string
+		isHidden
+		lineageTag: 21a05c1a-d4a7-5591-b3b8-b300bd18fc3e
+		summarizeBy: none
+		sourceColumn: Approval Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Approval
+		dataType: string
+		lineageTag: 38d8a603-4668-5225-8c8a-f4c8cc5d545e
+		summarizeBy: none
+		sourceColumn: Approval
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pipeline
+		dataType: string
+		lineageTag: cccc75d2-b09e-5dcb-ad65-326c76e952f8
+		summarizeBy: none
+		sourceColumn: Pipeline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: 0db22bf2-1f2c-5a5f-8279-e661006ab4d8
+		summarizeBy: none
+		sourceColumn: Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solution
+		dataType: string
+		lineageTag: db4f215c-81b0-5c82-906f-59c069c38002
+		summarizeBy: none
+		sourceColumn: Solution
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requested Version'
+		dataType: string
+		lineageTag: 6107415b-9634-5a1c-9b62-cce9d84ddb22
+		summarizeBy: none
+		sourceColumn: Requested Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approval Status'
+		dataType: string
+		lineageTag: 2fffa128-afcb-533b-86bf-2579a517cf84
+		summarizeBy: none
+		sourceColumn: Approval Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Approver
+		dataType: string
+		lineageTag: 8b7ce15a-eb4f-5af1-9ab0-ff8bc56ebd3c
+		summarizeBy: none
+		sourceColumn: Approver
+
+		annotation SummarizationSetBy = Automatic
+
+	column Requester
+		dataType: string
+		lineageTag: f00faac5-aaef-527a-82d2-026037d1e7e5
+		summarizeBy: none
+		sourceColumn: Requester
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responded By'
+		dataType: string
+		lineageTag: 5bb1219a-9d24-5a91-bf09-1679debc2ded
+		summarizeBy: none
+		sourceColumn: Responded By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requested On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8bbb9b79-c82c-5aee-bd38-489ef1c1bf8b
+		summarizeBy: none
+		sourceColumn: Requested On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responded On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 591e3c13-d1c7-5679-9e7d-7566fa925759
+		summarizeBy: none
+		sourceColumn: Responded On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deployment Result'
+		dataType: string
+		lineageTag: 591c3727-a9a6-541d-8de0-70809c65f1b9
+		summarizeBy: none
+		sourceColumn: Deployment Result
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deployed On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c8163d8-7642-5597-9340-02c292901f18
+		summarizeBy: none
+		sourceColumn: Deployed On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Change Request'
+		dataType: string
+		lineageTag: b28b612e-e2b3-5812-849f-5f8b0e4cc0dc
+		summarizeBy: none
+		sourceColumn: Change Request
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Environment'
+		dataType: string
+		lineageTag: 7f35be7d-422d-5605-b3e0-d4ed782f3b78
+		summarizeBy: none
+		sourceColumn: Source Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Environment'
+		dataType: string
+		lineageTag: 80b23227-e6bc-5da1-aedd-36093789daa4
+		summarizeBy: none
+		sourceColumn: Target Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Environment Id'
+		dataType: string
+		isHidden
+		lineageTag: 84239931-fd69-5790-884d-a0f8b3bc351d
+		summarizeBy: none
+		sourceColumn: Target Environment Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reminders Sent'
+		dataType: int64
+		formatString: 0
+		lineageTag: 68f0c3f5-a922-5fe1-b6db-fbfcaef1e653
+		summarizeBy: none
+		sourceColumn: Reminders Sent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d28645d-9c75-54cc-9fa2-45a891773765
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requested Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4f2dc74f-7f9e-5289-9661-cbdeabf8f771
+		summarizeBy: none
+		sourceColumn: Requested Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours to Decision'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 601fab32-2159-5d41-baca-7b6076f56864
+		summarizeBy: none
+		sourceColumn: Hours to Decision
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Approvals = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(EnvironmentUrl, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="dbo", Item="cr894_deploymentapproval"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"cr894_deploymentapprovalid", "cr894_name", "cr894_pipelinename", "cr894_stagename", "cr894_solutionname", "cr894_requestedversion", "cr894_approvalstatusname", "cr894_approver", "cr894_requester", "cr894_respondedby", "cr894_requestedon", "cr894_respondedon", "cr894_deploymentresult", "cr894_deployedon", "cr894_changerequestref", "cr894_sourceenvname", "cr894_targetenvname", "cr894_targetenvironmentid", "cr894_remindercount", "createdon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Selected, {{"cr894_deploymentapprovalid", "Approval Key"}, {"cr894_name", "Approval"}, {"cr894_pipelinename", "Pipeline"}, {"cr894_stagename", "Stage"}, {"cr894_solutionname", "Solution"}, {"cr894_requestedversion", "Requested Version"}, {"cr894_approvalstatusname", "Approval Status"}, {"cr894_approver", "Approver"}, {"cr894_requester", "Requester"}, {"cr894_respondedby", "Responded By"}, {"cr894_requestedon", "Requested On"}, {"cr894_respondedon", "Responded On"}, {"cr894_deploymentresult", "Deployment Result"}, {"cr894_deployedon", "Deployed On"}, {"cr894_changerequestref", "Change Request"}, {"cr894_sourceenvname", "Source Environment"}, {"cr894_targetenvname", "Target Environment"}, {"cr894_targetenvironmentid", "Target Environment Id"}, {"cr894_remindercount", "Reminders Sent"}, {"createdon", "Created On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Approval Key", type text}, {"Approval", type text}, {"Pipeline", type text}, {"Stage", type text}, {"Solution", type text}, {"Requested Version", type text}, {"Approval Status", type text}, {"Approver", type text}, {"Requester", type text}, {"Responded By", type text}, {"Requested On", type datetime}, {"Responded On", type datetime}, {"Deployment Result", type text}, {"Deployed On", type datetime}, {"Change Request", type text}, {"Source Environment", type text}, {"Target Environment", type text}, {"Target Environment Id", type text}, {"Reminders Sent", Int64.Type}, {"Created On", type datetime}}),
+				    Keys = Table.TransformColumns(Typed, {{"Approval Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}, {"Target Environment Id", each if _ = null then null else Text.Lower(Text.From(_)), type text}}),
+				    Added0 = Table.AddColumn(Keys, "Requested Month", each let d = if [Requested On] = null then [Created On] else [Requested On] in if d = null then null else Date.StartOfMonth(Date.From(d)), type date),
+				    Added1 = Table.AddColumn(Added0, "Hours to Decision", each if [Requested On] = null or [Responded On] = null then null else Number.Round(Duration.TotalHours([Responded On] - [Requested On]), 1), type number)
+				in
+				    Added1
+
+	annotation PBI_ResultType = Table

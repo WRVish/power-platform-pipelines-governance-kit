@@ -1,0 +1,62 @@
+table Environments
+	lineageTag: bc804629-80be-5ca1-818c-a9e00fc002ab
+
+	measure 'Total Environments' = COUNTROWS('Environments')
+		formatString: 0
+		lineageTag: 2b72e720-3a7f-5f34-906c-272f43ab989a
+
+	column 'Environment Key'
+		dataType: string
+		isHidden
+		lineageTag: 5fcef503-e0eb-5e93-b429-e104187ec8e5
+		summarizeBy: none
+		sourceColumn: Environment Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Environment
+		dataType: string
+		lineageTag: 0141a453-7b0e-53bc-979f-2907c975705a
+		summarizeBy: none
+		sourceColumn: Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment Id'
+		dataType: string
+		lineageTag: 2cb65bae-3976-5c9f-be60-9fba4300c822
+		summarizeBy: none
+		sourceColumn: Environment Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment Type'
+		dataType: string
+		lineageTag: d62a314a-d64f-554b-b591-d5306a15a51b
+		summarizeBy: none
+		sourceColumn: Environment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Validation Status'
+		dataType: string
+		lineageTag: 8b1551b5-9246-5fcd-975c-1b407801ff23
+		summarizeBy: none
+		sourceColumn: Validation Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Environments = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(EnvironmentUrl, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="dbo", Item="deploymentenvironment"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"deploymentenvironmentid", "name", "environmentid", "environmenttypename", "validationstatusname"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Selected, {{"deploymentenvironmentid", "Environment Key"}, {"name", "Environment"}, {"environmentid", "Environment Id"}, {"environmenttypename", "Environment Type"}, {"validationstatusname", "Validation Status"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Environment Key", type text}, {"Environment", type text}, {"Environment Id", type text}, {"Environment Type", type text}, {"Validation Status", type text}}),
+				    Keys = Table.TransformColumns(Typed, {{"Environment Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}, {"Environment Id", each if _ = null then null else Text.Lower(Text.From(_)), type text}})
+				in
+				    Keys
+
+	annotation PBI_ResultType = Table

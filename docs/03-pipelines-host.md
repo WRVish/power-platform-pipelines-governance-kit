@@ -1,0 +1,22 @@
+# 03 – Pipelines host
+
+The host stores pipelines, stages, run history and artifacts. This kit is installed here, because the pipeline events it listens to (`OnApprovalStarted`, `OnDeploymentCompleted`) only fire in the host.
+
+## Steps
+
+1. In the Power Platform admin center, open the host environment › **Resources › Dynamics 365 apps › Install app** › **Power Platform Pipelines** › Install. Follow Microsoft's [custom host guide](https://learn.microsoft.com/power-platform/alm/custom-host-pipelines) if your tenant assigns hosts centrally.
+2. Wait until the app shows **Installed**.
+3. In the host, give the platform team the **Deployment Pipeline Administrator** role.
+4. The Sandbox and Production are linked to this host when you register them in the **Deployment Pipeline Configuration** app in step 07. An environment can belong to only one host.
+
+Microsoft guide: [Set up pipelines](https://learn.microsoft.com/power-platform/alm/set-up-pipelines) · [Custom host](https://learn.microsoft.com/power-platform/alm/custom-host-pipelines)
+
+## Roles in the host
+
+| Role | Give it to |
+|---|---|
+| Deployment Pipeline Administrator | Platform team, and the service principal (step 04) |
+| Deployment Pipeline User | Every maker who deploys (step 08) |
+| System Administrator | The flow owner account (step 06) |
+
+Next: [04 – Service principal](04-service-principal.md)

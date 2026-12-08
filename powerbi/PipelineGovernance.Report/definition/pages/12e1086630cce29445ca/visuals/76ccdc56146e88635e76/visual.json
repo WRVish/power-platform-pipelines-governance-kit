@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "76ccdc56146e88635e76",
+  "position": {
+    "x": 10,
+    "y": 520,
+    "z": 3000,
+    "width": 1260,
+    "height": 190,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "Request"
+                }
+              },
+              "queryRef": "Pipeline Requests.Request",
+              "nativeQueryRef": "Request"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "Request Status"
+                }
+              },
+              "queryRef": "Pipeline Requests.Request Status",
+              "nativeQueryRef": "Request Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "Source Environment"
+                }
+              },
+              "queryRef": "Pipeline Requests.Source Environment",
+              "nativeQueryRef": "Source Environment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "Target Environment"
+                }
+              },
+              "queryRef": "Pipeline Requests.Target Environment",
+              "nativeQueryRef": "Target Environment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "BU Owner"
+                }
+              },
+              "queryRef": "Pipeline Requests.BU Owner",
+              "nativeQueryRef": "BU Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "Last Deployed Version"
+                }
+              },
+              "queryRef": "Pipeline Requests.Last Deployed Version",
+              "nativeQueryRef": "Last Deployed Version"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Requests"
+                    }
+                  },
+                  "Property": "Last Deployed On"
+                }
+              },
+              "queryRef": "Pipeline Requests.Last Deployed On",
+              "nativeQueryRef": "Last Deployed On"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pipeline Requests (Onboarding)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "364fadc39b3d1f39407f",
+  "position": {
+    "x": 327.5,
+    "y": 10,
+    "z": 1000,
+    "width": 307.5,
+    "height": 100,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage Runs"
+                    }
+                  },
+                  "Property": "Succeeded Runs"
+                }
+              },
+              "queryRef": "Stage Runs.Succeeded Runs",
+              "nativeQueryRef": "Succeeded Runs"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

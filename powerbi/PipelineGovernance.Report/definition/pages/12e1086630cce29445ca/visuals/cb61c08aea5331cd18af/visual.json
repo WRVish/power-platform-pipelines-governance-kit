@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "cb61c08aea5331cd18af",
+  "position": {
+    "x": 650,
+    "y": 10,
+    "z": 1000,
+    "width": 620,
+    "height": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipelines"
+                    }
+                  },
+                  "Property": "Pipeline"
+                }
+              },
+              "queryRef": "Pipelines.Pipeline",
+              "nativeQueryRef": "Pipeline"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipelines"
+                    }
+                  },
+                  "Property": "Pipeline Status"
+                }
+              },
+              "queryRef": "Pipelines.Pipeline Status",
+              "nativeQueryRef": "Pipeline Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipelines"
+                    }
+                  },
+                  "Property": "Created On"
+                }
+              },
+              "queryRef": "Pipelines.Created On",
+              "nativeQueryRef": "Created On"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipelines"
+                    }
+                  },
+                  "Property": "Created By"
+                }
+              },
+              "queryRef": "Pipelines.Created By",
+              "nativeQueryRef": "Created By"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pipelines'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

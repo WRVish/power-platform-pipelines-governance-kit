@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "c6299ce5d7649c755eea",
+  "position": {
+    "x": 220,
+    "y": 420,
+    "z": 10000,
+    "width": 360,
+    "height": 290,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage Runs"
+                    }
+                  },
+                  "Property": "Run Status"
+                }
+              },
+              "queryRef": "Stage Runs.Run Status",
+              "nativeQueryRef": "Run Status"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stage Runs"
+                    }
+                  },
+                  "Property": "Total Stage Runs"
+                }
+              },
+              "queryRef": "Stage Runs.Total Stage Runs",
+              "nativeQueryRef": "Total Stage Runs"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stage Runs by Status'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

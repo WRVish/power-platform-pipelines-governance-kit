@@ -1,0 +1,108 @@
+table 'Pipeline Requests'
+	lineageTag: 3e2ced87-f857-5f64-84f5-e12817fe9eb1
+
+	measure 'Total Requests' = COUNTROWS('Pipeline Requests')
+		formatString: 0
+		lineageTag: 8e298cbe-40d6-59ab-9192-226e59b14042
+
+	measure 'Completed Requests' = CALCULATE(COUNTROWS('Pipeline Requests'), 'Pipeline Requests'[Request Status] = "Completed")
+		formatString: 0
+		lineageTag: 08fd95a9-91bd-5d5c-a1ff-0049ec3ee919
+
+	column 'Request Key'
+		dataType: string
+		isHidden
+		lineageTag: 0c63622e-56e3-5ad5-9b8f-77b8046a7da1
+		summarizeBy: none
+		sourceColumn: Request Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Request
+		dataType: string
+		lineageTag: a49fcf1f-1c83-5841-a754-d962622525e8
+		summarizeBy: none
+		sourceColumn: Request
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Request Status'
+		dataType: string
+		lineageTag: 5ff3dc3b-4eda-5f3f-83c6-4da9ae8e98b8
+		summarizeBy: none
+		sourceColumn: Request Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Environment'
+		dataType: string
+		lineageTag: d49609f5-00c4-53cb-a9c6-d4d45ca8a734
+		summarizeBy: none
+		sourceColumn: Source Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Environment'
+		dataType: string
+		lineageTag: 58912857-d759-583e-9d06-8fb1d2fdf122
+		summarizeBy: none
+		sourceColumn: Target Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BU Owner'
+		dataType: string
+		lineageTag: 7057b072-0bb0-5469-a45f-47045c80516a
+		summarizeBy: none
+		sourceColumn: BU Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deployment Users'
+		dataType: string
+		lineageTag: 43771d66-a20d-5e98-9cf6-2aad8fd113b4
+		summarizeBy: none
+		sourceColumn: Deployment Users
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Deployed Version'
+		dataType: string
+		lineageTag: 5f8ceb7e-efbd-58fe-aad8-b2db4c1adb09
+		summarizeBy: none
+		sourceColumn: Last Deployed Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Deployed On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e67f3707-8604-5418-a8f3-53326b331546
+		summarizeBy: none
+		sourceColumn: Last Deployed On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c5784a3a-e213-5077-8c95-d38c7a434c65
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pipeline Requests' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(EnvironmentUrl, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="dbo", Item="cr894_pipelinedeployments"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"cr894_pipelinedeploymentsid", "cr894_title", "cr894_statusname", "cr894_sourceenvname", "cr894_targetenvname", "cr894_buonwer", "cr894_deploymentusers", "cr894_lastdeployedversion", "cr894_lastdeployedon", "createdon"}, MissingField.UseNull),
+				    Renamed = Table.RenameColumns(Selected, {{"cr894_pipelinedeploymentsid", "Request Key"}, {"cr894_title", "Request"}, {"cr894_statusname", "Request Status"}, {"cr894_sourceenvname", "Source Environment"}, {"cr894_targetenvname", "Target Environment"}, {"cr894_buonwer", "BU Owner"}, {"cr894_deploymentusers", "Deployment Users"}, {"cr894_lastdeployedversion", "Last Deployed Version"}, {"cr894_lastdeployedon", "Last Deployed On"}, {"createdon", "Created On"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Request Key", type text}, {"Request", type text}, {"Request Status", type text}, {"Source Environment", type text}, {"Target Environment", type text}, {"BU Owner", type text}, {"Deployment Users", type text}, {"Last Deployed Version", type text}, {"Last Deployed On", type datetime}, {"Created On", type datetime}}),
+				    Keys = Table.TransformColumns(Typed, {{"Request Key", each if _ = null then null else Text.Lower(Text.From(_)), type text}})
+				in
+				    Keys
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "24b0b62c513d73fd14c8",
+  "position": {
+    "x": 856.6666666666666,
+    "y": 10,
+    "z": 4000,
+    "width": 201.66666666666666,
+    "height": 100,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Approvals"
+                    }
+                  },
+                  "Property": "Deployment Success Rate"
+                }
+              },
+              "queryRef": "Approvals.Deployment Success Rate",
+              "nativeQueryRef": "Deployment Success Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

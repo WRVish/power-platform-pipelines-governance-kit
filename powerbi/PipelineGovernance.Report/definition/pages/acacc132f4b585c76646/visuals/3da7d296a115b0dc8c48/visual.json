@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "3da7d296a115b0dc8c48",
+  "position": {
+    "x": 1068.3333333333333,
+    "y": 10,
+    "z": 5000,
+    "width": 201.66666666666666,
+    "height": 100,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Approvals"
+                    }
+                  },
+                  "Property": "Avg Hours to Decision"
+                }
+              },
+              "queryRef": "Approvals.Avg Hours to Decision",
+              "nativeQueryRef": "Avg Hours to Decision"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

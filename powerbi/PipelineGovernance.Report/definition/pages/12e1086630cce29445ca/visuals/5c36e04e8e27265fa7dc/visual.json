@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "5c36e04e8e27265fa7dc",
+  "position": {
+    "x": 10,
+    "y": 310,
+    "z": 2000,
+    "width": 1260,
+    "height": 200,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipelines"
+                    }
+                  },
+                  "Property": "Pipeline"
+                }
+              },
+              "queryRef": "Pipelines.Pipeline",
+              "nativeQueryRef": "Pipeline"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stages"
+                    }
+                  },
+                  "Property": "Stage"
+                }
+              },
+              "queryRef": "Stages.Stage",
+              "nativeQueryRef": "Stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Environments"
+                    }
+                  },
+                  "Property": "Environment"
+                }
+              },
+              "queryRef": "Environments.Environment",
+              "nativeQueryRef": "Environment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stages"
+                    }
+                  },
+                  "Property": "Delegated Deployment"
+                }
+              },
+              "queryRef": "Stages.Delegated Deployment",
+              "nativeQueryRef": "Delegated Deployment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stages"
+                    }
+                  },
+                  "Property": "Pre-deployment Approval"
+                }
+              },
+              "queryRef": "Stages.Pre-deployment Approval",
+              "nativeQueryRef": "Pre-deployment Approval"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stages (Pipeline to Target Environment)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

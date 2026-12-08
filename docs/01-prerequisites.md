@@ -1,0 +1,45 @@
+# 01 – Prerequisites
+
+Check everything on this page before you start. Most setup problems come from a missing role or licence.
+
+## Licences (two-environment setup)
+
+This kit assumes **Sandbox** (development) → **Production** (target), plus a pipelines host.
+
+| Environment | Managed environment required? | Who needs a licence |
+|---|---|---|
+| Sandbox (development) | Yes. A Sandbox in a pipeline must be managed; only Developer-type environments are exempt. | Every maker and tester who runs apps or flows there |
+| Production (target) | Yes | Every user who runs apps or flows there |
+| Pipelines host | No | Not for the host itself. The kit's flows need licensing (below). |
+
+Licences that cover managed environments include Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio, Power Pages, Dynamics 365 Premium / Enterprise / Team Members, and pay-as-you-go meters for Power Apps per app, Power Pages and Copilot Studio. The Developer Plan does not.
+
+**The kit's flows.** They run automatically and use the premium Dataverse connector, so the account that owns them needs Power Automate Premium (or Power Apps Premium). If a service principal owns a flow, give the flow a Process licence, add it to a licensed flow group, or designate a licensed co-owner. Approvers who only respond to approvals do not need a premium licence.
+
+Sources: [Pipelines FAQ](https://learn.microsoft.com/power-platform/alm/pipelines#frequently-asked-questions) · [Managed environments licensing](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing) · [Service principal owned flows](https://learn.microsoft.com/power-automate/service-principal-support). Licensing changes; confirm against the current [Power Platform Licensing Guide](https://go.microsoft.com/fwlink/?linkid=2085130).
+
+## People and roles
+
+| Who | Needs | Used in |
+|---|---|---|
+| Power Platform admin | Power Platform Administrator (or Environment Admin on all three environments) | Steps 02, 03, 07 |
+| Entra admin / app owner | Rights to create an app registration, and to be **owner of the enterprise application** | Step 04 |
+| SharePoint site owner | Owner of the site that will hold the request list | Step 05 |
+| Flow owner account | Power Automate Premium; System Administrator in the host | Step 06 |
+| Service account for the service principal connection | Owner of the Dataverse connection that signs in as the service principal | Step 06 |
+| BU owners (approvers) | A mailbox; no premium licence | Step 08 |
+| Makers (deployers) | Environment Maker in the Sandbox; Deployment Pipeline User in the host | Step 08 |
+
+## Accounts and items to have ready
+
+- The three environments (or the rights to create them). See [02 – Environments](02-environments.md).
+- A SharePoint Online site for the request list.
+- A mailbox the flows can send from. They send from the Office 365 Outlook connection's account.
+- PowerShell 7 with the [PnP.PowerShell](https://pnp.github.io/powershell/) module, if you import the list template. PnP needs an Entra app registration for interactive sign-in (`Register-PnPEntraIDAppForInteractiveLogin`).
+- Power BI Desktop, if you want the report.
+
+## Region
+
+Keep the host, Sandbox and Production in the same geography, unless **Cross-Geo Solution Deployments** is enabled on the host.
+
+Next: [02 – Environments](02-environments.md)
