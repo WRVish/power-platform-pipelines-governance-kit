@@ -5,9 +5,9 @@
 <pnp:Provisioning xmlns:pnp="http://schemas.dev.office.com/PnP/2022/09/ProvisioningSchema">
   <pnp:Preferences Generator="PipelineGovernanceKit" />
   <pnp:Templates ID="CONTAINER-PIPELINEKIT">
-    <pnp:ProvisioningTemplate ID="PipelineGovernanceKit-RequestList" Version="1" Scope="RootSite">
+    <pnp:ProvisioningTemplate ID="PipelineGovernanceKit-RequestList" Version="2" Scope="RootSite">
       <pnp:Lists>
-        <pnp:ListInstance Title="PipelineDeployments" Description="Requests for new Power Platform pipelines" TemplateType="100" Url="Lists/PipelineDeployments" EnableVersioning="true" MaxVersionLimit="50" OnQuickLaunch="true" EnableAttachments="false" ContentTypesEnabled="false">
+        <pnp:ListInstance Title="PipelineDeployments" Description="Requests for new Power Platform pipelines" TemplateType="100" Url="Lists/PipelineDeployments" EnableVersioning="true" MaxVersionLimit="50" OnQuickLaunch="true" EnableAttachments="true" ContentTypesEnabled="false">
           <pnp:Fields>
             <Field ID="{3e678ff8-4a7f-4a2a-9b7e-bd1eb9de9688}" Type="Text" Name="SourceEnviornment" StaticName="SourceEnviornment" DisplayName="SourceEnviornment" Description="Environment ID (GUID) of the development (Sandbox) environment" Required="TRUE" MaxLength="255" />
             <Field ID="{94f33d82-346f-4631-8a4d-9e5caf3c4e9b}" Type="Text" Name="TargetEnviornment" StaticName="TargetEnviornment" DisplayName="TargetEnviornment" Description="Environment ID (GUID) of the target (Production) environment" Required="TRUE" MaxLength="255" />
@@ -18,8 +18,10 @@
               <CHOICES>
                 <CHOICE>Pending</CHOICE>
                 <CHOICE>Submitted</CHOICE>
-                <CHOICE>Error</CHOICE>
+                <CHOICE>In review</CHOICE>
                 <CHOICE>Completed</CHOICE>
+                <CHOICE>Rejected</CHOICE>
+                <CHOICE>Error</CHOICE>
               </CHOICES>
             </Field>
           </pnp:Fields>

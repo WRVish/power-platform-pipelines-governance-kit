@@ -1,5 +1,7 @@
 # 07 – Pipeline and stage
 
+> **Using auto-build?** With *Pipeline Kit - Auto-build pipelines* = `yes`, the kit creates the environment records, pipeline and stage when the platform team approves a request ([08](08-onboard-a-team.md)). Use this guide when auto-build is off, to check what the kit built, or to change a pipeline later.
+
 Pipelines, stages and environment records are **data in the host**, not solution components. You create them in the **Deployment Pipeline Configuration** app in the host, once per team (one pipeline per Sandbox → Production pair).
 
 **Before you start**
@@ -17,7 +19,7 @@ Pipelines, stages and environment records are **data in the host**, not solution
 |---|---|---|
 | Environments | The environment's display name | `HR-Sandbox`, `HR-Production` |
 | Pipeline | `<team>-SND-PRD` | `HR-Agent-SND-PRD` |
-| Stage | `<pipeline>-STG` | `HR-Agent-SND-PRD-STG` |
+| Stage | `<pipeline>-DPLSTG` (auto-build uses this) | `HR-Agent-SND-PRD-DPLSTG` |
 
 Use the same pipeline name as the **Title** of the team's request in the SharePoint list ([08](08-onboard-a-team.md)), so the two are easy to match.
 

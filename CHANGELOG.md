@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.0.0 – 2026-12-09
+
+**Pipeline requests are now approved by the platform team and built by the kit.**
+
+### New
+
+- **PipelineRequestReview** replaces the PipelineCreation placeholder. Each new request goes to the platform team as an approval with only **Approve** and **Reject** (no reassign, no cancel), plus an email. SharePoint list attachments are added to the approval.
+- **Auto-build** (optional, *Pipeline Kit - Auto-build pipelines* = `yes`). On approval, the kit registers the Sandbox and Production if needed, reuses or creates the pipeline, creates a delegated stage `<Title>-DPLSTG`, and shares the pipeline with the BU owner and deployment users. Users who aren't in the host are listed as *share by hand*. With `no`, the platform team builds by hand and the kit checks the pipeline exists before it marks the request Completed.
+- **Rejected** requests: the requester gets the comment by email, deployment users in copy, and the list item shows **Rejected**.
+- **Pipeline is ready email**: a highlighted *Use the correct pipeline* box for every recipient, the pipeline name in the deploy steps, and environment names next to the IDs.
+- **Kit service account** model: one account owns every kit connection and flow. Before building, the kit checks it runs as that account. New guide [04a – Kit service account](docs/04a-kit-service-account.md).
+- New environment variables: *Platform team approvers*, *Kit service account*, *Delegated deployment SPN client ID*, *Auto-build pipelines*. No values are included in the zips.
+
+### Changed
+
+- Connection reference display names now say *kit service account* instead of *flow owner*. Logical names are unchanged, so upgrades keep their connections.
+- SharePoint list template: attachments on; new Status values **In review** and **Rejected**.
+- Pipeline Requests form in the app shows **Deployment users** and **Requester**.
+- Docs: README reordered (how it works, before you start, setup in order with who signs in); guides 01, 03–09, 11, 12 and 13 updated for request approval, auto-build and the service account.
+
+### Removed
+
+- PipelineCreation (placeholder flow).
+
+**Upgrading from 1.0.0.x:** there are setup steps before and after the import. Follow [13 – Upgrade](docs/13-upgrade.md#upgrading-from-100x-to-1100).
+
 ## Docs – 2026-12-08
 
 No change to the solution.

@@ -9,9 +9,23 @@
 | "Not an owner of the service principal" when saving the stage | You are owner of the app registration only | Add yourself as owner of the **enterprise application** |
 | Approver cannot find the approval | Approvals live in the host environment | Use the link in the approval email |
 | Request stays *Pending* in SharePoint | PipelineRequestMover is off, or the environment variables point to the wrong site or list | Check the two environment variables and the flow run history (it checks every 5 minutes) |
-| Request goes to *Error* | A request for the same source and target already exists | Update the existing request instead |
+| Request goes to *Error* | A request for the same source and target already exists | Update the existing request instead, or set it to **Rejected** first |
 | Components pop-up says details are not available | The viewer cannot read *Deployment Stage Run*, or the run has no validation results yet | Give read access, or open it after the pre-import check has run |
 | Flow suspended: "flows owned by service principals are not compliant" | A service principal owns a premium flow without a licence | Process licence, licensed flow group, or a designated licensed co-owner |
 | Next deployment fails: version must be higher | A rejected deployment already used that version | Increase the solution version and deploy again |
 | A flow can't be turned on: "uses connectors … blocked by a data policy" | A data policy (DLP) on the host blocks or separates the kit's connectors | Allow Dataverse, Office 365 Outlook, Approvals and SharePoint in the same group ([06](06-import-solution.md#data-policies-dlp)) |
+| Request stays *Submitted*, no review email | PipelineRequestReview is off, or *Platform team approvers* is empty | Turn the flow on as the kit service account; fill in the variable |
+| Request goes to *Error*: "The kit Dataverse connection is not running as the kit service account" | PipelineRequestReview's Dataverse connection isn't the account in *Pipeline Kit - Kit service account* | Bind **Pipeline Kit - Dataverse (kit service account)** to that account's connection and turn the flow off and on as that account |
+| Auto-build error: "Only owners of the service principal may use it for delegated deployments" | The kit service account isn't an owner of the service principal | Add it as owner of the enterprise application and the app registration ([04a](04a-kit-service-account.md)) |
+| Auto-build error on the environment records | The Sandbox or Production is in another host, isn't managed, or the IDs are wrong | Fix the environment, then finish the request (below) |
+| Request comment says *share by hand* | That deployment user isn't a user in the host | Add them with **Deployment Pipeline User** and share the pipeline by hand |
+| Approved, but the approval comes back with *pipeline not found* | Auto-build is off and the pipeline or stage for that Sandbox and Production doesn't exist yet | Build it ([07](07-pipeline-and-stage.md)), then approve again |
+| Can't save or turn on a kit flow: *ConnectionAuthorizationFailed* | You're signed in as someone other than the owner of its connections | Sign in as the kit service account |
 | Reminder emails arrive at the wrong hour | Schedule time zone | Change the time zone on PipelineApprovalReminder ([06](06-import-solution.md)) |
+
+## A request went to Error
+
+Fix the cause first (see the email the platform team received). Then either:
+
+- **Build it by hand.** Create the pipeline and stage ([07](07-pipeline-and-stage.md)). In the **Pipeline Governance** app › **Pipeline Requests**, set the request's **Status** to **Completed**. The team gets the *pipeline is ready* email.
+- **Start again.** Set the request's **Status** to **Rejected**, and ask the team to submit a new request in the SharePoint list. (A new request for the same Sandbox and Production is only blocked while the old one isn't Rejected.)

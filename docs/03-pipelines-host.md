@@ -24,6 +24,6 @@ Microsoft guide: [Set up pipelines](https://learn.microsoft.com/power-platform/a
 |---|---|
 | Deployment Pipeline Administrator | Platform team, and the service principal (step 04) |
 | Deployment Pipeline User | Every maker who deploys (step 08) |
-| System Administrator | The flow owner account (step 06) |
+| System Administrator | The kit service account ([04a](04a-kit-service-account.md)) |
 
 Next: [04 – Service principal](04-service-principal.md)

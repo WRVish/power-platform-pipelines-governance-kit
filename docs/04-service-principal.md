@@ -18,7 +18,7 @@ With **delegated deployment**, the pipeline imports the solution as a service pr
    | 2 | **Directory (tenant) ID**: needed for the service principal connection (06) |
    | 3 | **Certificates & secrets**: create the secret here |
    | 4 | **Managed application in local directory**: opens the *enterprise application*, where you add owners in the next step |
-3. **Add owners to the enterprise application.** In Entra › **Enterprise applications** (not App registrations) › your app › Owners, add the people who will configure the pipeline stage. Only an owner of the enterprise application can turn on delegated deployment. Add at least two.
+3. **Add owners to the enterprise application.** In Entra › **Enterprise applications** (not App registrations) › your app › Owners, add the people who will configure pipeline stages **and the kit service account** ([04a](04a-kit-service-account.md)). Only an owner can turn on delegated deployment, and the kit builds stages as the service account. Add at least two people as well.
 
    ![Owners of the enterprise application](../images/04-enterprise-app-owners.png)
 
@@ -42,4 +42,4 @@ Microsoft guide: [Deploy pipelines as a service principal](https://learn.microso
 
 When a stage uses delegated deployment, only the service principal (or the configured owner) can approve or reject the deployment. The kit's `PipelineDeployer` flow therefore records the decision through a **Dataverse connection that signs in as the service principal**. You create that connection in step 06.
 
-Next: [05 – SharePoint list](05-sharepoint-list.md)
+Next: [04a – Kit service account](04a-kit-service-account.md)

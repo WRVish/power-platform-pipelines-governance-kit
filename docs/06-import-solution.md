@@ -1,6 +1,6 @@
 # 06 – Import the solution
 
-Import `PipelineGovernanceKit` into the **pipelines host**.
+Import `PipelineGovernanceKit` into the **pipelines host**, **signed in as the kit service account** ([04a](04a-kit-service-account.md)).
 
 | File | Use it when |
 |---|---|
@@ -9,24 +9,24 @@ Import `PipelineGovernanceKit` into the **pipelines host**.
 
 ## 1. Create the connections first
 
-Create these in the host (**Power Automate › Connections › New connection**), signed in as the right account. You pick them during import.
+Sign in to the host as the **kit service account** and create these connections (**Power Automate › Connections › New connection**). You pick them during import.
 
 The import wizard lists the connection references by the names in the first column. Each name says which connection to pick.
 
 | Connection reference (as shown in the import wizard) | Connector | Sign in as | Used by |
 |---|---|---|---|
-| Pipeline Kit - Dataverse (flow owner) | Microsoft Dataverse | Flow owner account | All flows (read and write the kit's tables and stage runs) |
-| Pipeline Kit - Dataverse (flow owner, deployer trigger) | Microsoft Dataverse | Flow owner account | PipelineDeployer trigger (`OnApprovalStarted`) |
+| Pipeline Kit - Dataverse (kit service account) | Microsoft Dataverse | Kit service account | All flows: the kit's tables, stage runs, and building pipelines and stages |
+| Pipeline Kit - Dataverse (kit service account, deployer trigger) | Microsoft Dataverse | Kit service account | PipelineDeployer trigger (`OnApprovalStarted`) |
 | **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** | Microsoft Dataverse, **Connect with service principal** | The service principal from step 04 (client ID, secret, tenant ID) | PipelineDeployer: approve or reject the deployment |
-| Pipeline Kit - Outlook (sending mailbox) | Office 365 Outlook | The mailbox that sends the emails | All email steps |
-| Pipeline Kit - Approvals (flow owner) | Approvals | Flow owner account | PipelineDeployer: create and wait for the approval |
-| Pipeline Kit - SharePoint (request list) | SharePoint | An account with Edit on the request list | PipelineRequestMover, PipelineStatusSync |
+| Pipeline Kit - Outlook (sending mailbox) | Office 365 Outlook | The mailbox that sends the emails (usually the kit service account) | All email steps |
+| Pipeline Kit - Approvals (kit service account) | Approvals | Kit service account | PipelineDeployer and PipelineRequestReview approvals |
+| Pipeline Kit - SharePoint (request list) | SharePoint | Kit service account (Member of the site) | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync |
 
-> The service principal connection is the important one. Only the service principal can approve or reject a delegated deployment. Create it as the account that will own and turn on PipelineDeployer.
+> The service principal connection is the important one. Only the service principal can approve or reject a delegated deployment. Create it while signed in as the kit service account.
 >
-> **Tell the connections apart.** Three references use the Dataverse connector; their names above say which is which. For **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)**, pick only the connection you created with **Connect with service principal**. For the other two, pick the flow owner's normal Dataverse connection. Picking a user connection for the service principal reference is the most common setup mistake: imports succeed, but every approve or reject fails later.
+> **Tell the connections apart.** Three references use the Dataverse connector; their names above say which is which. For **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)**, pick only the connection you created with **Connect with service principal**. For the other two, pick the kit service account's normal Dataverse connection. Picking a user connection for the service principal reference is the most common setup mistake: imports succeed, but every approve or reject fails later.
 >
-> Logical names, if you need them (solution XML, scripts): `new_sharedcommondataserviceforapps_81f53` (flow owner), `…_15621` (deployer trigger), `…_ef595` (service principal), `new_sharedoffice365_976c1`, `new_sharedapprovals_aa8d1`, `new_sharedsharepointonline_1d6b7`.
+> Logical names, if you need them (solution XML, scripts): `new_sharedcommondataserviceforapps_81f53` (kit service account), `…_15621` (deployer trigger), `…_ef595` (service principal), `new_sharedoffice365_976c1`, `new_sharedapprovals_aa8d1`, `new_sharedsharepointonline_1d6b7`.
 
 ### Data policies (DLP)
 
@@ -49,6 +49,10 @@ If one of them is blocked or sits in a different group, the flows that use it ca
    |---|---|
    | Pipeline Kit - SharePoint site URL | `https://<tenant>.sharepoint.com/sites/<site>` |
    | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments**. The list name also works. |
+   | Pipeline Kit - Platform team approvers | Emails of the people who approve or reject new pipeline requests, separated by `;`. The first to respond decides. |
+   | Pipeline Kit - Kit service account | Email of the kit service account ([04a](04a-kit-service-account.md)) |
+   | Pipeline Kit - Delegated deployment SPN client ID | Application (client) ID of the service principal (04). Used on stages the kit builds. |
+   | Pipeline Kit - Auto-build pipelines | `yes` to build the pipeline and stage automatically when a request is approved; `no` (default) to build them by hand ([07](07-pipeline-and-stage.md)) |
 
 4. Select **Import** and wait for it to finish.
 5. **Publish all customizations.**
@@ -66,16 +70,18 @@ With the managed solution, edit the flow from the solution; this creates an unma
 
 ## 4. Turn on the flows, in this order
 
-| # | Flow | Trigger | Notes |
+Turn them on **signed in as the kit service account**. A flow can only be turned on by the owner of the connections it uses.
+
+| # | Flow | Trigger | What it does |
 |---|---|---|---|
-| 1 | PipelineEnvNameSync - Full | Manual | Run it once after step 07 to fill environment names |
+| 1 | PipelineEnvNameSync - Full | Manual | Fills environment names. Run it once after the first pipeline exists. |
 | 2 | PipelineEnvNameSync - Missing Names | Hourly | Fills environment names on new rows |
-| 3 | PipelineRequestMover | New item in the request list (checks every 5 minutes) | Copies requests to Dataverse |
-| 4 | PipelineStatusSync | Request row set to Completed | Updates the list and emails the requester |
-| 5 | PipelineCreation | Request row created with Pipeline Created = No | Placeholder for automating pipeline creation; it does nothing yet. Optional. |
+| 3 | PipelineRequestMover | New item in the request list (checks every 5 minutes) | Copies new requests to Dataverse; blocks duplicates |
+| 4 | PipelineRequestReview | New request in Dataverse | Sends the request to the platform team (Approve / Reject). On approve, builds the pipeline if auto-build is on. |
+| 5 | PipelineStatusSync | Request set to Completed | Updates the list and sends the *pipeline is ready* email |
 | 6 | PipelineDeploymentCompleted | `OnDeploymentCompleted` | Result email and approval history |
-| 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminders for pending approvals |
-| 8 | **PipelineDeployer** | `OnApprovalStarted` | **Turn this on as the owner of the service principal connection**, or approve and reject fail. |
+| 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminders for pending deployment approvals |
+| 8 | **PipelineDeployer** | `OnApprovalStarted` | Validation and the BU owner's approval for each deployment |
 
 ## 5. Security roles
 
@@ -85,7 +91,7 @@ With the managed solution, edit the flow from the solution; this creates an unma
 ## 6. Check
 
 - **Solutions › Pipeline Governance Kit**: no missing components.
-- **Cloud flows**: all eight are **On**, except PipelineCreation if you skipped it.
+- **Cloud flows**: all eight are **On** and owned by the kit service account.
 
   ![Cloud flows in the solution, all On](../images/06-cloud-flows-on.png)
 

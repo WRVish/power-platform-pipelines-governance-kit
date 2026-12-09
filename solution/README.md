@@ -2,21 +2,21 @@
 
 | File | Type |
 |---|---|
-| `PipelineGovernanceKit_1_0_0_1_managed.zip` | Managed. Import this to use the kit. |
-| `PipelineGovernanceKit_1_0_0_1.zip` | Unmanaged. Import this into a development environment to customise the kit. |
+| `PipelineGovernanceKit_1_1_0_0_managed.zip` | Managed. Import this to use the kit. |
+| `PipelineGovernanceKit_1_1_0_0.zip` | Unmanaged. Import this into a development environment to customise the kit. |
 
 Older versions are in the [Git history](https://github.com/WRVish/power-platform-pipelines-governance-kit/commits/main/solution) and listed in the [changelog](../CHANGELOG.md).
 
-Import into the **pipelines host**. Follow [docs/06-import-solution.md](../docs/06-import-solution.md).
+Import into the **pipelines host**, signed in as the [kit service account](../docs/04a-kit-service-account.md). Follow [docs/06-import-solution.md](../docs/06-import-solution.md).
 
 ## Contents
 
 | Type | Components |
 |---|---|
 | Tables | Deployment Approval (`cr894_deploymentapproval`), Pipeline Deployments (`cr894_pipelinedeployments`) |
-| Cloud flows | PipelineDeployer, PipelineDeploymentCompleted, PipelineApprovalReminder, PipelineRequestMover, PipelineStatusSync, PipelineCreation, PipelineEnvNameSync - Full, PipelineEnvNameSync - Missing Names |
-| Connection references | Pipeline Kit - Dataverse (flow owner), Pipeline Kit - Dataverse (flow owner, deployer trigger), Pipeline Kit - Dataverse (SERVICE PRINCIPAL), Pipeline Kit - Outlook (sending mailbox), Pipeline Kit - Approvals (flow owner), Pipeline Kit - SharePoint (request list) |
-| Environment variables | Pipeline Kit - SharePoint site URL, Pipeline Kit - Request list (no values included) |
+| Cloud flows | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync, PipelineDeployer, PipelineDeploymentCompleted, PipelineApprovalReminder, PipelineEnvNameSync - Full, PipelineEnvNameSync - Missing Names |
+| Connection references | Pipeline Kit - Dataverse (kit service account), Pipeline Kit - Dataverse (kit service account, deployer trigger), Pipeline Kit - Dataverse (SERVICE PRINCIPAL), Pipeline Kit - Outlook (sending mailbox), Pipeline Kit - Approvals (kit service account), Pipeline Kit - SharePoint (request list) |
+| Environment variables | Pipeline Kit - SharePoint site URL, Pipeline Kit - Request list, Pipeline Kit - Platform team approvers, Pipeline Kit - Kit service account, Pipeline Kit - Delegated deployment SPN client ID, Pipeline Kit - Auto-build pipelines (no values included; auto-build defaults to `no`) |
 | Model-driven app | Pipeline Governance, with Pipeline Dashboard and Pipeline Approvals dashboards |
 | Web resources | `cr894_deploymentcomponents.html` (components view), `cr894_deploymentcomponents_cmd.js` (command script) |
 | Commands | View components (list, sub-grid and form) |

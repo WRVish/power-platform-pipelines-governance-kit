@@ -7,7 +7,7 @@ A model-driven app in the host, included in the solution.
 | Area | Shows |
 |---|---|
 | **Dashboards** | **Pipeline Approvals**: pending for more than 3 days, all pending, all approvals, failed deployments. **Pipeline Dashboard**: pipeline requests, deployment pipelines and stages |
-| **Pipeline Requests** | Onboarding requests from the SharePoint list (table *PipelineDeployments*); set Status = Completed here when a pipeline is ready |
+| **Pipeline Requests** | Onboarding requests from the SharePoint list (table *PipelineDeployments*), with their status (Submitted, In review, Completed, Rejected, Error). If you build pipelines by hand, set Status = Completed here when a pipeline is ready. |
 | **Deployment Approvals** | Every approval, rejection and automatic validation result |
 | **Pipeline Stage Runs** | The pipeline's own run records |
 | **Deployment Environments** | The environments registered in the host |

@@ -1,90 +1,114 @@
 # Power Platform Pipelines Governance Kit
 
-An approval gate, validation rules, onboarding automation and reporting for **Power Platform pipelines**, packaged as one solution.
-
-Built for a simple, common setup: a **Sandbox** environment for development, a **Production** environment as the target, and a dedicated **pipelines host**. The same kit works for Copilot Studio agents, Power Apps, Power Automate and any other solution-aware component.
+**Governed, approved and audited deployments for Power Platform, built on Power Platform pipelines.**
 
 ![Sandbox to production with Power Platform pipelines](images/architecture.png)
 
-## What you get
+**Version 1.1.0.0** · [Download](#download) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
 
-| Feature | What it does |
-|---|---|
-| Approval gate | Every deployment to the stage waits for the BU owner's approval (Power Automate approval plus an approval email). |
-| Validation before approval | Rejects a deployment automatically when notes are missing, the change reference is wrong, there is no approved pipeline request, or the deployer is also the approver. See [validation rules](docs/10-validation-rules.md). |
-| Solution components in the approval | The approval email and card list the components being deployed, versions and environment variables. |
-| Delegated deployment | The import runs as a service principal, so makers need no rights in production. |
-| Reminders | Weekday reminder emails for approvals that are still pending. |
-| Deployment result email | The requester is told when the deployment succeeds or fails. |
-| Onboarding | Teams request a pipeline from a SharePoint list; the request is tracked in Dataverse until the pipeline is ready. |
-| Pipeline Governance app | Model-driven app with dashboards, approval history and a **View components** pop-up for every deployment. |
-| Audit trail | Auditing is enabled on the kit's tables, so approval history cannot change without a trace. |
+---
 
-## Repository contents
+## Objective
 
-| Folder | Contents |
-|---|---|
-| [`solution/`](solution/) | `PipelineGovernanceKit` solution, managed and unmanaged |
-| [`sharepoint/`](sharepoint/) | Request list template (PnP) and column reference |
-| [`docs/`](docs/) | Step-by-step setup and user guides |
-| [`images/`](images/) | Diagrams and screenshots used in the docs |
+Give every team a **safe, repeatable way to move solutions from Sandbox to Production**, without giving makers access to Production and without manual work for the platform team.
 
-## Setup, in order
+- Teams **request** a pipeline. The platform team **approves** it, and the kit **builds** it.
+- Every deployment is **checked**, **approved by the business owner**, and **recorded**.
+- The platform team **sees everything** in one app.
 
-Follow the guides in this order. Each step depends on the ones before it. Guides 02–11 include screenshots from a working setup.
+It works for Copilot Studio agents, Power Apps, Power Automate and any other solution-aware component.
 
-| # | Step | Guide |
+## Why pipelines, not manual export and import
+
+Manual export and import works for one maker and one environment. It doesn't scale, and it leaves no control or trace.
+
+| | Manual export and import | Pipelines + this kit |
 |---|---|---|
-| 1 | Check licences and prerequisites | [01 – Prerequisites](docs/01-prerequisites.md) |
-| 2 | Prepare the Sandbox, Production and host environments | [02 – Environments](docs/02-environments.md) |
-| 3 | Set up the pipelines host | [03 – Pipelines host](docs/03-pipelines-host.md) |
-| 4 | Create the service principal and application users | [04 – Service principal](docs/04-service-principal.md) |
-| 5 | Create the SharePoint request list | [05 – SharePoint list](docs/05-sharepoint-list.md) |
-| 6 | Import the solution, connect it and turn on the flows | [06 – Import the solution](docs/06-import-solution.md) |
-| 7 | Create the pipeline and stage | [07 – Pipeline and stage](docs/07-pipeline-and-stage.md) |
-| 8 | Onboard the first team | [08 – Onboard a team](docs/08-onboard-a-team.md) |
-| 9 | Run a test deployment | [09 – Deploy and approve](docs/09-deploy-and-approve.md) |
+| **Access to Production** | Makers need maker or admin rights in Production | Makers need none. A service principal imports for them. |
+| **Approval** | Whatever people agree in chat or email | Business owner approves every deployment, in Power Automate Approvals |
+| **Checks before deploy** | Up to the maker | Missing dependencies, connections and variables are checked by the pipeline; notes, change reference and self-approval by the kit |
+| **Consistency** | Easy to import unmanaged, the wrong file or the wrong version | The pipeline exports a managed solution from the Sandbox and keeps that exact artifact |
+| **History** | Files on someone's laptop | Every run, solution artifact, approver and reason stored in the host |
+| **Who can deploy where** | Anyone with access to both environments | Only the people the pipeline is shared with, only to its target |
+| **Effort** | Export, download, upload, import, configure, every time | Select **Deploy**, add notes, wait for approval |
 
-Reference:
-[10 – Validation rules](docs/10-validation-rules.md) ·
-[11 – App and dashboards](docs/11-dashboards.md) ·
-[12 – Troubleshooting](docs/12-troubleshooting.md) ·
-[13 – Upgrade](docs/13-upgrade.md) ·
-[14 – Preparing Copilot Studio agents](docs/14-copilot-studio-agents.md)
+Power Platform pipelines give you the deployment engine. **This kit adds the governance around it**: request approval, auto-build, deployment approvals, validation, notifications and reporting.
 
-**Before you start:** check that the host's data policies (DLP) allow Dataverse, Office 365 Outlook, Approvals and SharePoint together, and plan to change the two scheduled flows from India Standard Time to your time zone ([06](docs/06-import-solution.md)).
+## What the kit adds
 
-**Full walkthrough:** [Copilot Studio Agent Deployment: The Proven 2026 Guide](https://www.wrvishnu.com/copilot-studio-agent-deployment/) explains why each piece exists, with screenshots.
+**1. Onboarding.** From a request to a ready pipeline.
+- Teams request a pipeline in a **SharePoint list**, with attachments.
+- The platform team gets an approval with only **Approve** and **Reject**.
+- **Auto-build** (optional): on approval, the kit registers the environments, creates the pipeline and a delegated stage, and shares it with the team.
+- The team gets a *pipeline is ready* email that tells them which pipeline to select.
 
-## How it fits together
+**2. Deployment governance.** From **Deploy** to Production.
+- **Validation** rejects bad requests at once: no notes, no valid `{ChangeRef:…}`, no completed pipeline request, or the deployer approving their own change.
+- The **BU owner approves** each deployment. The approval lists the solution components, versions and environment variables.
+- **Delegated deployment**: the service principal imports, so makers never touch Production.
+- **Reminders** for pending approvals and a **result email** when the deployment finishes.
 
-```text
-SharePoint request list ──► PipelineRequestMover ──► Pipeline Deployments (Dataverse)
-                                                        │  platform team creates the pipeline
-                                                        ▼  and sets Status = Completed
-                                              PipelineStatusSync ──► list item Completed + email
+**3. Visibility.** Everything is in the Pipeline Governance app.
 
-Maker selects Deploy ──► OnApprovalStarted ──► PipelineDeployer
-                                                 ├─ validation fails ─► reject + email to requester
-                                                 └─ valid ─► approval to BU owner (email + card)
-                                                               ├─ approved ─► import as service principal
-                                                               └─ rejected ─► deployment stops
-OnDeploymentCompleted ──► PipelineDeploymentCompleted ──► result email + approval history
-Weekdays 09:00 ──► PipelineApprovalReminder ──► reminder for pending approvals
-```
+## Pipeline Governance app
 
-## Requirements at a glance
+A model-driven app in the pipelines host, included in the kit. It is the platform team's single place to see and manage everything.
 
-- Power Platform pipelines with a dedicated host environment.
-- Sandbox and Production enabled as **managed environments**, with licences for the people who use them. See [prerequisites](docs/01-prerequisites.md).
-- A Microsoft Entra service principal for delegated deployment.
-- A SharePoint Online site for the request list.
-- Power Automate Premium (or Power Apps Premium) for the account that owns the flows.
+![Deployment Approvals in the Pipeline Governance app](images/11-all-approvals.png)
 
-## Support and contributions
+| Area | What you see |
+|---|---|
+| **Dashboards** | Pending approvals (and those older than 3 days), all approvals, failed deployments, requests, pipelines and stages |
+| **Pipeline Requests** | Every request from the SharePoint list, its status, BU owner and deployment users |
+| **Deployment Approvals** | Every deployment: who asked, who approved or rejected, when and why, including automatic rejections |
+| **View components** | What was in each deployment: components, versions and environment variables |
+| **Pipeline Stage Runs** · **Deployment Environments** | The pipeline's own run records and environments |
 
-This is a community kit, provided as is. Test it in a non-production tenant first. Issues and pull requests are welcome.
+Auditing is on for the kit's tables, so approval history can't change without a trace. More: [11 – App and dashboards](docs/11-dashboards.md).
 
-## Licence
+## How it works
 
-[MIT](LICENSE)
+| Getting a pipeline | Deploying a solution |
+|---|---|
+| 1. A team adds a request to the SharePoint list | 1. A maker selects **Deploy** on the pipeline |
+| 2. The platform team **approves** or **rejects** it | 2. The kit checks the request; a bad one is rejected with the reason |
+| 3. The kit builds the pipeline and stage and shares them | 3. The **BU owner** approves or rejects |
+| 4. The team gets the *pipeline is ready* email | 4. The service principal imports into Production |
+| A rejected request gets the platform team's comment by email | 5. The maker gets the result by email |
+
+## Set it up
+
+**You need:** Sandbox and Production as managed environments · a pipelines host · a service principal · **one kit service account** (licensed user that owns all kit connections and flows) · a SharePoint site. Details in [01 – Prerequisites](docs/01-prerequisites.md).
+
+1. [Prerequisites](docs/01-prerequisites.md): licences, roles, data policies
+2. [Environments](docs/02-environments.md): Sandbox, Production, host
+3. [Pipelines host](docs/03-pipelines-host.md): install pipelines
+4. [Service principal](docs/04-service-principal.md): for delegated deployment
+5. [Kit service account](docs/04a-kit-service-account.md): the account the kit runs as
+6. [SharePoint list](docs/05-sharepoint-list.md): where teams request pipelines
+7. [Import the solution](docs/06-import-solution.md): signed in as the kit service account
+8. [Onboard a team](docs/08-onboard-a-team.md): first request, approve, pipeline is built
+9. [Deploy and approve](docs/09-deploy-and-approve.md): first test deployment
+
+## Download
+
+| File | Use it when |
+|---|---|
+| [**PipelineGovernanceKit_1_1_0_0_managed.zip**](solution/PipelineGovernanceKit_1_1_0_0_managed.zip) | You want to use the kit. **Recommended.** |
+| [PipelineGovernanceKit_1_1_0_0.zip](solution/PipelineGovernanceKit_1_1_0_0.zip) | You want to change it |
+
+Upgrading from 1.0.0.x? See [13 – Upgrade](docs/13-upgrade.md#upgrading-from-100x-to-1100).
+
+## Documentation
+
+| Setup | Daily use | Reference |
+|---|---|---|
+| [01](docs/01-prerequisites.md) – [06](docs/06-import-solution.md) (above) | [08 – Onboard a team](docs/08-onboard-a-team.md) | [10 – Validation rules](docs/10-validation-rules.md) |
+| [07 – Pipeline and stage by hand](docs/07-pipeline-and-stage.md) | [09 – Deploy and approve](docs/09-deploy-and-approve.md) | [12 – Troubleshooting](docs/12-troubleshooting.md) |
+| [14 – Preparing Copilot Studio agents](docs/14-copilot-studio-agents.md) | [11 – App and dashboards](docs/11-dashboards.md) | [13 – Upgrade](docs/13-upgrade.md) |
+
+## Support
+
+A community kit, provided as is. Test it in a non-production tenant first. Issues and pull requests are welcome.
+
+Licence: [MIT](LICENSE)

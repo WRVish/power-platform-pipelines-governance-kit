@@ -25,9 +25,11 @@ Create a blank list named **PipelineDeployments** and add these columns. Create 
 | TargetEnviornment | Single line of text | Yes | **Environment ID** (GUID) of Production |
 | BuOnwer | Person | Yes | The approver for this pipeline. Must not be the person who deploys. |
 | DeploymentUsers | Person, allow multiple | Yes | Makers who will deploy |
-| Status | Choice: `Pending`, `Submitted`, `Error`, `Completed` | No | Default `Pending`. The flows set this; requesters leave it. |
+| Status | Choice: `Pending`, `Submitted`, `In review`, `Completed`, `Rejected`, `Error` | No | Default `Pending`. The flows set this; requesters leave it. |
 
 The requester is taken from **Created By**.
+
+Turn on **attachments** (List settings › Advanced settings › Attachments: Enabled). Files attached to a request (design notes, sign-offs) are added to the platform team's approval.
 
 > Screenshot from a working setup; the site name and URL are blurred.
 
@@ -40,14 +42,18 @@ Check the result in **List settings** › **Columns** (1). The names must match 
 | Status | Set by | Meaning |
 |---|---|---|
 | Pending | Default | New request |
-| Submitted | PipelineRequestMover | Copied to Dataverse; waiting for the platform team |
-| Error | PipelineRequestMover | A request for the same source and target already exists, or the copy failed |
-| Completed | PipelineStatusSync | The platform team finished the pipeline; the requester is emailed |
+| Submitted | PipelineRequestMover | Copied to Dataverse |
+| In review | PipelineRequestReview | Waiting for the platform team to approve or reject |
+| Completed | PipelineStatusSync | Pipeline is ready; the requester gets the *pipeline is ready* email |
+| Rejected | PipelineRequestReview | The platform team rejected it; the requester gets the comment by email |
+| Error | PipelineRequestMover or PipelineRequestReview | A request for the same source and target already exists, the copy failed, or auto-build failed |
+
+> Edits to a request after it's submitted are **not** copied to Dataverse. To change the BU owner or deployment users later, edit the request in the **Pipeline Governance** app ([08](08-onboard-a-team.md)).
 
 ## Permissions
 
 - Makers and BU owners: **Contribute** on the list (to add requests).
-- The account used by the kit's SharePoint connection: **Edit** on the list.
+- The kit service account (the kit's SharePoint connection): **Member** (Edit) on the site ([04a](04a-kit-service-account.md)).
 
 ## Note for the next step
 

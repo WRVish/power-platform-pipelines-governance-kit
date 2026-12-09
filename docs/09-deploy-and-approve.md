@@ -3,7 +3,7 @@
 ## Maker: deploy a solution
 
 1. In the Sandbox, open your **unmanaged** solution › **Pipelines**.
-2. Select the pipeline and **Deploy here** on the Production stage.
+2. **Select the correct pipeline** in the pipeline dropdown at the top of the page, the one named in your *pipeline is ready* email. If you can see more than one pipeline, a different one may deploy to a different environment. Then select **Deploy here** on the Production stage.
 3. Review the pre-import check (missing dependencies, connections, environment variables) and fill in connection and variable values for Production.
 4. In **Deployment notes**, describe the change and include **exactly one** change reference:
 
