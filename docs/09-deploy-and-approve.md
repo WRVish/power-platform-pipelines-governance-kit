@@ -48,7 +48,7 @@ The value (for example `CHG0012345`) is stored on the approval and the pipeline 
 4. Approved: the service principal imports the solution into Production. Rejected: the deployment stops, and the requester gets an email with the comment.
 5. When the import finishes, **PipelineDeploymentCompleted** emails the requester the result (succeeded or failed, with the error).
 
-Pending approvals get a reminder email every weekday at 09:00.
+Pending approvals get a reminder email every weekday at 09:00, in the time zone set on PipelineApprovalReminder (India Standard Time unless changed, see [06](06-import-solution.md#3-check-the-schedule-time-zone)).
 
 ## Check the result as a maker
 

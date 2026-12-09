@@ -45,19 +45,34 @@ If one of them is blocked or sits in a different group, the flows that use it ca
 
 1. In the host, open **Power Apps › Solutions › Import solution** and pick the zip.
 2. **Connections:** select the connection for each reference, as in the table above.
-3. **Environment variables:**
+3. **Environment variables:** fill in all six. The import wizard shows them by display name. The zips contain **no values**, so nothing from another tenant comes with them. Full reference: [Environment variables](#environment-variables) below.
 
    | Variable | Value |
    |---|---|
    | Pipeline Kit - SharePoint site URL | `https://<tenant>.sharepoint.com/sites/<site>` |
-   | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments**. The list name also works. |
-   | Pipeline Kit - Platform team approvers | Emails of the people who approve or reject new pipeline requests, separated by `;`. The first to respond decides. |
-   | Pipeline Kit - Kit service account | Email of the kit service account ([04a](04a-kit-service-account.md)) |
-   | Pipeline Kit - Delegated deployment SPN client ID | Application (client) ID of the service principal (04). Used on stages the kit builds. |
-   | Pipeline Kit - Auto-build pipelines | `yes` to build the pipeline and stage automatically when a request is approved; `no` (default) to build them by hand ([07](07-pipeline-and-stage.md)) |
+   | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments** |
+   | Pipeline Kit - Platform team approvers | Emails, separated by `;` |
+   | Pipeline Kit - Kit service account | Email of the kit service account |
+   | Pipeline Kit - Delegated deployment SPN client ID | Application (client) ID of the service principal |
+   | Pipeline Kit - Auto-build pipelines | `yes` or `no` (default `no`) |
 
 4. Select **Import** and wait for it to finish.
 5. **Publish all customizations.**
+
+## Environment variables
+
+| Display name (schema name) | Type | Needed? | Value and example | Used by | If it's wrong or empty |
+|---|---|---|---|---|---|
+| **Pipeline Kit - SharePoint site URL** (`ppps_SharePointSiteUrl`) | Text | **Required** | Site that holds the request list, e.g. `https://contoso.sharepoint.com/sites/PlatformTeam` | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync | New requests aren't picked up; list status isn't updated |
+| **Pipeline Kit - Request list** (`ppps_PipelineRequestList`) | Text | **Required** | List ID (GUID) of **PipelineDeployments**, printed by `Create-RequestList.ps1` or found in list settings ([05](05-sharepoint-list.md#4-copy-the-list-id)). The list name also works. | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync | Same as above |
+| **Pipeline Kit - Platform team approvers** (`ppps_PlatformTeamApprovers`) | Text | **Required** | Emails of the people who approve or reject new pipeline requests, separated by `;`, e.g. `anna@contoso.com;raj@contoso.com`. The first to respond decides. They also get a daily reminder of requests waiting. | PipelineRequestReview, PipelineApprovalReminder | Requests stay *Submitted*; no review is sent |
+| **Pipeline Kit - Kit service account** (`ppps_KitServiceAccount`) | Text | Recommended | Email of the kit service account ([04a](04a-kit-service-account.md)), e.g. `pipeline-kit@contoso.com` | PipelineRequestReview (identity check before auto-build) | Empty: the identity check is skipped. Wrong: auto-build stops with an *Error* |
+| **Pipeline Kit - Delegated deployment SPN client ID** (`ppps_DelegatedSpnClientId`) | Text | **Required for auto-build** | Application (client) ID of the service principal ([04](04-service-principal.md)), e.g. `11111111-2222-3333-4444-555555555555` | PipelineRequestReview (put on every stage it builds) | Empty with auto-build `yes`: the kit **doesn't** build. It emails *pipeline not found* and sends the approval again, as if auto-build were off |
+| **Pipeline Kit - Auto-build pipelines** (`ppps_AutoBuildPipelines`) | Yes/No | Optional (default `no`) | `yes`: on approval the kit registers the environments, creates or reuses the pipeline, creates a delegated stage and shares it ([08](08-onboard-a-team.md#what-auto-build-does-on-approve)). `no`: you build by hand ([07](07-pipeline-and-stage.md)) and approve | PipelineRequestReview | – |
+
+PipelineDeployer, PipelineDeploymentCompleted and the two EnvNameSync flows use no environment variables.
+
+**Change a value later:** in the host, open **Solutions › Default solution › Environment variables** (or the kit solution) › the variable › **Current value**. Then turn the flows that use it off and on, so they pick up the new value.
 
 ## 3. Check the schedule time zone
 
@@ -82,7 +97,7 @@ Turn them on **signed in as the kit service account**. A flow can only be turned
 | 4 | PipelineRequestReview | New request in Dataverse | Sends the request to the platform team (Approve / Reject). On approve, builds the pipeline if auto-build is on. |
 | 5 | PipelineStatusSync | Request set to Completed | Updates the list and sends the *pipeline is ready* email |
 | 6 | PipelineDeploymentCompleted | `OnDeploymentCompleted` | Result email and approval history |
-| 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminders for pending deployment approvals |
+| 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminds BU owners of deployments waiting for their approval, and sends the platform team a list of pipeline requests waiting for review |
 | 8 | **PipelineDeployer** | `OnApprovalStarted` | Validation and the BU owner's approval for each deployment |
 
 ## 5. Start request numbers at PLN001 (once)

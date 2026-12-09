@@ -9,6 +9,7 @@
 - **Deployment Approvals is now Deployment Requests** in the Pipeline Governance app: table, menu, dashboard, views and charts. *Approval Status* is now *Request Status*. Only labels changed; internal names, data and flows are the same.
 - The *PipelineDeployments* table is now shown as **Pipeline Requests** everywhere in the app.
 - Docs: README has a contents list and a table of every guide; guide 04 has step-by-step application user setup for Production and the host.
+- Docs (review): guide 10 rewritten to match the 12 checks PipelineDeployer runs (all failures listed in one message); guide 04 explains the app registration, enterprise application and application user and how to renew the secret; guide 06 has a full environment variable reference; README adds limitations, upkeep, the full prerequisite checklist and a warning for hosts that already have pipelines; troubleshooting and solution README updated.
 
 ## 1.1.0.0 – 2026-12-09
 

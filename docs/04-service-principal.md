@@ -2,12 +2,29 @@
 
 With **delegated deployment**, the pipeline imports the solution as a service principal instead of the maker. Makers need no rights in Production, and the deployment waits for an approval that this kit handles.
 
+## What you create, and why
+
+A **service principal** is an identity for an application, not a person. The pipeline uses it to import solutions into Production, so no maker needs rights there. In Microsoft Entra ID one service principal shows up in three places. You need all three:
+
+| What | Where | What it is | Why the kit needs it |
+|---|---|---|---|
+| **App registration** | Entra admin center › App registrations | The application's definition: its **Application (client) ID**, **Directory (tenant) ID** and **client secret** (or certificate) | The client ID goes on every stage and in the kit's environment variable. The secret lets the kit's *SERVICE PRINCIPAL* connection sign in. |
+| **Enterprise application** | Entra admin center › Enterprise applications | The service principal itself: the instance of the app in your tenant, created with the app registration | Power Platform checks its **owners**. Only an owner of the enterprise application can turn on delegated deployment on a stage, so the people who build stages **and the kit service account** must be owners. |
+| **Application user** | Power Platform admin center › environment › Application users | The service principal as a user in a Dataverse environment, with security roles | In **Production** it imports the solution (System Administrator). In the **host** it records the approve or reject decision (Deployment Pipeline Administrator). |
+
+One service principal can serve all your pipelines. Create one per tenant (or one per business area, if you want to separate them).
+
 ## Steps
 
 > Screenshots are from a working setup. Names, IDs and people are blurred.
 
 
-1. **Create the app registration** in Microsoft Entra ID (Entra admin center › App registrations › New registration). No redirect URI or API permissions are needed.
+1. **Create the app registration.** In the [Microsoft Entra admin center](https://entra.microsoft.com) › **Identity › Applications › App registrations › New registration**:
+   - **Name:** something clear, e.g. `Power Platform Pipelines Deployer`.
+   - **Supported account types:** *Accounts in this organizational directory only* (single tenant).
+   - **Redirect URI:** leave empty. No API permissions are needed.
+
+   Select **Register**. Entra creates the matching **enterprise application** (the service principal) at the same time.
 2. **Create a client secret or certificate** (Certificates & secrets). Store it in your vault. Note the expiry date and plan rotation.
 
    ![App registration overview](../images/04-app-registration.png)
@@ -18,7 +35,7 @@ With **delegated deployment**, the pipeline imports the solution as a service pr
    | 2 | **Directory (tenant) ID**: needed for the service principal connection (06) |
    | 3 | **Certificates & secrets**: create the secret here |
    | 4 | **Managed application in local directory**: opens the *enterprise application*, where you add owners in the next step |
-3. **Add owners to the enterprise application.** In Entra › **Enterprise applications** (not App registrations) › your app › Owners, add the people who will configure pipeline stages **and the kit service account** ([04a](04a-kit-service-account.md)). Only an owner can turn on delegated deployment, and the kit builds stages as the service account. Add at least two people as well.
+3. **Add owners to the enterprise application.** In Entra › **Enterprise applications** (not App registrations) › your app › Owners, add the people who will configure pipeline stages **and the kit service account** ([04a](04a-kit-service-account.md)). Add the same people as owners of the **app registration** (App registrations › your app › Owners) too. Only an owner can turn on delegated deployment, and the kit builds stages as the service account. Add at least two people as well.
 
    ![Owners of the enterprise application](../images/04-enterprise-app-owners.png)
 
@@ -44,6 +61,18 @@ With **delegated deployment**, the pipeline imports the solution as a service pr
    Select the application user to check its **Security roles** (1). The screenshot is from the host, so it shows **Deployment Pipeline Administrator**; in Production it must show **System Administrator**.
 
 5. Note the **Application (client) ID**, **Directory (tenant) ID** and the secret. You need them for the service principal connection in step 06 and the stage in step 07.
+
+## Keep it working: secret expiry
+
+The client secret expires (Entra lets you choose up to 24 months). When it expires, the kit's *Pipeline Kit - Dataverse (SERVICE PRINCIPAL)* connection stops working, and **every approve or reject fails**: deployments stay pending or end in error.
+
+Before it expires:
+
+1. Create a new secret on the app registration (**Certificates & secrets › New client secret**).
+2. In the host, signed in as the kit service account, open **Power Automate › Connections**, find the service principal Dataverse connection, and update it with the new secret (or create a new one and select it on the connection reference).
+3. Delete the old secret.
+
+Put the expiry date in your team calendar. A certificate instead of a secret works the same way.
 
 Microsoft guide: [Deploy pipelines as a service principal](https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup)
 

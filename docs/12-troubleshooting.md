@@ -2,9 +2,10 @@
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Every deployment is rejected with "No completed pipeline request was found…" | No request row with Status = Completed for that source and target, or the IDs in the request are names, not GUIDs | Fix the row in **Pipeline Deployments** ([08](08-onboard-a-team.md)) |
+| Every deployment is rejected with "No pipeline request was found for the source environment…" or "…has status …, not Completed" | No request for that Sandbox and Production, the request isn't **Completed**, or the IDs in the request are names, not GUIDs | Add or fix the request in **Pipeline Requests** ([08](08-onboard-a-team.md)). Messages are listed in [10](10-validation-rules.md) |
+| Deployments of a pipeline you had before the kit are all rejected | That Sandbox and Production pair has no Completed request in the kit | Submit a request for the pair and approve it; the kit finds the existing pipeline and marks it Completed ([08](08-onboard-a-team.md#what-auto-build-does-on-approve)) |
 | "You cannot approve your own deployment" | The deployer is the BU owner on the request | Another person deploys, or change **BuOnwer** on the request |
-| Deployment stays *Pending approval*, no email | PipelineDeployer is off, or its trigger connection is broken | Check the flow is On and the run history. Turn it on as the service principal connection owner. |
+| Deployment stays *Pending approval*, no email | PipelineDeployer is off, or its trigger connection is broken | Check the flow is On and the run history. Turn it on signed in as the kit service account. |
 | Approve or reject fails in PipelineDeployer (`UpdateApprovalStatus`) | The connection picked for **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** is a user connection, or the stage uses a different service principal | Recreate the connection with **Connect with service principal** using the stage's client ID |
 | "Not an owner of the service principal" when saving the stage | You are owner of the app registration only | Add yourself as owner of the **enterprise application** |
 | Approver cannot find the approval | Approvals live in the host environment | Use the link in the approval email |
@@ -21,6 +22,9 @@
 | Request comment says *share by hand* | That deployment user isn't a user in the host | Add them with **Deployment Pipeline User** and share the pipeline by hand |
 | Approved, but the approval comes back with *pipeline not found* | Auto-build is off and the pipeline or stage for that Sandbox and Production doesn't exist yet | Build it ([07](07-pipeline-and-stage.md)), then approve again |
 | Can't save or turn on a kit flow: *ConnectionAuthorizationFailed* | You're signed in as someone other than the owner of its connections | Sign in as the kit service account |
+| Every approve or reject fails; the service principal connection shows an error | The service principal's client secret expired | Create a new secret and update the connection ([04](04-service-principal.md#keep-it-working-secret-expiry)) |
+| All kit flows fail with a connection or sign-in error | The kit service account's password changed, MFA was reset, or the account is disabled | Sign in as the account, open **Power Automate › Connections**, fix each connection marked with an error, then check the flows are On |
+| Auto-build is `yes`, but approving sends *pipeline not found* | *Delegated deployment SPN client ID* is empty | Fill it in ([06](06-import-solution.md#environment-variables)), turn PipelineRequestReview off and on, then approve again |
 | Reminder emails arrive at the wrong hour | Schedule time zone | Change the time zone on PipelineApprovalReminder ([06](06-import-solution.md)) |
 
 ## A request went to Error

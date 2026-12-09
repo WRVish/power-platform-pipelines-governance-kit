@@ -28,7 +28,7 @@ When **Pipeline Kit - Auto-build pipelines** is `yes`, approving a request runs 
 
 If a step fails, the request goes to **Error** and the platform team gets an email with the reason. Fix the cause, then see [12 – Troubleshooting](12-troubleshooting.md#a-request-went-to-error) to finish it.
 
-If a pipeline and stage for the same Sandbox and Production already exist, approving simply marks the request **Completed**.
+If a pipeline and stage for the same Sandbox and Production already exist (found by environment, not by name), approving simply marks the request **Completed** and builds nothing. Use this to bring pipelines you already had under the kit.
 
 ## The pipeline is ready email
 

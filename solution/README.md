@@ -13,11 +13,11 @@ Import into the **pipelines host**, signed in as the [kit service account](../do
 
 | Type | Components |
 |---|---|
-| Tables | Deployment Approval (`cr894_deploymentapproval`), Pipeline Deployments (`cr894_pipelinedeployments`) |
+| Tables | Deployment Requests (`cr894_deploymentapproval`): one row per deployment · Pipeline Requests (`cr894_pipelinedeployments`): one row per pipeline request, with the autonumber **Request Number** (`ppps_requestnumber`, PLN001…) |
 | Cloud flows | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync, PipelineDeployer, PipelineDeploymentCompleted, PipelineApprovalReminder, PipelineEnvNameSync - Full, PipelineEnvNameSync - Missing Names |
 | Connection references | Pipeline Kit - Dataverse (kit service account), Pipeline Kit - Dataverse (kit service account, deployer trigger), Pipeline Kit - Dataverse (SERVICE PRINCIPAL), Pipeline Kit - Outlook (sending mailbox), Pipeline Kit - Approvals (kit service account), Pipeline Kit - SharePoint (request list) |
-| Environment variables | Pipeline Kit - SharePoint site URL, Pipeline Kit - Request list, Pipeline Kit - Platform team approvers, Pipeline Kit - Kit service account, Pipeline Kit - Delegated deployment SPN client ID, Pipeline Kit - Auto-build pipelines (no values included; auto-build defaults to `no`) |
-| Model-driven app | Pipeline Governance, with Pipeline Dashboard and Pipeline Approvals dashboards |
+| Environment variables | Pipeline Kit - SharePoint site URL, Pipeline Kit - Request list, Pipeline Kit - Platform team approvers, Pipeline Kit - Kit service account, Pipeline Kit - Delegated deployment SPN client ID, Pipeline Kit - Auto-build pipelines (no values included; auto-build defaults to `no`). See the [full reference](../docs/06-import-solution.md#environment-variables). |
+| Model-driven app | Pipeline Governance, with the Pipeline Dashboard and Deployment Requests dashboards |
 | Web resources | `cr894_deploymentcomponents.html` (components view), `cr894_deploymentcomponents_cmd.js` (command script) |
 | Commands | View components (list, sub-grid and form) |
 

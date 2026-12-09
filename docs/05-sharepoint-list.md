@@ -92,7 +92,8 @@ Open **List settings**. The list ID is the GUID in the browser address after `Li
 
 ## Permissions
 
-- Makers and BU owners: **Contribute** on the list (to add requests).
+- People who request pipelines (usually makers or team leads): **Contribute** on the list.
+- BU owners and others who only need to see requests: **Read**.
 - The kit service account (the kit's SharePoint connection): **Member** (Edit) on the site ([04a](04a-kit-service-account.md)).
 
 ## Note for the next step

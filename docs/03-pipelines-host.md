@@ -16,7 +16,7 @@ The host stores pipelines, stages, run history and artifacts. This kit is instal
 
    **Install app** (1) starts the install. Search the list for *Pipelines*: **Power Platform Pipelines** must show **Installed** (2).
 3. In the host, give the platform team the **Deployment Pipeline Administrator** role.
-4. The Sandbox and Production are linked to this host when you register them in the **Deployment Pipeline Configuration** app in step 07. An environment can belong to only one host.
+4. The Sandbox and Production are linked to this host when they're registered as environment records: by the kit when it auto-builds a pipeline ([08](08-onboard-a-team.md)), or by you in the **Deployment Pipeline Configuration** app ([07](07-pipeline-and-stage.md)). An environment can belong to only one host.
 
 Microsoft guide: [Set up pipelines](https://learn.microsoft.com/power-platform/alm/set-up-pipelines) · [Custom host](https://learn.microsoft.com/power-platform/alm/custom-host-pipelines)
 

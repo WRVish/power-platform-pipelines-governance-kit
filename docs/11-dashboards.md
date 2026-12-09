@@ -22,7 +22,7 @@ Deployment request views use the same column order: Pipeline Name, Stage Name, S
 
 ### View components
 
-Open an approval (select its name in any list) and select **View components** (1) on the form's command bar. The **Components** tab (2) on the same form shows the same view.
+Open a deployment request (select its name in any list) and select **View components** (1) on the form's command bar. The **Components** tab (2) on the same form shows the same view.
 
 ![Deployment request form](../images/11-approval-form.png)
 

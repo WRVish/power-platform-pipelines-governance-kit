@@ -18,10 +18,10 @@ Pipelines, stages and environment records are **data in the host**, not solution
 | Record | Pattern | Example |
 |---|---|---|
 | Environments | The environment's display name | `HR-Sandbox`, `HR-Production` |
-| Pipeline | `<team>-SND-PRD` | `HR-Agent-SND-PRD` |
-| Stage | `<pipeline>-DPLSTG` (auto-build uses this) | `HR-Agent-SND-PRD-DPLSTG` |
+| Pipeline | The request's name, including its number | `PLN001-HR-Agent-SND-PRD` |
+| Stage | `<pipeline>-DPLSTG` (auto-build uses this) | `PLN001-HR-Agent-SND-PRD-DPLSTG` |
 
-Use the same pipeline name as the team's request, including its number (`PLN001-…`), as shown in the SharePoint list and the Pipeline Governance app ([08](08-onboard-a-team.md)), so the two are easy to match.
+Use the same pipeline name as the team's request, including its number (`PLN001-…`), as shown in the SharePoint list and the Pipeline Governance app ([08](08-onboard-a-team.md)), so the two are easy to match. The kit itself doesn't match by name: it finds a pipeline by its **Sandbox and Production**, so any name works.
 
 ## 1. Open the Deployment Pipeline Configuration app
 
@@ -71,7 +71,7 @@ An environment can belong to only one host. Its type (development or target) can
 
    | Field | Value |
    |---|---|
-   | Name (1) | e.g. `HR-Agent-SND-PRD` |
+   | Name (1) | e.g. `PLN001-HR-Agent-SND-PRD` |
    | Description | Optional: team, business owner |
    | AI deployment notes (2) | **Enabled** lets makers draft deployment notes with AI. They still need to add the `{ChangeRef:…}` line ([09](09-deploy-and-approve.md)) |
    | Allow redeployments of older versions (3) | **Enabled** lets you roll back by redeploying an earlier version from run history. Recommended |
@@ -87,7 +87,7 @@ An environment can belong to only one host. Its type (development or target) can
 
    | Field | Value |
    |---|---|
-   | Name | e.g. `HR-Agent-SND-PRD-STG` |
+   | Name | e.g. `PLN001-HR-Agent-SND-PRD-DPLSTG` |
    | Deployment Pipeline (1) | This pipeline (filled in for you) |
    | Previous Deployment Stage (2) | **Empty** for a single Sandbox → Production stage. If you add a Test stage later, set Production's previous stage to Test |
    | Target Deployment Environment ID (3) | **Production** |

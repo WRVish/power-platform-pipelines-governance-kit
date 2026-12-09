@@ -5,7 +5,7 @@
 **Version 1.1.0.1** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
 
 
-**Contents:** [Objective](#objective) · [Why pipelines](#why-pipelines-not-manual-export-and-import) · [How it works](#how-it-works) · [What the kit adds](#what-the-kit-adds) · [Pipeline Governance app](#pipeline-governance-app) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [Download](#download) · [Documentation](#documentation) · [Support](#support)
+**Contents:** [Objective](#objective) · [Why pipelines](#why-pipelines-not-manual-export-and-import) · [How it works](#how-it-works) · [What the kit adds](#what-the-kit-adds) · [Pipeline Governance app](#pipeline-governance-app) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [Limitations](#limitations) · [Keep it running](#keep-it-running) · [Download](#download) · [Documentation](#documentation) · [Support](#support)
 
 ---
 
@@ -107,12 +107,16 @@ The managed solution imports into a **pipelines host** in your own tenant. Have 
 | 1 | **Sandbox and Production are managed environments**, in the same region as the host, and not linked to another pipelines host | [02](docs/02-environments.md) |
 | 2 | **Premium licences** for makers in those environments, and Power Automate Premium for the kit service account | [01](docs/01-prerequisites.md) |
 | 3 | **A custom pipelines host** with the **Power Platform Pipelines** app installed and **up to date** (the kit needs version 9.2.26111 or later). The Microsoft-managed platform host can't take custom solutions. | [03](docs/03-pipelines-host.md) |
-| 4 | **A service principal**, added as an application user with System Administrator in Production | [04](docs/04-service-principal.md) |
-| 5 | **A kit service account**: System Administrator in the host and owner of the service principal. You import the kit signed in as this account. | [04a](docs/04a-kit-service-account.md) |
+| 4 | **A service principal**: an app registration with a client secret; you, the stage builders and the kit service account as **owners of the enterprise application**; and an **application user** in Production (System Administrator) and in the host (Deployment Pipeline Administrator) | [04](docs/04-service-principal.md) |
+| 5 | **A kit service account**: a licensed user with a mailbox; System Administrator in the host; owner of the service principal; Member of the SharePoint site. You import the kit signed in as this account. | [04a](docs/04a-kit-service-account.md) |
 | 6 | **The SharePoint request list**, by script or by hand | [05](docs/05-sharepoint-list.md) |
 | 7 | **A data policy** on the host that allows Dataverse, Office 365 Outlook, Approvals and SharePoint in the same group | [01](docs/01-prerequisites.md#data-policies-dlp) |
 
-During the import you pick **6 connections** and fill in **6 environment variables** ([06](docs/06-import-solution.md)).
+| 8 | **Makers** who will deploy: maker access in the Sandbox and the **Deployment Pipeline User** role in the host. The kit doesn't assign roles. | [08](docs/08-onboard-a-team.md#deployment-users) |
+
+During the import you pick **6 connections** ([06](docs/06-import-solution.md#1-create-the-connections-first)) and fill in **6 environment variables** ([full reference](docs/06-import-solution.md#environment-variables)).
+
+> **Already have pipelines in this host?** Once the kit is on, it handles **every** delegated-deployment approval in the host. A pipeline whose Sandbox and Production have no **Completed** pipeline request in the kit will have every deployment rejected (*No pipeline request was found…*). Before you turn on PipelineDeployer, add a request for each existing Sandbox and Production pair to the SharePoint list and approve it. The kit finds the existing pipeline and stage, builds nothing new, and marks the request **Completed** ([08](docs/08-onboard-a-team.md#what-auto-build-does-on-approve)).
 
 ## Set it up
 
@@ -125,6 +129,27 @@ During the import you pick **6 connections** and fill in **6 environment variabl
 7. [Import the solution](docs/06-import-solution.md): signed in as the kit service account
 8. [Onboard a team](docs/08-onboard-a-team.md): first request, approve, pipeline is built
 9. [Deploy and approve](docs/09-deploy-and-approve.md): first test deployment
+
+## Limitations
+
+| Limitation | What to do |
+|---|---|
+| One stage per pipeline (Sandbox → Production) is built automatically | Add a Test/UAT stage by hand ([07](docs/07-pipeline-and-stage.md)) |
+| One active request per Sandbox and Production pair | Reject the old request before submitting a new one |
+| Edits to a SharePoint item after it's submitted aren't copied | Edit the request in the Pipeline Governance app |
+| The kit doesn't assign security roles | Give makers **Deployment Pipeline User** yourself ([08](docs/08-onboard-a-team.md#deployment-users)) |
+| Notifications are email only | – |
+| Scheduled flows use **India Standard Time** | Change the time zone after import ([06](docs/06-import-solution.md#3-check-the-schedule-time-zone)) |
+| The change reference format is checked, not looked up | Connect your ITSM tool ([10](docs/10-validation-rules.md#extending-the-rules)) |
+
+## Keep it running
+
+| What | When | How |
+|---|---|---|
+| **Service principal secret** | Before it expires | Every approve or reject fails once it expires. Renew it and update the connection ([04](docs/04-service-principal.md#keep-it-working-secret-expiry)) |
+| **Kit service account** | Password change, MFA reset, account disabled | Its connections stop and every kit flow fails. Fix the connections signed in as the account ([12](docs/12-troubleshooting.md)) |
+| **Flow run history** | Weekly | Check the eight kit flows for failed runs (Power Automate › the flow › Run history) |
+| **New versions** | When released | See the [CHANGELOG](CHANGELOG.md) and [13 – Upgrade](docs/13-upgrade.md) |
 
 ## Download
 

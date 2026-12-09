@@ -29,6 +29,6 @@ Import and choose **Upgrade**. No new connections or variables. After import, ch
 
 ## Uninstall
 
-1. Turn off the flows.
-2. Delete the **Pipeline Governance Kit** solution (managed). This deletes the two tables **and their data**. Export the data first if you need it.
-3. Turn off delegated deployment on the stage, or approvals will wait with no flow to handle them.
+1. Turn off delegated deployment on every stage that uses it (or delete those stages). Otherwise deployments wait for an approval that nothing handles.
+2. Turn off the kit's flows.
+3. Delete the **Pipeline Governance Kit** solution (managed). This deletes the two tables **and their data**. Export the data first if you need it.
