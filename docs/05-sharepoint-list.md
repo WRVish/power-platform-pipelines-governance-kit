@@ -4,38 +4,78 @@ Teams request a pipeline by adding an item to the **PipelineDeployments** list. 
 
 > **Keep the column names exactly as below, including the misspellings** (`SourceEnviornment`, `TargetEnviornment`, `BuOnwer`). The flows use these internal names.
 
-## Option A – Import the template (recommended)
+Create the list in one of two ways. Both give the same result.
 
-```powershell
-Install-Module PnP.PowerShell -Scope CurrentUser
-Connect-PnPOnline -Url https://<tenant>.sharepoint.com/sites/<site> -Interactive -ClientId <your-pnp-app-id>
-Invoke-PnPSiteTemplate -Path ./sharepoint/PipelineDeployments.xml
-```
+| Option | Use it when |
+|---|---|
+| **A – PowerShell script** (recommended) | You can run PowerShell 7 and are a site owner |
+| **B – By hand** | You can't run scripts, or want to see each setting |
 
-Or run [`sharepoint/Create-RequestList.ps1`](../sharepoint/Create-RequestList.ps1), which does the same and prints the list ID.
+## Option A – PowerShell script
 
-## Option B – Create it by hand
+**You need:** PowerShell 7, **Site owner** on the SharePoint site, and an Entra app registration for PnP sign-in (one-time, see below).
 
-Create a blank list named **PipelineDeployments** and add these columns. Create each column with the exact name first (that sets the internal name), then rename the display name if you want.
+1. Install PnP PowerShell:
 
-| Column (internal name) | Type | Required | Notes |
-|---|---|---|---|
-| Title | Single line of text | Yes | Pipeline name, e.g. `HR-Agent-SND-to-PRD` |
-| SourceEnviornment | Single line of text | Yes | **Environment ID** (GUID) of the Sandbox |
-| TargetEnviornment | Single line of text | Yes | **Environment ID** (GUID) of Production |
-| BuOnwer | Person | Yes | The approver for this pipeline. Must not be the person who deploys. |
-| DeploymentUsers | Person, allow multiple | Yes | Makers who will deploy |
-| Status | Choice: `Pending`, `Submitted`, `In review`, `Completed`, `Rejected`, `Error` | No | Default `Pending`. The flows set this; requesters leave it. |
+   ```powershell
+   Install-Module PnP.PowerShell -Scope CurrentUser
+   ```
 
-The requester is taken from **Created By**.
+2. One-time only: create the Entra app that PnP signs in with, and copy its **Client ID**. A tenant admin may need to consent.
 
-Turn on **attachments** (List settings › Advanced settings › Attachments: Enabled). Files attached to a request (design notes, sign-offs) are added to the platform team's approval.
+   ```powershell
+   Register-PnPEntraIDAppForInteractiveLogin -ApplicationName "PnP PowerShell" -Tenant <tenant>.onmicrosoft.com -Interactive
+   ```
+
+3. From the repo folder, run the script:
+
+   ```powershell
+   ./sharepoint/Create-RequestList.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/<site> -ClientId <client-id>
+   ```
+
+The script applies [`PipelineDeployments.xml`](../sharepoint/PipelineDeployments.xml) (columns, Status choices, attachments, versioning and the default view). It then prints the **site URL** and **list ID** you enter when you import the solution.
+
+## Option B – By hand
+
+### 1. Create the list
+
+**Site contents › New › List › Blank list**, then apply these settings:
+
+| Setting | Value | Where |
+|---|---|---|
+| Name | `PipelineDeployments` | When you create the list |
+| Description | `Requests for new Power Platform pipelines` | When you create the list |
+| Attachments | **Enabled** | List settings › Advanced settings |
+| Versioning | On, keep 50 versions | List settings › Versioning settings |
+
+### 2. Add the columns
+
+Create each column with the **internal name** exactly as shown, including the misspellings (`SourceEnviornment`, `TargetEnviornment`, `BuOnwer`). The flows use these names. You can change the display name afterwards.
+
+| # | Internal name | Type | Required | Settings | What to enter | Used by |
+|---|---|---|---|---|---|---|
+| 1 | `Title` | Single line of text | Yes | Exists already | Pipeline name, e.g. `HR-Agent-SND-to-PRD`. The kit adds the request number in front: `PLN001-HR-Agent-SND-to-PRD`. | Pipeline name |
+| 2 | `SourceEnviornment` | Single line of text | Yes | Max 255 characters | **Environment ID** (GUID) of the Sandbox | Pipeline source |
+| 3 | `TargetEnviornment` | Single line of text | Yes | Max 255 characters | **Environment ID** (GUID) of Production | Pipeline stage target |
+| 4 | `BuOnwer` | Person or Group | Yes | People only; allow multiple: **No** | The person who approves deployments. Must not be a deployer. | Deployment approvals |
+| 5 | `DeploymentUsers` | Person or Group | Yes | People only; allow multiple: **Yes** | The makers who will deploy | Pipeline sharing |
+| 6 | `Status` | Choice | No | Choices in this order: `Pending`, `Submitted`, `In review`, `Completed`, `Rejected`, `Error`. Default `Pending`. Drop-down; no fill-in choices. | Leave it: the flows set it | Request status |
+
+**Created By** (built in) is used as the requester.
+
+### 3. Set the default view
+
+Edit **All Items** to show Title, SourceEnviornment, TargetEnviornment, BuOnwer, DeploymentUsers, Status, Created By and Created, sorted by **Created**, newest first.
 
 > Screenshot from a working setup; the site name and URL are blurred.
 
 ![List settings showing the columns](../images/05-list-columns.png)
 
 Check the result in **List settings** › **Columns** (1). The names must match the table above, including the misspellings.
+
+### 4. Copy the list ID
+
+Open **List settings**. The list ID is the GUID in the browser address after `List=`, between `%7B` and `%7D`.
 
 ## Status values
 

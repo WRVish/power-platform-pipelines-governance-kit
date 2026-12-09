@@ -4,7 +4,7 @@ PipelineDeployer checks every deployment request before it creates an approval. 
 
 | # | Check | Message shown to the requester |
 |---|---|---|
-| 1 | The pipeline's approval step is pending | Approval status is not pending (10). |
+| 1 | The pipeline's approval step is pending | Request status is not pending (10). |
 | 2 | A pipeline request with **Status = Completed** exists for this source and target environment | No completed pipeline request was found for this source and target environment. |
 | 3 | Deployment notes are not empty | Deployment notes are required. Please add notes describing the change and deploy again. |
 | 4 | Only one change reference | Deployment notes must contain only one change reference. Found *n*. |
@@ -16,7 +16,7 @@ PipelineDeployer checks every deployment request before it creates an approval. 
 ## What happens on a failed check
 
 - The deployment is **rejected** through the service principal connection (status 30), with the message as the reason.
-- A row is added to **Deployment Approval** with status *Rejected* and *Responded By = Automated validation*.
+- A row is added to **Deployment Requests** with status *Rejected* and *Responded By = Automated validation*.
 - The requester gets a **validation failed** email with the reason. It contains no links.
 
 ## What happens if the flow fails or the approval times out

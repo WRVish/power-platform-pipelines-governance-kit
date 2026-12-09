@@ -7,6 +7,8 @@ Import `PipelineGovernanceKit` into the **pipelines host**, **signed in as the k
 | `solution/PipelineGovernanceKit_x_y_z_w_managed.zip` | You want to use the kit as is. Recommended. |
 | `solution/PipelineGovernanceKit_x_y_z_w.zip` | You want to change the flows, app or tables. |
 
+> **Before you start:** check the [Before you import](../README.md#before-you-import) list. The most common import failure is an out-of-date **Power Platform Pipelines** app in the host: the kit needs version 9.2.26111 or later ([03](03-pipelines-host.md)).
+
 ## 1. Create the connections first
 
 Sign in to the host as the **kit service account** and create these connections (**Power Automate › Connections › New connection**). You pick them during import.
@@ -83,12 +85,26 @@ Turn them on **signed in as the kit service account**. A flow can only be turned
 | 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminders for pending deployment approvals |
 | 8 | **PipelineDeployer** | `OnApprovalStarted` | Validation and the BU owner's approval for each deployment |
 
-## 5. Security roles
+## 5. Start request numbers at PLN001 (once)
 
-- Platform team: **System Administrator** or a role with read/write on *Deployment Approval* and *Pipeline Deployments* to use the Pipeline Governance app.
+Each pipeline request gets a number (PLN001, PLN002…). Dataverse doesn't carry the starting number in a solution, so in a new host the first request would be **PLN1000**. To start at PLN001, run this once after the import (PowerShell with the Azure CLI, signed in as an admin of the host):
+
+```powershell
+$org = "https://<your-host>.crm.dynamics.com"   # host environment URL
+$token = az account get-access-token --resource $org --query accessToken -o tsv
+Invoke-RestMethod -Method Post -Uri "$org/api/data/v9.2/SetAutoNumberSeed" `
+  -Headers @{ Authorization = "Bearer $token" } -ContentType "application/json" `
+  -Body '{"EntityName":"cr894_pipelinedeployments","AttributeName":"ppps_requestnumber","Value":1}'
+```
+
+Skip this if PLN1000 onwards is fine. Don't run it again later: it would reuse numbers.
+
+## 6. Security roles
+
+- Platform team: **System Administrator** or a role with read/write on *Deployment Request* and *Pipeline Request* to use the Pipeline Governance app.
 - BU owners do not need access to the host to approve. They approve from the email or the Approvals page.
 
-## 6. Check
+## 7. Check
 
 - **Solutions › Pipeline Governance Kit**: no missing components.
 - **Cloud flows**: all eight are **On** and owned by the kit service account.

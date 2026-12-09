@@ -7,7 +7,7 @@ Every pipeline starts with a **pipeline request** in the SharePoint list, and ev
 | # | Who | Does | List status |
 |---|---|---|---|
 | 1 | Requester | Adds an item to the **PipelineDeployments** list: pipeline name, Sandbox ID, Production ID, BU owner, deployment users, optional attachments | Pending |
-| 2 | PipelineRequestMover | Copies the item to the **Pipeline Deployments** table. A second request for the same source and target is stopped. | Submitted (or Error) |
+| 2 | PipelineRequestMover | Copies the item to the **Pipeline Requests** table, gives it the next request number (PLN001, PLN002…) and renames it `PLN001-<Title>`, in the app and in the SharePoint list. A second request for the same source and target is stopped. | Submitted (or Error) |
 | 3 | PipelineRequestReview | Sends a review to the **platform team approvers**: an approval with only **Approve** and **Reject**, plus an email. List attachments are added to the approval. | In review |
 | 4a | Platform team | **Approve.** With auto-build on, the kit builds everything (below). With auto-build off, build the pipeline and stage by hand first ([07](07-pipeline-and-stage.md)), then approve. | Completed |
 | 4b | Platform team | **Reject** with a comment. The requester gets the comment by email (deployment users in copy). | Rejected |
@@ -21,8 +21,8 @@ When **Pipeline Kit - Auto-build pipelines** is `yes`, approving a request runs 
 
 1. **Identity check.** Confirms the flow runs as the account in *Pipeline Kit - Kit service account*. If not, it stops and nothing is created.
 2. **Environment records.** Registers the Sandbox and Production in the host if they aren't registered yet, and waits for validation.
-3. **Pipeline.** Reuses a pipeline with the same name that is already linked to the Sandbox; otherwise creates one named after the request **Title**.
-4. **Stage.** Creates the stage `<Title>-DPLSTG` to Production, with **delegated deployment** as the service principal in *Pipeline Kit - Delegated deployment SPN client ID*.
+3. **Pipeline.** Reuses a pipeline with the same name that is already linked to the Sandbox; otherwise creates one named after the request, e.g. `PLN001-HR-Agent-SND-to-PRD`.
+4. **Stage.** Creates the stage `<pipeline name>-DPLSTG` to Production, with **delegated deployment** as the service principal in *Pipeline Kit - Delegated deployment SPN client ID*.
 5. **Sharing.** Shares the pipeline (read) with the **BU owner** and every **deployment user** who is a user in the host. Anyone who isn't is listed as *share by hand* in the request comment.
 6. **Completed.** The request comment records what was built and who it was shared with.
 

@@ -21,7 +21,7 @@ Pipelines, stages and environment records are **data in the host**, not solution
 | Pipeline | `<team>-SND-PRD` | `HR-Agent-SND-PRD` |
 | Stage | `<pipeline>-DPLSTG` (auto-build uses this) | `HR-Agent-SND-PRD-DPLSTG` |
 
-Use the same pipeline name as the **Title** of the team's request in the SharePoint list ([08](08-onboard-a-team.md)), so the two are easy to match.
+Use the same pipeline name as the team's request, including its number (`PLN001-…`), as shown in the SharePoint list and the Pipeline Governance app ([08](08-onboard-a-team.md)), so the two are easy to match.
 
 ## 1. Open the Deployment Pipeline Configuration app
 

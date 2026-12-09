@@ -9,4 +9,4 @@
 ./Create-RequestList.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/<site> -ClientId <your-pnp-app-id>
 ```
 
-Column reference and the manual alternative: [docs/05-sharepoint-list.md](../docs/05-sharepoint-list.md).
+Prerequisites (PowerShell 7, PnP app registration) and the full column table for creating the list by hand: [docs/05-sharepoint-list.md](../docs/05-sharepoint-list.md).

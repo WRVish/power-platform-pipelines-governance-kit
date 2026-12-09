@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0.1 – 2026-12-09
+
+### New
+- **Request numbers.** Each pipeline request gets the next number (PLN001, PLN002…), and the pipeline is named with it, e.g. `PLN001-HR-Agent-SND-to-PRD`. The number shows in the app, the SharePoint list and every email. Existing requests and pipelines keep their names.
+
+### Changed
+- **Deployment Approvals is now Deployment Requests** in the Pipeline Governance app: table, menu, dashboard, views and charts. *Approval Status* is now *Request Status*. Only labels changed; internal names, data and flows are the same.
+- The *PipelineDeployments* table is now shown as **Pipeline Requests** everywhere in the app.
+- Docs: README has a contents list and a table of every guide; guide 04 has step-by-step application user setup for Production and the host.
+
 ## 1.1.0.0 – 2026-12-09
 
 **Pipeline requests are now approved by the platform team and built by the kit.**
@@ -18,6 +28,7 @@
 - Connection reference display names now say *kit service account* instead of *flow owner*. Logical names are unchanged, so upgrades keep their connections.
 - SharePoint list template: attachments on; new Status values **In review** and **Rejected**.
 - Pipeline Requests form in the app shows **Deployment users** and **Requester**.
+- Docs: README has a *Before you import* checklist and architecture and data flow diagrams; guide 05 gives the PowerShell and by-hand options with the full column table.
 - Docs: README reordered (how it works, before you start, setup in order with who signs in); guides 01, 03–09, 11, 12 and 13 updated for request approval, auto-build and the service account.
 
 ### Removed

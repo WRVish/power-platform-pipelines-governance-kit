@@ -23,16 +23,25 @@ With **delegated deployment**, the pipeline imports the solution as a service pr
    ![Owners of the enterprise application](../images/04-enterprise-app-owners.png)
 
    Check the page says **Enterprise Application** (1) under the name. Open **Owners** (2) › **Add** (3). Owners of the app registration are a separate list and are not enough.
-4. **Create application users** (Power Platform admin center › environment › Settings › Users + permissions › Application users › New app user):
+4. **Add the service principal as an application user** in **Production** and in the **pipelines host**. Without it in Production, every delegated deployment fails at import.
 
-   | Environment | Security role |
-   |---|---|
-   | Pipelines host | Deployment Pipeline Administrator |
-   | Production | System Administrator |
+   | Environment | Security role | Why |
+   |---|---|---|
+   | **Production** (every target environment, including any Test/UAT stage) | **System Administrator** | The service principal imports the solution there |
+   | Pipelines host | **Deployment Pipeline Administrator** | It runs the pipeline and records the approval |
+
+   For each environment:
+
+   1. Open the [Power Platform admin center](https://admin.powerplatform.microsoft.com) › **Manage** › **Environments** › select the environment.
+   2. Select **Settings** › **Users + permissions** › **Application users**.
+   3. Select **+ New app user** › **+ Add an app**, search for the app registration by name or **Application (client) ID**, select it, then **Add**.
+   4. **Business unit:** pick the root business unit (the one with the environment's name).
+   5. **Security roles:** select the pencil, pick the role from the table above, then **Save**.
+   6. Select **Create**. The app user shows in the list with state **Active**.
 
    ![Security roles of the application user in the host](../images/04-app-user-roles.png)
 
-   Select the application user to check its **Security roles** (1). The screenshot is from the host, so it shows **Deployment Pipeline Administrator**.
+   Select the application user to check its **Security roles** (1). The screenshot is from the host, so it shows **Deployment Pipeline Administrator**; in Production it must show **System Administrator**.
 
 5. Note the **Application (client) ID**, **Directory (tenant) ID** and the secret. You need them for the service principal connection in step 06 and the stage in step 07.
 

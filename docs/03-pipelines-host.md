@@ -9,6 +9,8 @@ The host stores pipelines, stages, run history and artifacts. This kit is instal
 
 1. In the Power Platform admin center, open the host environment › **Resources › Dynamics 365 apps › Install app** › **Power Platform Pipelines** › Install. Follow Microsoft's [custom host guide](https://learn.microsoft.com/power-platform/alm/custom-host-pipelines) if your tenant assigns hosts centrally.
 2. Wait until the app shows **Installed**.
+   - **Already installed?** Make sure it's up to date: the kit needs version **9.2.26111** or later. Select the app › **Update** if one is offered. An older version makes the kit's import fail with *missing dependencies*.
+   - Use a **custom host** like this one. The Microsoft-managed *platform host* can't take custom solutions, so the kit can't be installed there.
 
    ![Power Platform Pipelines installed in the host](../images/03-host-pipelines-app.png)
 
