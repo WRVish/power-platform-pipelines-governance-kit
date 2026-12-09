@@ -9,9 +9,15 @@
 5. Data in *Deployment Requests* and *Pipeline Requests* is kept. New columns are added; nothing is removed unless the changelog says so.
 6. After import, check the flows are still **On**. Turn any flow that is off back on as the kit service account.
 
+## Upgrading from 1.1.0.1 to 1.1.0.2
+
+Import and choose **Upgrade**. No new connections or variables. After import, check **PipelineRequestMover** is **On** (turn it on as the kit service account if not).
+
+Request numbers are now given by the flow instead of a Dataverse autonumber. The next request takes the highest existing number + 1, so numbering simply carries on. If you ran the PowerShell seed command from 1.1.0.1, nothing else is needed.
+
 ## Upgrading from 1.1.0.0 to 1.1.0.1
 
-Import and choose **Upgrade**. No new connections or variables. After import, check **PipelineRequestMover** is **On** (turn it on as the kit service account if not). New requests are numbered from PLN1000; to start at PLN001 instead, run the one-time command in [06 – step 5](06-import-solution.md#5-start-request-numbers-at-pln001-once). Existing requests and pipelines keep their names.
+Import and choose **Upgrade**. No new connections or variables. After import, check **PipelineRequestMover** is **On** (turn it on as the kit service account if not). Existing requests and pipelines keep their names. Then upgrade to 1.1.0.2 (below).
 
 ## Upgrading from 1.0.0.x to 1.1.0.0
 

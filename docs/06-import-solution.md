@@ -100,19 +100,11 @@ Turn them on **signed in as the kit service account**. A flow can only be turned
 | 7 | PipelineApprovalReminder | Weekdays 09:00 | Reminds BU owners of deployments waiting for their approval, and sends the platform team a list of pipeline requests waiting for review |
 | 8 | **PipelineDeployer** | `OnApprovalStarted` | Validation and the BU owner's approval for each deployment |
 
-## 5. Start request numbers at PLN001 (once)
+## 5. Request numbers
 
-Each pipeline request gets a number (PLN001, PLN002…). Dataverse doesn't carry the starting number in a solution, so in a new host the first request would be **PLN1000**. To start at PLN001, run this once after the import (PowerShell with the Azure CLI, signed in as an admin of the host):
+Each pipeline request gets a number: **PLN001**, PLN002… PipelineRequestMover takes the highest number already used and adds one, so a new host starts at PLN001. Nothing to set up. After PLN999 it carries on with PLN1000.
 
-```powershell
-$org = "https://<your-host>.crm.dynamics.com"   # host environment URL
-$token = az account get-access-token --resource $org --query accessToken -o tsv
-Invoke-RestMethod -Method Post -Uri "$org/api/data/v9.2/SetAutoNumberSeed" `
-  -Headers @{ Authorization = "Bearer $token" } -ContentType "application/json" `
-  -Body '{"EntityName":"cr894_pipelinedeployments","AttributeName":"ppps_requestnumber","Value":1}'
-```
-
-Skip this if PLN1000 onwards is fine. Don't run it again later: it would reuse numbers.
+If you edit a request number by hand in the app, keep the format `PLN` followed by digits, and the next request follows on from the highest number.
 
 ## 6. Security roles
 

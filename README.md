@@ -2,7 +2,7 @@
 
 **Governed, approved and audited deployments for Power Platform, built on Power Platform pipelines.**
 
-**Version 1.1.0.1** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+**Version 1.1.0.2** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
 
 
 **Contents:** [Objective](#objective) · [Why pipelines](#why-pipelines-not-manual-export-and-import) · [How it works](#how-it-works) · [What the kit adds](#what-the-kit-adds) · [Pipeline Governance app](#pipeline-governance-app) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [Limitations](#limitations) · [Keep it running](#keep-it-running) · [Download](#download) · [Documentation](#documentation) · [Support](#support)
@@ -155,8 +155,8 @@ During the import you pick **6 connections** ([06](docs/06-import-solution.md#1-
 
 | File | Use it when |
 |---|---|
-| [**PipelineGovernanceKit_1_1_0_1_managed.zip**](solution/PipelineGovernanceKit_1_1_0_1_managed.zip) | You want to use the kit. **Recommended.** |
-| [PipelineGovernanceKit_1_1_0_1.zip](solution/PipelineGovernanceKit_1_1_0_1.zip) | You want to change it |
+| [**PipelineGovernanceKit_1_1_0_2_managed.zip**](solution/PipelineGovernanceKit_1_1_0_2_managed.zip) | You want to use the kit. **Recommended.** |
+| [PipelineGovernanceKit_1_1_0_2.zip](solution/PipelineGovernanceKit_1_1_0_2.zip) | You want to change it |
 
 Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
 

@@ -2,8 +2,8 @@
 
 | File | Type |
 |---|---|
-| `PipelineGovernanceKit_1_1_0_1_managed.zip` | Managed. Import this to use the kit. |
-| `PipelineGovernanceKit_1_1_0_1.zip` | Unmanaged. Import this into a development environment to customise the kit. |
+| `PipelineGovernanceKit_1_1_0_2_managed.zip` | Managed. Import this to use the kit. |
+| `PipelineGovernanceKit_1_1_0_2.zip` | Unmanaged. Import this into a development environment to customise the kit. |
 
 Older versions are in the [Git history](https://github.com/WRVish/power-platform-pipelines-governance-kit/commits/main/solution) and listed in the [changelog](../CHANGELOG.md).
 
@@ -13,7 +13,7 @@ Import into the **pipelines host**, signed in as the [kit service account](../do
 
 | Type | Components |
 |---|---|
-| Tables | Deployment Requests (`cr894_deploymentapproval`): one row per deployment · Pipeline Requests (`cr894_pipelinedeployments`): one row per pipeline request, with the autonumber **Request Number** (`ppps_requestnumber`, PLN001…) |
+| Tables | Deployment Requests (`cr894_deploymentapproval`): one row per deployment · Pipeline Requests (`cr894_pipelinedeployments`): one row per pipeline request, with a **Request Number** (`ppps_requestnumber`, PLN001…) set by PipelineRequestMover |
 | Cloud flows | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync, PipelineDeployer, PipelineDeploymentCompleted, PipelineApprovalReminder, PipelineEnvNameSync - Full, PipelineEnvNameSync - Missing Names |
 | Connection references | Pipeline Kit - Dataverse (kit service account), Pipeline Kit - Dataverse (kit service account, deployer trigger), Pipeline Kit - Dataverse (SERVICE PRINCIPAL), Pipeline Kit - Outlook (sending mailbox), Pipeline Kit - Approvals (kit service account), Pipeline Kit - SharePoint (request list) |
 | Environment variables | Pipeline Kit - SharePoint site URL, Pipeline Kit - Request list, Pipeline Kit - Platform team approvers, Pipeline Kit - Kit service account, Pipeline Kit - Delegated deployment SPN client ID, Pipeline Kit - Auto-build pipelines (no values included; auto-build defaults to `no`). See the [full reference](../docs/06-import-solution.md#environment-variables). |

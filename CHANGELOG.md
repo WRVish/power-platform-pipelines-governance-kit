@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0.2 – 2026-12-09
+
+### Changed
+- **Request numbers start at PLN001 in every new host, with no extra step.** PipelineRequestMover now gives each request the highest existing number + 1 (PLN001, PLN002… then PLN1000 after PLN999). *Request Number* is a plain text column instead of a Dataverse autonumber, so the PowerShell seed command from 1.1.0.1 is no longer needed and has been removed from the guide.
+- PipelineRequestMover handles new requests one at a time, so two requests submitted together can't get the same number.
+
 ## 1.1.0.1 – 2026-12-09
 
 ### New
