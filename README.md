@@ -2,7 +2,13 @@
 
 **Governed, approved and audited deployments for Power Platform, built on Power Platform pipelines.**
 
-**Version 1.1.0.2** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+**Version 1.1.0.2** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+
+### ▶️ Watch the full walkthrough (4 min)
+
+[![Power Platform Pipelines Governance Kit – Full Walkthrough](images/video-walkthrough.jpg)](https://youtu.be/GVm8gDkcgVs)
+
+*From pipeline request to Production deployment: request, approvals, automatic pipeline build, service-principal deployment and audit trail. Click the image to watch on YouTube.*
 
 
 **Contents:** [Objective](#objective) · [Why pipelines](#why-pipelines-not-manual-export-and-import) · [How it works](#how-it-works) · [What the kit adds](#what-the-kit-adds) · [Pipeline Governance app](#pipeline-governance-app) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [Limitations](#limitations) · [Keep it running](#keep-it-running) · [Download](#download) · [Documentation](#documentation) · [Support](#support)
