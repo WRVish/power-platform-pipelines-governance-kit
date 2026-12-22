@@ -10,8 +10,15 @@
 
 *From pipeline request to Production deployment: request, approvals, automatic pipeline build, service-principal deployment and audit trail. Click the image to watch on YouTube.*
 
+**Part of a Power Platform governance set by the same author:**
 
-**Contents:** [Objective](#objective) · [Why pipelines](#why-pipelines-not-manual-export-and-import) · [How it works](#how-it-works) · [What the kit adds](#what-the-kit-adds) · [Pipeline Governance app](#pipeline-governance-app) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [Limitations](#limitations) · [Keep it running](#keep-it-running) · [Download](#download) · [Documentation](#documentation) · [Support](#support)
+| Repository | What it does |
+|---|---|
+| [CoE Power Platform Inventory](https://github.com/WRVish/coe-power-platform-inventory) | *Know what you have:* tenant-wide inventory of environments, Power Apps, Power Automate flows and Copilot Studio agents in Dataverse, with business-unit security. Needs only Global Reader. |
+| **Power Platform Pipelines Governance Kit** (this repo) | *Control how it moves:* approved, audited deployments from Sandbox to Production with Power Platform pipelines |
+
+
+**Contents:** [Objective](#objective) · [Why pipelines](#why-pipelines-not-manual-export-and-import) · [How it works](#how-it-works) · [What the kit adds](#what-the-kit-adds) · [Pipeline Governance app](#pipeline-governance-app) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [Limitations](#limitations) · [Keep it running](#keep-it-running) · [Download](#download) · [Documentation](#documentation) · [Related](#related) · [Support](#support)
 
 ---
 
@@ -189,6 +196,10 @@ Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.0](docs/13-upgr
 | 12 | [Troubleshooting](docs/12-troubleshooting.md) | Common errors and fixes |
 | 13 | [Upgrade](docs/13-upgrade.md) | Moving to a newer version |
 | | [CHANGELOG](CHANGELOG.md) | What changed in each version |
+
+## Related
+
+- [CoE Power Platform Inventory](https://github.com/WRVish/coe-power-platform-inventory): a free, read-only inventory of every Power Platform environment, app, flow and Copilot Studio agent in your tenant, synced nightly into Dataverse. Use it to find what to bring under governed pipelines.
 
 ## Support
 
