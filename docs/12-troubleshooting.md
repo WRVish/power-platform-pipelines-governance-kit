@@ -14,7 +14,7 @@
 | Components pop-up says details are not available | The viewer cannot read *Deployment Stage Run*, or the run has no validation results yet | Give read access, or open it after the pre-import check has run |
 | Flow suspended: "flows owned by service principals are not compliant" | A service principal owns a premium flow without a licence | Process licence, licensed flow group, or a designated licensed co-owner |
 | Next deployment fails: version must be higher | A rejected deployment already used that version | Increase the solution version and deploy again |
-| A flow can't be turned on: "PatchItem is missing required property" | A column in the request list is required | Set every column to optional, including `Title` ([05](05-sharepoint-list.md)). If the error stays, set **Request list** to the list's name, or create a new list with optional columns and use its ID |
+| A flow can't be turned on: "PatchItem is missing required property" | The kit is older than 1.1.0.3 and a column in the request list is required | Upgrade to 1.1.0.3 ([13](13-upgrade.md)), or set every column to optional, including `Title` |
 | An error about *dynamic values*, or the list can't be found | Power Automate can't open the list | Check the site URL (nothing after the site name), the list name or ID, the SharePoint connection's account, its access to the site, and the exact column names |
 | "The environment could not be found in the tenant" | The browser is using another signed-in account | Use a separate browser profile or a private window |
 | A flow can't be turned on: "uses connectors … blocked by a data policy" | A data policy (DLP) on the host blocks or separates the kit's connectors | Allow Dataverse, Office 365 Outlook, Approvals and SharePoint in the same group ([06](06-import-solution.md#data-policies-dlp)) |
@@ -35,4 +35,4 @@
 Fix the cause first (see the email the platform team received). Then either:
 
 - **Build it by hand.** Create the pipeline and stage ([07](07-pipeline-and-stage.md)). In the **Pipeline Governance** app › **Pipeline Requests**, set the request's **Status** to **Completed**. The team gets the *pipeline is ready* email.
-- **Start again.** Delete the request's row in the app, and ask the team to submit a new request in the SharePoint list. Don't just set it to **Rejected**: in 1.1.0.2 the deployment check still counts the old row and rejects the deployment with *2 pipeline requests exist*.
+- **Start again.** Delete the request's row in the app, and ask the team to submit a new request in the SharePoint list. Don't just set it to **Rejected**: in 1.1.0.3 and earlier the deployment check still counts the old row and rejects the deployment with *2 pipeline requests exist*.

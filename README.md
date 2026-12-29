@@ -2,7 +2,7 @@
 
 **Governed, approved and audited deployments for Power Platform, built on Power Platform pipelines.**
 
-**Version 1.1.0.2** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+**Version 1.1.0.3** · **[Setup guide (one page)](docs/setup-guide.md)** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
 
 ### ▶️ Watch the full walkthrough (4 min)
 
@@ -127,11 +127,15 @@ The managed solution imports into a **pipelines host** in your own tenant. Have 
 
 | 8 | **Makers** who will deploy: maker access in the Sandbox and the **Deployment Pipeline User** role in the host. The kit doesn't assign roles. | [08](docs/08-onboard-a-team.md#deployment-users) |
 
-During the import you pick **6 connections** ([06](docs/06-import-solution.md#1-create-the-connections-first)) and fill in **6 environment variables** ([full reference](docs/06-import-solution.md#environment-variables)).
+During the import you choose from **5 connections** for 6 rows ([06](docs/06-import-solution.md#1-create-the-connections-first)) and fill in **6 environment variables** ([full reference](docs/06-import-solution.md#environment-variables)).
 
 > **Already have pipelines in this host?** Once the kit is on, it handles **every** delegated-deployment approval in the host. A pipeline whose Sandbox and Production have no **Completed** pipeline request in the kit will have every deployment rejected (*No pipeline request was found…*). Before you turn on PipelineDeployer, add a request for each existing Sandbox and Production pair to the SharePoint list and approve it. The kit finds the existing pipeline and stage, builds nothing new, and marks the request **Completed** ([08](docs/08-onboard-a-team.md#what-auto-build-does-on-approve)).
 
 ## Set it up
+
+**New here? Follow the [one-page setup guide](docs/setup-guide.md)**: every step in order, from the environments to the first deployment.
+
+The same steps in more detail:
 
 1. [Prerequisites](docs/01-prerequisites.md): licences, roles, data policies
 2. [Environments](docs/02-environments.md): Sandbox, Production, host
@@ -168,16 +172,17 @@ During the import you pick **6 connections** ([06](docs/06-import-solution.md#1-
 
 | File | Use it when |
 |---|---|
-| [**PipelineGovernanceKit_1_1_0_2_managed.zip**](solution/PipelineGovernanceKit_1_1_0_2_managed.zip) | You want to use the kit. **Recommended.** |
-| [PipelineGovernanceKit_1_1_0_2.zip](solution/PipelineGovernanceKit_1_1_0_2.zip) | You want to change it |
+| [**PipelineGovernanceKit_1_1_0_3_managed.zip**](solution/PipelineGovernanceKit_1_1_0_3_managed.zip) | You want to use the kit. **Recommended.** |
+| [PipelineGovernanceKit_1_1_0_3.zip](solution/PipelineGovernanceKit_1_1_0_3.zip) | You want to change it |
 
-Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
+Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.2](docs/13-upgrade.md#upgrading-from-1102-to-1103) · [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
 
 ## Documentation
 
 | # | Guide | What it covers |
 |---|---|---|
 | **Setup** | | |
+| | [**Setup guide (one page)**](docs/setup-guide.md) | Every setup step in order, on one page |
 | 01 | [Prerequisites](docs/01-prerequisites.md) | Licences, people and roles, data policies, region |
 | 02 | [Environments](docs/02-environments.md) | Sandbox, Production and host; managed environments |
 | 03 | [Pipelines host](docs/03-pipelines-host.md) | Install and update the Power Platform Pipelines app |

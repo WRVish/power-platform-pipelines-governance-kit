@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0.3 – 2026-12-30
+
+### Fixed
+- **The request list can have required columns again.** PipelineRequestMover, PipelineRequestReview and PipelineStatusSync couldn't be turned on if a list column was required (*PatchItem is missing required property*). They now update only the status, and the title where needed, and leave the other columns alone.
+
+### Changed
+- The list script and guide 05 make the request columns required.
+- New [one-page setup guide](docs/setup-guide.md), with every step in order.
+- Upgrade guide: check the SERVICE PRINCIPAL connection reference after every upgrade ([13](docs/13-upgrade.md)).
+
 ## 1.1.0.2 – 2026-12-09
 
 ### Changed

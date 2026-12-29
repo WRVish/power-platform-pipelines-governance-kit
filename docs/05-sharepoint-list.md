@@ -4,7 +4,7 @@ Teams request a pipeline by adding an item to the **PipelineDeployments** list. 
 
 > **Keep the column names exactly as below, including the misspellings** (`SourceEnviornment`, `TargetEnviornment`, `BuOnwer`). The flows use these internal names.
 
-> **Known limitation in 1.1.0.2: keep every column optional, including `Title`.** The flows update an item by sending only its status, and sometimes its title. Power Automate checks that an update includes every required column, so if one is required, **PipelineRequestMover**, **PipelineRequestReview** and **PipelineStatusSync** can't be turned on (*PatchItem is missing required property*). The form will accept incomplete requests, so ask people to fill in every field. A later version will allow required columns.
+> **Required columns need kit 1.1.0.3 or later.** In 1.1.0.2 and earlier, a required column stops **PipelineRequestMover**, **PipelineRequestReview** and **PipelineStatusSync** from being turned on (*PatchItem is missing required property*). Upgrade the kit first ([13](13-upgrade.md)), then make the columns required.
 
 Create the list in one of two ways. Both give the same result.
 
@@ -35,7 +35,7 @@ Create the list in one of two ways. Both give the same result.
    ./sharepoint/Create-RequestList.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/<site> -ClientId <client-id>
    ```
 
-The script applies [`PipelineDeployments.xml`](../sharepoint/PipelineDeployments.xml) (columns, Status choices, attachments, versioning and the default view). It then prints the **site URL** and **list ID** you enter when you import the solution.
+The script applies [`PipelineDeployments.xml`](../sharepoint/PipelineDeployments.xml) (columns, Status choices, attachments, versioning and the default view). It then prints the **site URL** and **list ID** you enter when you import the solution. Afterwards, open **List settings** and set `Title` to required if it isn't already.
 
 ## Option B – By hand
 
@@ -52,15 +52,15 @@ The script applies [`PipelineDeployments.xml`](../sharepoint/PipelineDeployments
 
 ### 2. Add the columns
 
-Create each column with the **internal name** exactly as shown, including the misspellings (`SourceEnviornment`, `TargetEnviornment`, `BuOnwer`). The flows use these names. You can change the display name afterwards. Leave **Require that this column contains information** at **No** for every column. For `Status`, delete the three sample choices first.
+Create each column with the **internal name** exactly as shown, including the misspellings (`SourceEnviornment`, `TargetEnviornment`, `BuOnwer`). The flows use these names. You can change the display name afterwards. Set **Require that this column contains information** as shown under **Required**. `Title` starts as optional, so open it and set it to **Yes**. For `Status`, delete the three sample choices first.
 
 | # | Internal name | Type | Required | Settings | What to enter | Used by |
 |---|---|---|---|---|---|---|
-| 1 | `Title` | Single line of text | **No** | Exists already | Pipeline name, e.g. `HR-Agent-SND-to-PRD`. The kit adds the request number in front: `PLN001-HR-Agent-SND-to-PRD`. | Pipeline name |
-| 2 | `SourceEnviornment` | Single line of text | **No** | Max 255 characters | **Environment ID** (GUID) of the Sandbox | Pipeline source |
-| 3 | `TargetEnviornment` | Single line of text | **No** | Max 255 characters | **Environment ID** (GUID) of Production | Pipeline stage target |
-| 4 | `BuOnwer` | Person or Group | **No** | People only; allow multiple: **No** | The person who approves deployments. Must not be a deployer. | Deployment approvals |
-| 5 | `DeploymentUsers` | Person or Group | **No** | People only; allow multiple: **Yes** | The makers who will deploy | Pipeline sharing |
+| 1 | `Title` | Single line of text | **Yes** | Exists already | Pipeline name, e.g. `HR-Agent-SND-to-PRD`. The kit adds the request number in front: `PLN001-HR-Agent-SND-to-PRD`. | Pipeline name |
+| 2 | `SourceEnviornment` | Single line of text | **Yes** | Max 255 characters | **Environment ID** (GUID) of the Sandbox | Pipeline source |
+| 3 | `TargetEnviornment` | Single line of text | **Yes** | Max 255 characters | **Environment ID** (GUID) of Production | Pipeline stage target |
+| 4 | `BuOnwer` | Person or Group | **Yes** | People only; allow multiple: **No** | The person who approves deployments. Must not be a deployer. | Deployment approvals |
+| 5 | `DeploymentUsers` | Person or Group | **Yes** | People only; allow multiple: **Yes** | The makers who will deploy | Pipeline sharing |
 | 6 | `Status` | Choice | No | Choices in this order: `Pending`, `Submitted`, `In review`, `Completed`, `Rejected`, `Error`. Default `Pending`. Drop-down; no fill-in choices. | Leave it: the flows set it | Request status |
 
 **Created By** (built in) is used as the requester.

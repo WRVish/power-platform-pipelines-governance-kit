@@ -7,7 +7,15 @@
 3. Import the new zip into the host. Choose **Upgrade** (the default).
 4. Existing connections and environment variable values are kept. New connection references or variables are asked for during import. If a connection reference is renamed in a new version (as in 1.0.0.1 and 1.1.0.0), the new name also shows in any other solution that shares it; its connection is not changed.
 5. Data in *Deployment Requests* and *Pipeline Requests* is kept. New columns are added; nothing is removed unless the changelog says so.
-6. After import, check the flows are still **On**. Turn any flow that is off back on as the kit service account.
+6. Check the connection references: **Solutions › Default Solution › Connection references**. **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** must still use the service principal connection. In our test of 1.1.0.3 it had changed to the service account's connection after the upgrade, which stops every approve and reject. Change it back if needed.
+7. After import, check the flows are still **On**. Turn any flow that is off back on as the kit service account.
+
+## Upgrading from 1.1.0.2 to 1.1.0.3
+
+1. Import and choose **Upgrade**, signed in as the kit service account. No new connections or variables.
+2. Check the **SERVICE PRINCIPAL** connection reference (step 6 above).
+3. Check that all eight flows are **On**.
+4. Optional: in the request list, make `Title`, `SourceEnviornment`, `TargetEnviornment`, `BuOnwer` and `DeploymentUsers` required ([05](05-sharepoint-list.md)). Do this only after the upgrade. Lists with optional columns keep working.
 
 ## Upgrading from 1.1.0.1 to 1.1.0.2
 
@@ -17,7 +25,7 @@ Request numbers are now given by the flow instead of a Dataverse autonumber. The
 
 ## Upgrading from 1.1.0.0 to 1.1.0.1
 
-Import and choose **Upgrade**. No new connections or variables. After import, check **PipelineRequestMover** is **On** (turn it on as the kit service account if not). Existing requests and pipelines keep their names. Then upgrade to 1.1.0.2 (below).
+Import and choose **Upgrade**. No new connections or variables. After import, check **PipelineRequestMover** is **On** (turn it on as the kit service account if not). Existing requests and pipelines keep their names. Then upgrade to the latest version (above).
 
 ## Upgrading from 1.0.0.x to 1.1.0.0
 

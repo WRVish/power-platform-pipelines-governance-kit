@@ -2,8 +2,8 @@
 
 | File | Type |
 |---|---|
-| `PipelineGovernanceKit_1_1_0_2_managed.zip` | Managed. Import this to use the kit. |
-| `PipelineGovernanceKit_1_1_0_2.zip` | Unmanaged. Import this into a development environment to customise the kit. |
+| `PipelineGovernanceKit_1_1_0_3_managed.zip` | Managed. Import this to use the kit. |
+| `PipelineGovernanceKit_1_1_0_3.zip` | Unmanaged. Import this into a development environment to customise the kit. |
 
 Older versions are in the [Git history](https://github.com/WRVish/power-platform-pipelines-governance-kit/commits/main/solution) and listed in the [changelog](../CHANGELOG.md).
 
