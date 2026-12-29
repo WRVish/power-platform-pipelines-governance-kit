@@ -11,7 +11,7 @@ Import `PipelineGovernanceKit` into the **pipelines host**, **signed in as the k
 
 ## 1. Create the connections first
 
-Sign in to the host as the **kit service account** and create these connections (**Power Automate › Connections › New connection**). You pick them during import.
+Sign in to the host as the **kit service account** and create these connections (**Power Automate › Connections › New connection**). You pick them during import. **Five connections cover the six references**, because the two *kit service account* Dataverse references can share one. Allow pop-ups for `make.powerautomate.com`.
 
 The import wizard lists the connection references by the names in the first column. Each name says which connection to pick.
 
@@ -28,6 +28,8 @@ The import wizard lists the connection references by the names in the first colu
 >
 > **Tell the connections apart.** Three references use the Dataverse connector; their names above say which is which. For **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)**, pick only the connection you created with **Connect with service principal**. For the other two, pick the kit service account's normal Dataverse connection. Picking a user connection for the service principal reference is the most common setup mistake: imports succeed, but every approve or reject fails later.
 >
+> The connector search shows two connectors called **Microsoft Dataverse**. Pick the **green** one; the grey one is older and doesn't work with the kit. For the service principal connection, set **Authentication Type** to **Service Principal**. Approvals is listed as **Standard approvals**.
+>
 > Logical names, if you need them (solution XML, scripts): `new_sharedcommondataserviceforapps_81f53` (kit service account), `…_15621` (deployer trigger), `…_ef595` (service principal), `new_sharedoffice365_976c1`, `new_sharedapprovals_aa8d1`, `new_sharedsharepointonline_1d6b7`.
 
 ### Data policies (DLP)
@@ -43,20 +45,20 @@ If one of them is blocked or sits in a different group, the flows that use it ca
 
 ## 2. Import
 
-1. In the host, open **Power Apps › Solutions › Import solution** and pick the zip.
-2. **Connections:** select the connection for each reference, as in the table above.
+1. In the host, open **Power Automate › Solutions › Import solution** and pick the zip. Check the account and environment at the top right first: with several accounts signed in, the browser can open the wrong tenant.
+2. **Connections:** check **every row** against the table above. The wizard can preselect the service principal connection for all three Dataverse references. A green tick only means the connection works, not that it is the right one.
 3. **Environment variables:** fill in all six. The import wizard shows them by display name. The zips contain **no values**, so nothing from another tenant comes with them. Full reference: [Environment variables](#environment-variables) below.
 
    | Variable | Value |
    |---|---|
    | Pipeline Kit - SharePoint site URL | `https://<tenant>.sharepoint.com/sites/<site>` |
-   | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments** |
+   | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments**, or its name |
    | Pipeline Kit - Platform team approvers | Emails, separated by `;` |
    | Pipeline Kit - Kit service account | Email of the kit service account |
    | Pipeline Kit - Delegated deployment SPN client ID | Application (client) ID of the service principal |
    | Pipeline Kit - Auto-build pipelines | `yes` or `no` (default `no`) |
 
-4. Select **Import** and wait for it to finish.
+4. Select **Import** and wait for it to finish. *One or more flows may not have turned on* means the kit is installed but some flows are off: see [section 4](#4-turn-on-the-flows-in-this-order).
 5. **Publish all customizations.**
 
 ## Environment variables
@@ -72,7 +74,7 @@ If one of them is blocked or sits in a different group, the flows that use it ca
 
 PipelineDeployer, PipelineDeploymentCompleted and the two EnvNameSync flows use no environment variables.
 
-**Change a value later:** in the host, open **Solutions › Default solution › Environment variables** (or the kit solution) › the variable › **Current value**. Then turn the flows that use it off and on, so they pick up the new value.
+**Change a value later:** in the host, open **Solutions › Default solution › Environment variables** (they are locked in the managed kit solution) › the variable › **Current value**. Then turn the flows that use it off and on, so they pick up the new value.
 
 ## 3. Check the schedule time zone
 
@@ -88,6 +90,10 @@ With the managed solution, edit the flow from the solution; this creates an unma
 ## 4. Turn on the flows, in this order
 
 Turn them on **signed in as the kit service account**. A flow can only be turned on by the owner of the connections it uses.
+
+> **The import can turn some flows on by itself**, so check the status of all eight. If the host already has pipelines, turn **PipelineDeployer** off straight after the import, until each existing pair has a Completed request.
+>
+> **Wait about 5 minutes** after PipelineRequestMover is on before anyone sends a request. A request sent just after it is turned on can be missed, with no error.
 
 | # | Flow | Trigger | What it does |
 |---|---|---|---|

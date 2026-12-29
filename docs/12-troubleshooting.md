@@ -9,11 +9,14 @@
 | Approve or reject fails in PipelineDeployer (`UpdateApprovalStatus`) | The connection picked for **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** is a user connection, or the stage uses a different service principal | Recreate the connection with **Connect with service principal** using the stage's client ID |
 | "Not an owner of the service principal" when saving the stage | You are owner of the app registration only | Add yourself as owner of the **enterprise application** |
 | Approver cannot find the approval | Approvals live in the host environment | Use the link in the approval email |
-| Request stays *Pending* in SharePoint | PipelineRequestMover is off, or the environment variables point to the wrong site or list | Check the two environment variables and the flow run history (it checks every 5 minutes) |
-| Request goes to *Error* | A request for the same source and target already exists | Update the existing request instead, or set it to **Rejected** first |
+| Request stays *Pending* in SharePoint | It was sent just after PipelineRequestMover was turned on, the flow is off, or the environment variables point to the wrong site or list | Check the two environment variables and the flow run history (it checks every 5 minutes), then submit a new request |
+| Request goes to *Error* | A request for the same source and target already exists | Update the existing request instead, or delete the old row in the app if it is no longer needed |
 | Components pop-up says details are not available | The viewer cannot read *Deployment Stage Run*, or the run has no validation results yet | Give read access, or open it after the pre-import check has run |
 | Flow suspended: "flows owned by service principals are not compliant" | A service principal owns a premium flow without a licence | Process licence, licensed flow group, or a designated licensed co-owner |
 | Next deployment fails: version must be higher | A rejected deployment already used that version | Increase the solution version and deploy again |
+| A flow can't be turned on: "PatchItem is missing required property" | A column in the request list is required | Set every column to optional, including `Title` ([05](05-sharepoint-list.md)). If the error stays, set **Request list** to the list's name, or create a new list with optional columns and use its ID |
+| An error about *dynamic values*, or the list can't be found | Power Automate can't open the list | Check the site URL (nothing after the site name), the list name or ID, the SharePoint connection's account, its access to the site, and the exact column names |
+| "The environment could not be found in the tenant" | The browser is using another signed-in account | Use a separate browser profile or a private window |
 | A flow can't be turned on: "uses connectors … blocked by a data policy" | A data policy (DLP) on the host blocks or separates the kit's connectors | Allow Dataverse, Office 365 Outlook, Approvals and SharePoint in the same group ([06](06-import-solution.md#data-policies-dlp)) |
 | Request stays *Submitted*, no review email | PipelineRequestReview is off, or *Platform team approvers* is empty | Turn the flow on as the kit service account; fill in the variable |
 | Request goes to *Error*: "The kit Dataverse connection is not running as the kit service account" | PipelineRequestReview's Dataverse connection isn't the account in *Pipeline Kit - Kit service account* | Bind **Pipeline Kit - Dataverse (kit service account)** to that account's connection and turn the flow off and on as that account |
@@ -32,4 +35,4 @@
 Fix the cause first (see the email the platform team received). Then either:
 
 - **Build it by hand.** Create the pipeline and stage ([07](07-pipeline-and-stage.md)). In the **Pipeline Governance** app › **Pipeline Requests**, set the request's **Status** to **Completed**. The team gets the *pipeline is ready* email.
-- **Start again.** Set the request's **Status** to **Rejected**, and ask the team to submit a new request in the SharePoint list. (A new request for the same Sandbox and Production is only blocked while the old one isn't Rejected.)
+- **Start again.** Delete the request's row in the app, and ask the team to submit a new request in the SharePoint list. Don't just set it to **Rejected**: in 1.1.0.2 the deployment check still counts the old row and rejects the deployment with *2 pipeline requests exist*.

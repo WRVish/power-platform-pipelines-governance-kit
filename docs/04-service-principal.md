@@ -52,8 +52,8 @@ One service principal can serve all your pipelines. Create one per tenant (or on
    1. Open the [Power Platform admin center](https://admin.powerplatform.microsoft.com) › **Manage** › **Environments** › select the environment.
    2. Select **Settings** › **Users + permissions** › **Application users**.
    3. Select **+ New app user** › **+ Add an app**, search for the app registration by name or **Application (client) ID**, select it, then **Add**.
-   4. **Business unit:** pick the root business unit (the one with the environment's name).
-   5. **Security roles:** select the pencil, pick the role from the table above, then **Save**.
+   4. **Business unit:** pick the root business unit. It is named after the environment's URL (e.g. `org1a2b3c4d`), not its display name.
+   5. **Security roles:** select the pencil, scroll to the role from the table above, tick it, then **Save**, and **Save** again in the confirmation box.
    6. Select **Create**. The app user shows in the list with state **Active**.
 
    ![Security roles of the application user in the host](../images/04-app-user-roles.png)
