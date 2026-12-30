@@ -7,8 +7,16 @@
 3. Import the new zip into the host. Choose **Upgrade** (the default).
 4. Existing connections and environment variable values are kept. New connection references or variables are asked for during import. If a connection reference is renamed in a new version (as in 1.0.0.1 and 1.1.0.0), the new name also shows in any other solution that shares it; its connection is not changed.
 5. Data in *Deployment Requests* and *Pipeline Requests* is kept. New columns are added; nothing is removed unless the changelog says so.
-6. Check the connection references: **Solutions › Default Solution › Connection references**. **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** must still use the service principal connection. In our test of 1.1.0.3 it had changed to the service account's connection after the upgrade, which stops every approve and reject. Change it back if needed.
+6. Check the connection references: **Solutions › Default Solution › Connection references**. **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** must still use the service principal connection. If it changed to the service account's connection, every approve and reject fails, so change it back. During the import, leave **Review and adjust all connections** off: in our tests the reference changed when that switch was used, and stayed correct when it wasn't.
 7. After import, check the flows are still **On**. Turn any flow that is off back on as the kit service account.
+
+## Upgrading from 1.1.0.3 to 1.2.0.0
+
+1. Import and choose **Upgrade**, signed in as the kit service account. No new connections or variables.
+2. Check the **SERVICE PRINCIPAL** connection reference (step 6 above).
+3. Check that all nine flows are **On**. The new one is **PipelineCreateRequestList**.
+
+You don't need to run the new flow if your request list already works. You can run it to check the list: it adds missing columns, and never deletes or changes existing ones.
 
 ## Upgrading from 1.1.0.2 to 1.1.0.3
 

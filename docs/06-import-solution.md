@@ -22,7 +22,7 @@ The import wizard lists the connection references by the names in the first colu
 | **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** | Microsoft Dataverse, **Connect with service principal** | The service principal from step 04 (client ID, secret, tenant ID) | PipelineDeployer: approve or reject the deployment |
 | Pipeline Kit - Outlook (sending mailbox) | Office 365 Outlook | The mailbox that sends the emails (usually the kit service account) | All email steps |
 | Pipeline Kit - Approvals (kit service account) | Approvals | Kit service account | PipelineDeployer and PipelineRequestReview approvals |
-| Pipeline Kit - SharePoint (request list) | SharePoint | Kit service account (Member of the site) | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync |
+| Pipeline Kit - SharePoint (request list) | SharePoint | Kit service account (Member of the site) | PipelineCreateRequestList, PipelineRequestMover, PipelineRequestReview, PipelineStatusSync |
 
 > The service principal connection is the important one. Only the service principal can approve or reject a delegated deployment. Create it while signed in as the kit service account.
 >
@@ -52,21 +52,21 @@ If one of them is blocked or sits in a different group, the flows that use it ca
    | Variable | Value |
    |---|---|
    | Pipeline Kit - SharePoint site URL | `https://<tenant>.sharepoint.com/sites/<site>` |
-   | Pipeline Kit - Request list | The list ID (GUID) of **PipelineDeployments**, or its name |
+   | Pipeline Kit - Request list | `PipelineDeployments`. If you already have the list, its name or ID |
    | Pipeline Kit - Platform team approvers | Emails, separated by `;` |
    | Pipeline Kit - Kit service account | Email of the kit service account |
    | Pipeline Kit - Delegated deployment SPN client ID | Application (client) ID of the service principal |
    | Pipeline Kit - Auto-build pipelines | `yes` or `no` (default `no`) |
 
-4. Select **Import** and wait for it to finish. *One or more flows may not have turned on* means the kit is installed but some flows are off: see [section 4](#4-turn-on-the-flows-in-this-order).
+4. Select **Import** and wait for it to finish. *One or more flows may not have turned on* means the kit is installed but some flows are off. This is expected before the request list exists: see [section 4](#4-turn-on-the-flows-in-this-order).
 5. **Publish all customizations.**
 
 ## Environment variables
 
 | Display name (schema name) | Type | Needed? | Value and example | Used by | If it's wrong or empty |
 |---|---|---|---|---|---|
-| **Pipeline Kit - SharePoint site URL** (`ppps_SharePointSiteUrl`) | Text | **Required** | Site that holds the request list, e.g. `https://contoso.sharepoint.com/sites/PlatformTeam` | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync | New requests aren't picked up; list status isn't updated |
-| **Pipeline Kit - Request list** (`ppps_PipelineRequestList`) | Text | **Required** | List ID (GUID) of **PipelineDeployments**, printed by `Create-RequestList.ps1` or found in list settings ([05](05-sharepoint-list.md#4-copy-the-list-id)). The list name also works. | PipelineRequestMover, PipelineRequestReview, PipelineStatusSync | Same as above |
+| **Pipeline Kit - SharePoint site URL** (`ppps_SharePointSiteUrl`) | Text | **Required** | Site that holds the request list, e.g. `https://contoso.sharepoint.com/sites/PlatformTeam` | PipelineCreateRequestList, PipelineRequestMover, PipelineRequestReview, PipelineStatusSync | New requests aren't picked up; list status isn't updated |
+| **Pipeline Kit - Request list** (`ppps_PipelineRequestList`) | Text | **Required** | Name of the request list, `PipelineDeployments`. **PipelineCreateRequestList** creates a list with this name. For an existing list, the list ID (GUID) also works ([05](05-sharepoint-list.md#4-copy-the-list-id)). | PipelineCreateRequestList, PipelineRequestMover, PipelineRequestReview, PipelineStatusSync | Same as above, and the three list flows can't be turned on (*List not found*) |
 | **Pipeline Kit - Platform team approvers** (`ppps_PlatformTeamApprovers`) | Text | **Required** | Emails of the people who approve or reject new pipeline requests, separated by `;`, e.g. `anna@contoso.com;raj@contoso.com`. The first to respond decides. They also get a daily reminder of requests waiting. | PipelineRequestReview, PipelineApprovalReminder | Requests stay *Submitted*; no review is sent |
 | **Pipeline Kit - Kit service account** (`ppps_KitServiceAccount`) | Text | Recommended | Email of the kit service account ([04a](04a-kit-service-account.md)), e.g. `pipeline-kit@contoso.com` | PipelineRequestReview (identity check before auto-build) | Empty: the identity check is skipped. Wrong: auto-build stops with an *Error* |
 | **Pipeline Kit - Delegated deployment SPN client ID** (`ppps_DelegatedSpnClientId`) | Text | **Required for auto-build** | Application (client) ID of the service principal ([04](04-service-principal.md)), e.g. `11111111-2222-3333-4444-555555555555` | PipelineRequestReview (put on every stage it builds) | Empty with auto-build `yes`: the kit **doesn't** build. It emails *pipeline not found* and sends the approval again, as if auto-build were off |
@@ -91,12 +91,17 @@ With the managed solution, edit the flow from the solution; this creates an unma
 
 Turn them on **signed in as the kit service account**. A flow can only be turned on by the owner of the connections it uses.
 
-> **The import can turn some flows on by itself**, so check the status of all eight. If the host already has pipelines, turn **PipelineDeployer** off straight after the import, until each existing pair has a Completed request.
+> **The import can turn some flows on by itself**, so check the status of all nine.
+>
+> **Create the request list first.** Run **PipelineCreateRequestList** ([05](05-sharepoint-list.md#option-a--kit-flow)). Flows 3, 4 and 5 can't be turned on until the list exists.
+>
+> If the host already has pipelines, turn **PipelineDeployer** off straight after the import, until each existing pair has a Completed request.
 >
 > **Wait about 5 minutes** after PipelineRequestMover is on before anyone sends a request. A request sent just after it is turned on can be missed, with no error.
 
 | # | Flow | Trigger | What it does |
 |---|---|---|---|
+| – | PipelineCreateRequestList | Manual | Creates the SharePoint request list. Run it once, before flows 3 to 5. |
 | 1 | PipelineEnvNameSync - Full | Manual | Fills environment names. Run it once after the first pipeline exists. |
 | 2 | PipelineEnvNameSync - Missing Names | Hourly | Fills environment names on new rows |
 | 3 | PipelineRequestMover | New item in the request list (checks every 5 minutes) | Copies new requests to Dataverse; blocks duplicates |
@@ -120,7 +125,7 @@ If you edit a request number by hand in the app, keep the format `PLN` followed 
 ## 7. Check
 
 - **Solutions › Pipeline Governance Kit**: no missing components.
-- **Cloud flows**: all eight are **On** and owned by the kit service account.
+- **Cloud flows**: all nine are **On** and owned by the kit service account.
 
   ![Cloud flows in the solution, all On](../images/06-cloud-flows-on.png)
 

@@ -1,10 +1,10 @@
 # Setup guide (one page)
 
-Kit version 1.1.0.3 · 30 December 2026 · [Back to the README](../README.md)
+Kit version 1.2.0.0 · 30 December 2026 · [Back to the README](../README.md)
 
-Everything needed to install the kit in a new tenant, in order. Import the kit last, because the import asks for values from every earlier step.
+Everything needed to install the kit in a new tenant, in order. Do Steps 1 to 4 before the import, because the import asks for values from each of them.
 
-The steps come from a fresh install of 1.1.0.2 in a test tenant on 29 December 2026, upgraded to 1.1.0.3 on 30 December. The numbered guides in this folder have more detail on each step. Already using the kit? See [13 – Upgrade](13-upgrade.md).
+The steps come from a fresh install of 1.1.0.2 in a test tenant on 29 December 2026, upgraded to 1.1.0.3 and then 1.2.0.0 on 30 December. A completely new install of 1.2.0.0 hasn't been tested yet. The numbered guides in this folder have more detail on each step. Already using the kit? See [13 – Upgrade](13-upgrade.md).
 
 ## Before you start
 
@@ -13,9 +13,9 @@ The steps come from a fresh install of 1.1.0.2 in a test tenant on 29 December 2
 1. Create the three environments and install the Pipelines app in the host.
 2. Create the kit service account.
 3. Create the app registration (service principal).
-4. Create the SharePoint request list, with its required columns.
+4. Create the SharePoint site and give the service account access.
 5. Create the five connections and import the solution.
-6. Check that all eight flows are on.
+6. Run the flow that creates the request list, then check that all nine flows are on.
 7. Request a pipeline and run a test deployment.
 
 ### People and access
@@ -49,7 +49,6 @@ Collect these as you go. Keep the client secret in a vault, never in this docume
 | Directory (tenant) ID | Step 3 |  |
 | Client secret expiry date | Step 3 |  |
 | SharePoint site URL | Step 4 |  |
-| Request list ID | Step 4 |  |
 | Pipeline Host Admin emails | Your team |  |
 
 ## Step 1: Environments and pipelines host
@@ -145,51 +144,13 @@ For each environment in the table:
 
 If Deployment Pipeline Administrator isn’t in the list, the Pipelines app isn’t installed yet.
 
-## Step 4: SharePoint request list
+## Step 4: SharePoint site
 
-Teams request a pipeline by adding an item to this list.
-
-**Use kit 1.1.0.3 or later with required columns.** In 1.1.0.2 and earlier, a required column stops PipelineRequestMover, PipelineRequestReview and PipelineStatusSync from being turned on.
-
-### Create the site and give access
+Teams request a pipeline by adding an item to a SharePoint list. The kit creates that list for you in Step 6. For now you only need the site.
 
 1. Create a private SharePoint team site, or use an existing one.
 2. Add the kit service account as a **Member** of the site. Do this before you create its SharePoint connection.
 3. Copy the site URL, up to the site name only, such as `https://contoso.sharepoint.com/sites/Pipelines`.
-
-### Create the list by hand
-
-1. On the site, select **New › List**, choose the plain **List** tile and name it `PipelineDeployments`.
-2. Open **List settings › Create column** and add the columns below. Type each name **exactly as shown, including the misspellings**, because the flows use these names. You can change the display name afterwards.
-3. Set **Require that this column contains information** as shown in the **Required** column of the table. `Title` starts as optional, so open it and set it to **Yes**.
-4. For `Status`, delete the three sample choices before you type yours.
-5. Check that attachments are on under **List settings › Advanced settings**. They are by default.
-6. Copy the list ID from the address of the List settings page: the GUID after `List=`, between `%7B` and `%7D`.
-
-| Column name | Type | Required | Settings |
-| --- | --- | --- | --- |
-| `Title` | Single line of text | **Yes** | Already there; holds the pipeline name |
-| `SourceEnviornment` | Single line of text | **Yes** | Sandbox environment ID |
-| `TargetEnviornment` | Single line of text | **Yes** | Production environment ID |
-| `BuOnwer` | Person | **Yes** | One person only; the deployment approver |
-| `DeploymentUsers` | Person | **Yes** | Allow multiple; the makers who deploy |
-| `Status` | Choice | No | `Pending`, `Submitted`, `In review`, `Completed`, `Rejected`, `Error`; default `Pending` |
-
-### Or create the list with the script
-
-You need PowerShell 7, the PnP.PowerShell module and a PnP app registration. Download the kit’s repository, then run this from its folder:
-
-```
-./sharepoint/Create-RequestList.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/<site> -ClientId <pnp-app-client-id>
-```
-
-The script prints the site URL and list ID. Then check in **List settings** that `Title` is required, and set it to **Yes** if it isn’t.
-
-### Give requesters access
-
-1. On the list, select **Share › Manage access › Grant access**.
-2. Add the person and choose **Can edit items**. The default, **Can edit list**, lets them change the columns.
-3. Wait for **Access granted**, then check that the person appears under **Manage access**.
 
 ## Step 5: Connections and import
 
@@ -211,7 +172,7 @@ The search shows two connectors called Microsoft Dataverse. The grey one is olde
 
 ### Import the solution
 
-1. Download `PipelineGovernanceKit_1_1_0_3_managed.zip` from the `solution` folder of the [GitHub repository](https://github.com/WRVish/power-platform-pipelines-governance-kit). Use the unmanaged zip only if you want to change the kit.
+1. Download `PipelineGovernanceKit_1_2_0_0_managed.zip` from the `solution` folder of the [GitHub repository](https://github.com/WRVish/power-platform-pipelines-governance-kit). Use the unmanaged zip only if you want to change the kit.
 2. In Power Automate, check that the environment is the **host**. Open **Solutions › Import solution** and select the zip.
 3. On the connections page, compare **every row** with the table below. The wizard can preselect the service principal for all three Dataverse rows. A green tick means the connection works, not that it’s the right one.
 4. Fill in the six environment variables, then select **Import**. It takes about 3 minutes.
@@ -228,26 +189,40 @@ The search shows two connectors called Microsoft Dataverse. The grey one is olde
 | Environment variable | What to enter |
 | --- | --- |
 | Pipeline Kit - SharePoint site URL | `https://<tenant>.sharepoint.com/sites/<site>`, with nothing after the site name |
-| Pipeline Kit - Request list | The list ID from Step 4, or the list name `PipelineDeployments` |
+| Pipeline Kit - Request list | `PipelineDeployments`. The kit creates a list with this name in Step 6. If you already have the list, its name or ID works |
 | Pipeline Kit - Platform team approvers | Pipeline Host Admin emails, separated by `;` |
 | Pipeline Kit - Kit service account | The service account’s email |
 | Pipeline Kit - Delegated deployment SPN client ID | The Application (client) ID from Step 3 |
 | Pipeline Kit - Auto-build pipelines | `yes` to let the kit build pipelines; the default is `no` |
 
-If you see *one or more flows may not have turned on*, the kit is still installed. Step 6 shows how to check the flows.
+If you see *one or more flows may not have turned on*, the kit is still installed. That's expected before the request list exists. Step 6 fixes it.
 
 ### Change a variable later
 
 Variables are locked inside the kit’s own solution. Open **Solutions › Default Solution › Environment variables**, select the variable and edit **Current Value**. Then turn the flows that use it off and on.
 
-## Step 6: Check the flows
+## Step 6: Create the request list and turn on the flows
 
-The import can turn some flows on by itself, so check every one.
+Do this step still signed in as the kit service account.
 
-**If the host already has pipelines,** turn **PipelineDeployer** off straight after the import. While it’s on, it rejects any delegated deployment that has no Completed request in the kit. Add and approve a request for each existing Sandbox and Production pair, then turn it on.
+Straight after a first import, **PipelineRequestMover, PipelineRequestReview and PipelineStatusSync can be off**, because the list they use doesn't exist yet. That's expected. If you try to turn one on too early, you see an error that contains *dynamic operation request* and *List not found*.
 
-1. Still signed in as the service account, open **Solutions › Pipeline Governance Kit › Cloud flows**.
-2. Check that each flow is on. Turn on any that are off, in this order:
+**If the host already has pipelines,** turn **PipelineDeployer** off straight after the import. While it's on, it rejects any delegated deployment that has no Completed request in the kit. Add and approve a request for each existing Sandbox and Production pair, then turn it on.
+
+### Create the list
+
+1. Open **Solutions › Pipeline Governance Kit › Cloud flows › PipelineCreateRequestList**. If it's off, turn it on.
+2. Select **Run**, then **Run flow**. It takes a few seconds.
+3. Check that the run says **Succeeded** in the run history. If it says **Failed**, open the run and read the message in the **Stop with problems** or **Stop wrong list ID** step.
+4. Open the site and check that the `PipelineDeployments` list is there.
+
+The flow creates every column with the right name and type, the required settings, the `Status` choices, attachments, version history and the default view. It's safe to run again: it adds columns that are missing and never deletes or changes existing ones. If a column has the wrong type, it tells you and leaves the column alone.
+
+Prefer to create the list yourself? See [05 – SharePoint list](05-sharepoint-list.md#option-b--by-hand).
+
+### Turn on the flows
+
+1. Check that each flow is on. Turn on any that are off, in this order:
    1. PipelineEnvNameSync - Full
    2. PipelineEnvNameSync - Missing Names
    3. PipelineRequestMover
@@ -256,10 +231,16 @@ The import can turn some flows on by itself, so check every one.
    6. PipelineDeploymentCompleted
    7. PipelineApprovalReminder
    8. PipelineDeployer
-3. **Wait about 5 minutes** before anyone sends a request. A request sent just after PipelineRequestMover is turned on can be missed, with no error.
-4. Open the **Pipeline Governance** app and check that its dashboards load. They’re empty at first.
+2. **Wait about 5 minutes** before anyone sends a request. A request sent just after PipelineRequestMover is turned on can be missed, with no error.
+3. Open the **Pipeline Governance** app and check that its dashboards load. They're empty at first.
 
 PipelineApprovalReminder and PipelineEnvNameSync - Missing Names use India Standard Time. Change the time zone in each flow’s trigger if you need to.
+
+### Give requesters access
+
+1. On the list, select **Share › Manage access › Grant access**.
+2. Add the person and choose **Can edit items**. The default, **Can edit list**, lets them change the columns.
+3. Wait for **Access granted**, then check that the person appears under **Manage access**.
 
 ## Step 7: Request a pipeline and test
 
@@ -287,7 +268,7 @@ The kit doesn’t assign roles. In the admin center, give the maker **Deployment
 
 ### Setup is complete when
 
-- [ ] All eight flows are on and owned by the service account
+- [ ] All nine flows are on and owned by the service account
 - [ ] The test request reached **Completed**
 - [ ] A deployment without a change reference was rejected automatically
 - [ ] A correct deployment was approved and reached Production
@@ -301,10 +282,11 @@ Source and target environment names can stay blank in the app for up to an hour.
 | --- | --- | --- |
 | A flow won’t turn on: *PatchItem is missing required property* | The kit is older than 1.1.0.3 and a list column is required | Upgrade to 1.1.0.3, or set every column to optional, including Title |
 | A flow won’t turn on, with another error | Data policy, or you’re signed in as someone else | Check the four connectors; sign in as the service account |
-| An error about *dynamic values*, or the list can’t be found | Power Automate can’t open the list | Check the site URL, the list name or ID, the SharePoint connection’s account, its site access and the exact column names |
+| A flow won’t turn on or off: *dynamic operation request … List not found* | The request list doesn’t exist yet, or **Request list** has the wrong name | Run **PipelineCreateRequestList**, then try again. If it still fails, check the site URL, the list name or ID, the SharePoint connection’s account, its site access and the exact column names |
 | *Environment could not be found in the tenant* | The browser is using another signed-in account | Use a separate browser profile or a private window |
 | Creating a connection does nothing, or a pop-up is blocked | Pop-ups are blocked | Allow pop-ups for `make.powerautomate.com` |
 | Import fails with *missing dependencies* | The Power Platform Pipelines app is out of date | Update it in the host, then import again |
+| **PipelineCreateRequestList** fails with *ListNeedsAttention* | A column exists with the wrong type, or `Status` is missing a choice | Fix or delete the column named in the message, then run the flow again |
 | Request stays **Pending** | It was sent just after PipelineRequestMover was turned on, the flow is off, or a SharePoint variable is wrong | Check the flow and both variables, then submit a new request |
 | Request changes to **Error** | A request for the same Sandbox and Production already exists | Use the existing pipeline |
 | Request stays **Submitted** | PipelineRequestReview is off, or no approvers are set | Turn it on; fill in *Platform team approvers* |

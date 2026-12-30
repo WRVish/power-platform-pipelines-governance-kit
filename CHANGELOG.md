@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0.0 – 2026-12-30
+
+### Added
+- **PipelineCreateRequestList**, a flow that creates the SharePoint request list: every column, the required settings, the Status choices, attachments, versions and the default view. Run it once after the import. Running it again adds what's missing and never deletes or changes existing columns ([05](docs/05-sharepoint-list.md)).
+
+### Changed
+- Setup order: import the kit first, then create the list with the flow.
+- Troubleshooting: the *List not found* error when a list flow is turned on before the list exists.
+
+### Removed
+- The PowerShell script and template for the list. The flow replaces them.
+
 ## 1.1.0.3 – 2026-12-30
 
 ### Fixed

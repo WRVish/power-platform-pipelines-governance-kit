@@ -2,7 +2,7 @@
 
 **Governed, approved and audited deployments for Power Platform, built on Power Platform pipelines.**
 
-**Version 1.1.0.3** · **[Setup guide (one page)](docs/setup-guide.md)** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+**Version 1.2.0.0** · **[Setup guide (one page)](docs/setup-guide.md)** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
 
 ### ▶️ Watch the full walkthrough (4 min)
 
@@ -122,7 +122,7 @@ The managed solution imports into a **pipelines host** in your own tenant. Have 
 | 3 | **A custom pipelines host** with the **Power Platform Pipelines** app installed and **up to date** (the kit needs version 9.2.26111 or later). The Microsoft-managed platform host can't take custom solutions. | [03](docs/03-pipelines-host.md) |
 | 4 | **A service principal**: an app registration with a client secret; you, the stage builders and the kit service account as **owners of the enterprise application**; and an **application user** in Production (System Administrator) and in the host (Deployment Pipeline Administrator) | [04](docs/04-service-principal.md) |
 | 5 | **A kit service account**: a licensed user with a mailbox; System Administrator in the host; owner of the service principal; Member of the SharePoint site. You import the kit signed in as this account. | [04a](docs/04a-kit-service-account.md) |
-| 6 | **The SharePoint request list**, by script or by hand | [05](docs/05-sharepoint-list.md) |
+| 6 | **A SharePoint site** for the request list. The kit creates the list after the import | [05](docs/05-sharepoint-list.md) |
 | 7 | **A data policy** on the host that allows Dataverse, Office 365 Outlook, Approvals and SharePoint in the same group | [01](docs/01-prerequisites.md#data-policies-dlp) |
 
 | 8 | **Makers** who will deploy: maker access in the Sandbox and the **Deployment Pipeline User** role in the host. The kit doesn't assign roles. | [08](docs/08-onboard-a-team.md#deployment-users) |
@@ -142,8 +142,8 @@ The same steps in more detail:
 3. [Pipelines host](docs/03-pipelines-host.md): install pipelines
 4. [Service principal](docs/04-service-principal.md): app registration, enterprise app owners, and the [application user in Production and the host](docs/04-service-principal.md#steps)
 5. [Kit service account](docs/04a-kit-service-account.md): the account the kit runs as
-6. [SharePoint list](docs/05-sharepoint-list.md): where teams request pipelines
-7. [Import the solution](docs/06-import-solution.md): signed in as the kit service account
+6. [Import the solution](docs/06-import-solution.md): signed in as the kit service account
+7. [SharePoint list](docs/05-sharepoint-list.md): run the kit's flow to create it
 8. [Onboard a team](docs/08-onboard-a-team.md): first request, approve, pipeline is built
 9. [Deploy and approve](docs/09-deploy-and-approve.md): first test deployment
 
@@ -165,17 +165,17 @@ The same steps in more detail:
 |---|---|---|
 | **Service principal secret** | Before it expires | Every approve or reject fails once it expires. Renew it and update the connection ([04](docs/04-service-principal.md#keep-it-working-secret-expiry)) |
 | **Kit service account** | Password change, MFA reset, account disabled | Its connections stop and every kit flow fails. Fix the connections signed in as the account ([12](docs/12-troubleshooting.md)) |
-| **Flow run history** | Weekly | Check the eight kit flows for failed runs (Power Automate › the flow › Run history) |
+| **Flow run history** | Weekly | Check the kit flows for failed runs (Power Automate › the flow › Run history) |
 | **New versions** | When released | See the [CHANGELOG](CHANGELOG.md) and [13 – Upgrade](docs/13-upgrade.md) |
 
 ## Download
 
 | File | Use it when |
 |---|---|
-| [**PipelineGovernanceKit_1_1_0_3_managed.zip**](solution/PipelineGovernanceKit_1_1_0_3_managed.zip) | You want to use the kit. **Recommended.** |
-| [PipelineGovernanceKit_1_1_0_3.zip](solution/PipelineGovernanceKit_1_1_0_3.zip) | You want to change it |
+| [**PipelineGovernanceKit_1_2_0_0_managed.zip**](solution/PipelineGovernanceKit_1_2_0_0_managed.zip) | You want to use the kit. **Recommended.** |
+| [PipelineGovernanceKit_1_2_0_0.zip](solution/PipelineGovernanceKit_1_2_0_0.zip) | You want to change it |
 
-Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.2](docs/13-upgrade.md#upgrading-from-1102-to-1103) · [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
+Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.3](docs/13-upgrade.md#upgrading-from-1103-to-1200) · [from 1.1.0.2](docs/13-upgrade.md#upgrading-from-1102-to-1103) · [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
 
 ## Documentation
 
@@ -188,7 +188,7 @@ Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.2](docs/13-upgr
 | 03 | [Pipelines host](docs/03-pipelines-host.md) | Install and update the Power Platform Pipelines app |
 | 04 | [Service principal](docs/04-service-principal.md) | App registration, enterprise app owners, application users in Production and the host |
 | 04a | [Kit service account](docs/04a-kit-service-account.md) | The account that owns the kit's connections and flows |
-| 05 | [SharePoint list](docs/05-sharepoint-list.md) | Create the request list by PowerShell or by hand; full column table |
+| 05 | [SharePoint list](docs/05-sharepoint-list.md) | Create the request list with the kit's flow or by hand; full column table |
 | 06 | [Import the solution](docs/06-import-solution.md) | Connections, environment variables, turning on flows, request numbers |
 | 07 | [Pipeline and stage by hand](docs/07-pipeline-and-stage.md) | When auto-build is off |
 | **Daily use** | | |

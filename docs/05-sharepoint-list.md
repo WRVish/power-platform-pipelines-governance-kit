@@ -6,36 +6,36 @@ Teams request a pipeline by adding an item to the **PipelineDeployments** list. 
 
 > **Required columns need kit 1.1.0.3 or later.** In 1.1.0.2 and earlier, a required column stops **PipelineRequestMover**, **PipelineRequestReview** and **PipelineStatusSync** from being turned on (*PatchItem is missing required property*). Upgrade the kit first ([13](13-upgrade.md)), then make the columns required.
 
-Create the list in one of two ways. Both give the same result.
+Create the list in one of two ways.
 
 | Option | Use it when |
 |---|---|
-| **A – PowerShell script** (recommended) | You can run PowerShell 7 and are a site owner |
-| **B – By hand** | You can't run scripts, or want to see each setting |
+| **A – Kit flow** (recommended) | Always, unless you want to set each column yourself. Needs kit 1.2.0.0 or later |
+| **B – By hand** | You want to see each setting, or need the list before the import |
 
-## Option A – PowerShell script
+## Option A – Kit flow
 
-**You need:** PowerShell 7, **Site owner** on the SharePoint site, and an Entra app registration for PnP sign-in (one-time, see below).
+The kit includes a flow, **PipelineCreateRequestList**, that creates the list on the kit's site.
 
-1. Install PnP PowerShell:
+1. Create the site and add the kit service account as a **Member** ([04a](04a-kit-service-account.md)).
+2. Import the kit ([06](06-import-solution.md)). For **Pipeline Kit - Request list**, enter `PipelineDeployments`.
+3. Signed in as the kit service account, open **PipelineCreateRequestList** in the solution and select **Run**.
+4. When the run has **Succeeded**, turn on **PipelineRequestMover**, **PipelineRequestReview** and **PipelineStatusSync**.
 
-   ```powershell
-   Install-Module PnP.PowerShell -Scope CurrentUser
-   ```
+The new list has every column in the table below, with attachments on, 50 versions and the default view.
 
-2. One-time only: create the Entra app that PnP signs in with, and copy its **Client ID**. A tenant admin may need to consent.
+**Running it again is safe:**
 
-   ```powershell
-   Register-PnPEntraIDAppForInteractiveLogin -ApplicationName "PnP PowerShell" -Tenant <tenant>.onmicrosoft.com -Interactive
-   ```
+| The flow finds | What it does |
+|---|---|
+| No list with that name | Creates it |
+| A missing column | Adds it |
+| Attachments off | Turns them on |
+| A column with the wrong type, or `Status` without all six choices | Leaves it alone. The run ends as **Failed** and names the column |
+| An existing column that is optional | Leaves it alone and lists it in the run's **Result** step |
+| A list ID that doesn't exist | Stops. Enter a list name instead |
 
-3. From the repo folder, run the script:
-
-   ```powershell
-   ./sharepoint/Create-RequestList.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/<site> -ClientId <client-id>
-   ```
-
-The script applies [`PipelineDeployments.xml`](../sharepoint/PipelineDeployments.xml) (columns, Status choices, attachments, versioning and the default view). It then prints the **site URL** and **list ID** you enter when you import the solution. Afterwards, open **List settings** and set `Title` to required if it isn't already.
+It never deletes anything.
 
 ## Option B – By hand
 
@@ -102,4 +102,4 @@ Open **List settings**. The list ID is the GUID in the browser address after `Li
 
 Copy the **site URL** and the **list name or ID**. You enter them as environment variables when you import the solution.
 
-Next: [06 – Import the solution](06-import-solution.md)
+Next: [06 – Import the solution](06-import-solution.md). With option A, import first, then run the flow.

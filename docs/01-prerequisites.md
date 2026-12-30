@@ -35,7 +35,6 @@ Sources: [Pipelines FAQ](https://learn.microsoft.com/power-platform/alm/pipeline
 - The three environments: Sandbox, Production and the pipelines host (or the rights to create them). See [02 – Environments](02-environments.md).
 - A SharePoint Online site for the request list.
 - The kit service account ([04a](04a-kit-service-account.md)). The flows send email from its Outlook connection.
-- PowerShell 7 with the [PnP.PowerShell](https://pnp.github.io/powershell/) module, if you import the list template. PnP needs an Entra app registration for interactive sign-in (`Register-PnPEntraIDAppForInteractiveLogin`).
 
 ## Data policies (DLP)
 
