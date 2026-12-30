@@ -4,6 +4,8 @@
 
 **Version 1.3.0.0** · **[Setup guide (one page)](docs/setup-guide.md)** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
 
+🐞 **Found a problem?** Please report it in the [Issues tab](https://github.com/WRVish/power-platform-pipelines-governance-kit/issues). Include the kit version, the flow name and the exact error or a screenshot, with company names, emails and IDs hidden.
+
 📧 **Questions or feedback?** Contact Vish at [vishnuprasadwr@outlook.com](mailto:vishnuprasadwr@outlook.com)
 
 ### ▶️ Watch the full walkthrough (4 min)
