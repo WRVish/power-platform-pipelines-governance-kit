@@ -7,7 +7,7 @@ Every pipeline starts with a **pipeline request** in the SharePoint list, and ev
 | # | Who | Does | List status |
 |---|---|---|---|
 | 1 | Requester | Adds an item to the **PipelineDeployments** list: pipeline name, Sandbox ID, Production ID, BU owner, deployment users, optional attachments | Pending |
-| 2 | PipelineRequestMover | Copies the item to the **Pipeline Requests** table, gives it the next request number (PLN001, PLN002…) and renames it `PLN001-<Title>`, in the app and in the SharePoint list. A second request for the same source and target is stopped. | Submitted (or Error) |
+| 2 | PipelineRequestMover | Copies the item to the **Pipeline Requests** table, gives it the next request number (PLN001, PLN002…) and renames it `PLN001-<Title>`, in the app and in the SharePoint list. It checks the list every 3 minutes. A second request for the same source and target, or an environment ID that isn't valid, is stopped. | Submitted (or Error) |
 | 3 | PipelineRequestReview | Sends a review to the **platform team approvers**: an approval with only **Approve** and **Reject**, plus an email. List attachments are added to the approval. | In review |
 | 4a | Platform team | **Approve.** With auto-build on, the kit builds everything (below). With auto-build off, build the pipeline and stage by hand first ([07](07-pipeline-and-stage.md)), then approve. | Completed |
 | 4b | Platform team | **Reject** with a comment. The requester gets the comment by email (deployment users in copy). | Rejected |

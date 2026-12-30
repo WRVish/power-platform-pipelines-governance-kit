@@ -26,7 +26,7 @@ Names in *italics* are filled in from the deployment (environment names, request
 | 9 | ChangeRefPresent | No `{ChangeRef:…}` in the notes | No change reference was found in the deployment notes. Add one, for example {ChangeRef:CHG0012345}. *(If "changeref" is there but not in braces: "The change reference must be inside curly braces with no space after the colon…")* |
 | 10 | SingleChangeRef | More than one change reference | Found *n* change references in the deployment notes. Keep exactly one {ChangeRef:...}. |
 | 11 | ChangeRefFormat | The reference is malformed | One of: missing closing `}` · contains a space · has no value after the colon · not in the format {ChangeRef:CHG0012345} |
-| 12 | ChangeRefValid | Your external check says the reference isn't valid | Change reference *ref* is not valid: *your message*. A placeholder that always passes until you connect your ITSM tool (below). |
+| 12 | ChangeRefValid | Your external check says the reference isn't valid | Change reference *ref* is not valid: *your message*. The kit checks that it has 4 to 50 characters and at least one number. To look it up as well, connect your ITSM tool (below). |
 
 Format rules for the change reference are in [09 – Deploy and approve](09-deploy-and-approve.md#change-reference-format).
 

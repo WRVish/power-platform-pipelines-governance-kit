@@ -2,7 +2,9 @@
 
 **Governed, approved and audited deployments for Power Platform, built on Power Platform pipelines.**
 
-**Version 1.2.0.0** · **[Setup guide (one page)](docs/setup-guide.md)** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+**Version 1.3.0.0** · **[Setup guide (one page)](docs/setup-guide.md)** · [Download](#download) · [Before you import](#before-you-import) · [Set it up](#set-it-up) · [What's new](CHANGELOG.md) · [Video (4 min)](https://youtu.be/GVm8gDkcgVs) · [Full walkthrough (blog)](https://www.wrvishnu.com/copilot-studio-agent-deployment/)
+
+📧 **Questions or feedback?** Contact Vish at [vishnuprasadwr@outlook.com](mailto:vishnuprasadwr@outlook.com)
 
 ### ▶️ Watch the full walkthrough (4 min)
 
@@ -92,6 +94,7 @@ flowchart LR
 - The **BU owner approves** each deployment. The approval lists the solution components, versions and environment variables.
 - **Delegated deployment**: the service principal imports, so makers never touch Production.
 - **Reminders** for pending approvals and a **result email** when the deployment finishes.
+- **Nothing gets stuck unnoticed:** an hourly check finds stuck deployments, and the platform team can release them with one flow. A daily check tests the connections and flows.
 
 **3. Visibility.** Everything is in the Pipeline Governance app.
 
@@ -127,7 +130,7 @@ The managed solution imports into a **pipelines host** in your own tenant. Have 
 
 | 8 | **Makers** who will deploy: maker access in the Sandbox and the **Deployment Pipeline User** role in the host. The kit doesn't assign roles. | [08](docs/08-onboard-a-team.md#deployment-users) |
 
-During the import you choose from **5 connections** for 6 rows ([06](docs/06-import-solution.md#1-create-the-connections-first)) and fill in **6 environment variables** ([full reference](docs/06-import-solution.md#environment-variables)).
+During the import you choose from **5 connections** for 6 rows ([06](docs/06-import-solution.md#1-create-the-connections-first)) and fill in **6 environment variables**, plus an optional one ([full reference](docs/06-import-solution.md#environment-variables)).
 
 > **Already have pipelines in this host?** Once the kit is on, it handles **every** delegated-deployment approval in the host. A pipeline whose Sandbox and Production have no **Completed** pipeline request in the kit will have every deployment rejected (*No pipeline request was found…*). Before you turn on PipelineDeployer, add a request for each existing Sandbox and Production pair to the SharePoint list and approve it. The kit finds the existing pipeline and stage, builds nothing new, and marks the request **Completed** ([08](docs/08-onboard-a-team.md#what-auto-build-does-on-approve)).
 
@@ -152,7 +155,7 @@ The same steps in more detail:
 | Limitation | What to do |
 |---|---|
 | One stage per pipeline (Sandbox → Production) is built automatically | Add a Test/UAT stage by hand ([07](docs/07-pipeline-and-stage.md)) |
-| One active request per Sandbox and Production pair | Reject the old request before submitting a new one |
+| One active request per Sandbox and Production pair | Set the old request to **Rejected** in the app before submitting a new one |
 | Edits to a SharePoint item after it's submitted aren't copied | Edit the request in the Pipeline Governance app |
 | The kit doesn't assign security roles | Give makers **Deployment Pipeline User** yourself ([08](docs/08-onboard-a-team.md#deployment-users)) |
 | Notifications are email only | – |
@@ -163,7 +166,7 @@ The same steps in more detail:
 
 | What | When | How |
 |---|---|---|
-| **Service principal secret** | Before it expires | Every approve or reject fails once it expires. Renew it and update the connection ([04](docs/04-service-principal.md#keep-it-working-secret-expiry)) |
+| **Service principal secret** | Before it expires | Every approve or reject fails once it expires. Enter the date in *SPN secret expiry date* to get an email 30 days before. Renew it and update the connection ([04](docs/04-service-principal.md#keep-it-working-secret-expiry)) |
 | **Kit service account** | Password change, MFA reset, account disabled | Its connections stop and every kit flow fails. Fix the connections signed in as the account ([12](docs/12-troubleshooting.md)) |
 | **Flow run history** | Weekly | Check the kit flows for failed runs (Power Automate › the flow › Run history) |
 | **New versions** | When released | See the [CHANGELOG](CHANGELOG.md) and [13 – Upgrade](docs/13-upgrade.md) |
@@ -172,10 +175,10 @@ The same steps in more detail:
 
 | File | Use it when |
 |---|---|
-| [**PipelineGovernanceKit_1_2_0_0_managed.zip**](solution/PipelineGovernanceKit_1_2_0_0_managed.zip) | You want to use the kit. **Recommended.** |
-| [PipelineGovernanceKit_1_2_0_0.zip](solution/PipelineGovernanceKit_1_2_0_0.zip) | You want to change it |
+| [**PipelineGovernanceKit_1_3_0_0_managed.zip**](solution/PipelineGovernanceKit_1_3_0_0_managed.zip) | You want to use the kit. **Recommended.** |
+| [PipelineGovernanceKit_1_3_0_0.zip](solution/PipelineGovernanceKit_1_3_0_0.zip) | You want to change it |
 
-Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.1.0.3](docs/13-upgrade.md#upgrading-from-1103-to-1200) · [from 1.1.0.2](docs/13-upgrade.md#upgrading-from-1102-to-1103) · [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
+Upgrading? See [13 – Upgrade](docs/13-upgrade.md): [from 1.2.0.0](docs/13-upgrade.md#upgrading-from-1200-to-1300) · [from 1.1.0.3](docs/13-upgrade.md#upgrading-from-1103-to-1200) · [from 1.1.0.2](docs/13-upgrade.md#upgrading-from-1102-to-1103) · [from 1.1.0.0](docs/13-upgrade.md#upgrading-from-1100-to-1101) · [from 1.0.0.x](docs/13-upgrade.md#upgrading-from-100x-to-1100).
 
 ## Documentation
 

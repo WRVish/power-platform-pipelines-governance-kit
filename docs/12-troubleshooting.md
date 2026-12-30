@@ -5,16 +5,18 @@
 | Every deployment is rejected with "No pipeline request was found for the source environment…" or "…has status …, not Completed" | No request for that Sandbox and Production, the request isn't **Completed**, or the IDs in the request are names, not GUIDs | Add or fix the request in **Pipeline Requests** ([08](08-onboard-a-team.md)). Messages are listed in [10](10-validation-rules.md) |
 | Deployments of a pipeline you had before the kit are all rejected | That Sandbox and Production pair has no Completed request in the kit | Submit a request for the pair and approve it; the kit finds the existing pipeline and marks it Completed ([08](08-onboard-a-team.md#what-auto-build-does-on-approve)) |
 | "You cannot approve your own deployment" | The deployer is the BU owner on the request | Another person deploys, or change **BuOnwer** on the request |
-| Deployment stays *Pending approval*, no email | PipelineDeployer is off, or its trigger connection is broken | Check the flow is On and the run history. Turn it on signed in as the kit service account. |
+| Deployment stays *Pending approval*, no email | PipelineDeployer was off, or its trigger connection is broken | Turn it on signed in as the kit service account, then release the deployment ([below](#a-deployment-is-stuck)). Turning the flow on does not restart deployments that are already waiting |
 | Approve or reject fails in PipelineDeployer (`UpdateApprovalStatus`) | The connection picked for **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** is a user connection, or the stage uses a different service principal | Recreate the connection with **Connect with service principal** using the stage's client ID |
 | "Not an owner of the service principal" when saving the stage | You are owner of the app registration only | Add yourself as owner of the **enterprise application** |
 | Approver cannot find the approval | Approvals live in the host environment | Use the link in the approval email |
-| Request stays *Pending* in SharePoint | It was sent just after PipelineRequestMover was turned on, the flow is off, or the environment variables point to the wrong site or list | Check the two environment variables and the flow run history (it checks every 5 minutes), then submit a new request |
-| Request goes to *Error* | A request for the same source and target already exists | Update the existing request instead, or delete the old row in the app if it is no longer needed |
+| Request stays *Pending* in SharePoint for more than 5 minutes | PipelineRequestMover is off, or the environment variables point to the wrong site or list | Check the flow run history (it runs every 3 minutes) and the two variables. The request is picked up by itself once they're right |
+| Request goes to *Error* | A request for the same source and target already exists, an environment ID is wrong, or the review or build failed | The email to the requester has the reason. Correct it and submit a new request |
 | Components pop-up says details are not available | The viewer cannot read *Deployment Stage Run*, or the run has no validation results yet | Give read access, or open it after the pre-import check has run |
 | Flow suspended: "flows owned by service principals are not compliant" | A service principal owns a premium flow without a licence | Process licence, licensed flow group, or a designated licensed co-owner |
 | Next deployment fails: version must be higher | A rejected deployment already used that version | Increase the solution version and deploy again |
 | A flow can't be turned on: "PatchItem is missing required property" | The kit is older than 1.1.0.3 and a column in the request list is required | Upgrade to 1.1.0.3 ([13](13-upgrade.md)), or set every column to optional, including `Title` |
+| Power Automate warns about a loop in **PipelineRequestReview** | The flow restarts itself on purpose, for example to resend an approval nobody answered. Each restart waits for a person | Ignore the warning |
+| After an upgrade, a flow still shows an old error | The flow was edited, and the edit (an unmanaged layer) hides the new version | Select the flow › **Solution layers › Remove active customizations** ([13](13-upgrade.md#if-you-customised-the-kit)) |
 | A flow can't be turned on or off: *DynamicOperationRequestClientFailure … List not found* | The request list doesn't exist yet, or *Pipeline Kit - Request list* has the wrong name | Run **PipelineCreateRequestList** ([05](05-sharepoint-list.md#option-a--kit-flow)), then try again. If it still fails, check the site URL (nothing after the site name), the list name or ID, the SharePoint connection's account, its access to the site, and the exact column names |
 | PipelineCreateRequestList fails with *ListNeedsAttention* | A column has the wrong type, or `Status` is missing a choice | Fix or delete the column named in the **Stop with problems** step, then run the flow again |
 | "The environment could not be found in the tenant" | The browser is using another signed-in account | Use a separate browser profile or a private window |
@@ -36,4 +38,14 @@
 Fix the cause first (see the email the platform team received). Then either:
 
 - **Build it by hand.** Create the pipeline and stage ([07](07-pipeline-and-stage.md)). In the **Pipeline Governance** app › **Pipeline Requests**, set the request's **Status** to **Completed**. The team gets the *pipeline is ready* email.
-- **Start again.** Delete the request's row in the app, and ask the team to submit a new request in the SharePoint list. Don't just set it to **Rejected**: in 1.2.0.0 and earlier the deployment check still counts the old row and rejects the deployment with *2 pipeline requests exist*.
+- **Start again.** Ask the team to submit a new request in the SharePoint list. Requests in **Error** or **Rejected** don't block a new one, and deployments ignore them (from 1.3.0.0; in earlier versions, delete the old row first).
+
+## A deployment is stuck
+
+A deployment is stuck when it waits for an approval that can no longer arrive: PipelineDeployer was off when it started, its run was cancelled, or the service principal connection failed. **PipelineWatchdog** looks for these every hour and emails the platform team the cause and the **stage run ID**. It repeats the email after 24 hours and never decides by itself.
+
+1. Fix the cause named in the email.
+2. Signed in as the kit service account, run **PipelineReleaseStuckDeployment**. Enter the stage run ID, choose **Approve** or **Reject**, and give a reason.
+3. The deployment continues or stops. The maker gets an email, and the reason is saved on the *Deployment Request*.
+
+Approve only when the BU owner has agreed. The flow refuses an approval by the person who deployed, when the person running it is signed in with their own account.

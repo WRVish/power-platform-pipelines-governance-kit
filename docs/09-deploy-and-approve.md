@@ -30,7 +30,7 @@ The first page of **Deploy here**: choose **Now** or **Later** under **Deploymen
 | Curly braces, `ChangeRef:` then the value | `{ChangeRef:CHG0012345}` | `ChangeRef: CHG0012345` |
 | Tag is not case-sensitive | `{changeref:CHG0012345}` | – |
 | No spaces inside the braces | `{ChangeRef:INC-2026-001}` | `{ChangeRef: CHG0012345}` |
-| A value is required | `{ChangeRef:A1}` | `{ChangeRef:}` |
+| 4 to 50 characters, with at least one number | `{ChangeRef:CHG0012345}` | `{ChangeRef:A1}`, `{ChangeRef:none}`, `{ChangeRef:}` |
 | Only one reference | one tag | two tags |
 
 The value (for example `CHG0012345`) is stored on the approval and the pipeline request. The kit checks the format only; it does not look the reference up in an ITSM tool.
@@ -46,7 +46,7 @@ The value (for example `CHG0012345`) is stored on the approval and the pipeline 
 
 3. The BU owner selects **Approve** or **Reject** (with a comment) in the Approvals page or Outlook.
 4. Approved: the service principal imports the solution into Production. Rejected: the deployment stops, and the requester gets an email with the comment.
-5. When the import finishes, **PipelineDeploymentCompleted** emails the requester the result (succeeded or failed, with the error).
+5. When the import finishes, **PipelineDeploymentCompleted** emails the requester the result (succeeded or failed, with the error). After a rejection there is no second email.
 
 Pending approvals get a reminder email every weekday at 09:00, in the time zone set on PipelineApprovalReminder (India Standard Time unless changed, see [06](06-import-solution.md#3-check-the-schedule-time-zone)).
 
@@ -64,7 +64,8 @@ Select a run to see its details. **Deployment notes** (1) show what the maker en
 
 - **A rejected deployment uses up its version.** The solution was already exported with that version, so deploy the next attempt with a higher version.
 - **No self-approval.** If the deployer is also the BU owner on the request, the deployment is rejected. Ask another person to deploy or change the BU owner.
-- **Makers can cancel** a pending deployment from the pipeline run history.
+- **Makers can cancel** a pending deployment from the pipeline run history. If the BU owner answers afterwards, nothing is deployed and they get a *no action needed* email.
+- **One Sandbox, several Productions?** That is allowed. The approval then shows a warning with the other targets, so the BU owner can check that this is the right one.
 - **Sharing requests aren't in the approval email.** If the stage has **Allow sharing requests** on, a maker can ask for security groups to get access to deployed apps, flows or agents, and the service principal shares them after approval. Check the request in the pipeline run history before you approve ([07](07-pipeline-and-stage.md#4-create-the-stage)).
 
 Next: [10 – Validation rules](10-validation-rules.md)

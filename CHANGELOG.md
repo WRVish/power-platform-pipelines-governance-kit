@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.0.0 – 2026-12-30
+
+### Added
+- **PipelineReleaseStuckDeployment**: approve or reject a deployment that is stuck, with a recorded reason ([12](docs/12-troubleshooting.md#a-deployment-is-stuck)).
+- **PipelineWatchdog**: every hour, finds stuck deployments and missed results, and emails the platform team.
+- **PipelineHealthCheck**: every day, tests the connections, the list and the flows. With the new optional variable *SPN secret expiry date*, it also warns 30 days before the client secret expires.
+- The approval warns the BU owner when the Sandbox has more than one Production.
+- New column *Last Alert On* on Deployment Requests.
+
+### Changed
+- **PipelineRequestMover checks the list every 3 minutes** instead of waiting for new items, so a request can't be missed. It also stops environment IDs that aren't valid.
+- Change references need 4 to 50 characters and at least one number.
+- The review email matches the auto-build setting.
+- A review that nobody answers is sent three times at most.
+
+### Fixed
+- Deployments no longer stay pending without anyone being told when the decision can't be sent.
+- Requests in Error, Rejected or Started no longer block a new request or a deployment.
+- When a review or build fails, the list shows **Error** and the requester gets the reason.
+- A person can't approve their own deployment through a second email address, and a BU owner who is no longer active is reported at once.
+- Answering an approval after the maker cancelled no longer causes an error.
+- An error after a deployment was approved no longer marks it as failed.
+- Approving a request whose existing stage doesn't use the kit's service principal is stopped, with the reason.
+- One email per rejection or cancellation instead of two.
+- Requests with many deployment users can be saved.
+- *Pipeline created* is set to Yes when the pipeline is ready.
+
 ## 1.2.0.0 – 2026-12-30
 
 ### Added

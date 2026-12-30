@@ -10,6 +10,20 @@
 6. Check the connection references: **Solutions › Default Solution › Connection references**. **Pipeline Kit - Dataverse (SERVICE PRINCIPAL)** must still use the service principal connection. If it changed to the service account's connection, every approve and reject fails, so change it back. During the import, leave **Review and adjust all connections** off: in our tests the reference changed when that switch was used, and stayed correct when it wasn't.
 7. After import, check the flows are still **On**. Turn any flow that is off back on as the kit service account.
 
+## Upgrading from 1.2.0.0 to 1.3.0.0
+
+1. **If anyone edited a kit flow**, first remove the edit on each one: select the flow › **Solution layers › Remove active customizations**. Otherwise the old version stays active.
+2. Import and choose **Upgrade**, signed in as the kit service account. Leave **Review and adjust all connections** off. The one new variable, *SPN secret expiry date*, is optional.
+3. The message *The original workflow definition has been deactivated and replaced* is normal.
+4. Check the **SERVICE PRINCIPAL** connection reference (step 6 above).
+5. Check that all twelve flows are **On**. The new ones are **PipelineReleaseStuckDeployment**, **PipelineWatchdog** and **PipelineHealthCheck**.
+6. Run **PipelineHealthCheck** once. No email means no problem was found.
+
+**What changes for your teams**
+- Change references need 4 to 50 characters and at least one number. `{ChangeRef:A1}` is now rejected.
+- Requests are picked up every 3 minutes. Any request still *Pending* in the list from before is picked up too, so delete old ones you don't want first.
+- Within an hour, the platform team may get an email about deployments that were already stuck.
+
 ## Upgrading from 1.1.0.3 to 1.2.0.0
 
 1. Import and choose **Upgrade**, signed in as the kit service account. No new connections or variables.

@@ -88,7 +88,7 @@ Open **List settings**. The list ID is the GUID in the browser address after `Li
 | In review | PipelineRequestReview | Waiting for the platform team to approve or reject |
 | Completed | PipelineStatusSync | Pipeline is ready; the requester gets the *pipeline is ready* email |
 | Rejected | PipelineRequestReview | The platform team rejected it; the requester gets the comment by email |
-| Error | PipelineRequestMover or PipelineRequestReview | A request for the same source and target already exists, the copy failed, or auto-build failed |
+| Error | PipelineRequestMover or PipelineStatusSync | A request for the same source and target already exists, an environment ID is wrong, or the review or auto-build failed |
 
 > Edits to a request after it's submitted are **not** copied to Dataverse. To change the BU owner or deployment users later, edit the request in the **Pipeline Governance** app ([08](08-onboard-a-team.md)).
 
