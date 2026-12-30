@@ -53,7 +53,7 @@ Collect these as you go. Keep the client secret in a vault, never in this docume
 
 ## Step 1: Environments and pipelines host
 
-You need three environments with Dataverse, all in the same region. Each needs about 1 GB of free Dataverse database capacity.
+You need three environments with Dataverse, all in the same region. The Sandbox and Production must not be linked to another pipelines host. Each needs about 1 GB of free Dataverse database capacity.
 
 | Environment | Type | Dataverse | Managed environment |
 | --- | --- | --- | --- |
